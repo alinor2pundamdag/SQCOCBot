@@ -179,6 +179,8 @@ EXTRA_ENGLISH = {
     "g5_pair_note": "Honest note: after every reboot the Shizuku session ends — tap Start again (or rely on trusted-Wi-Fi auto-start on Android 13+). SQCOCBot cannot start Shizuku for you.",
     "g5_boot_notif_headless": "Bot was running before reboot — Shizuku is ready. Tap to start the bot headlessly (no capture permission needed).",
     "g5_boot_notif_guide": "Bot was running before reboot — open Shizuku, tap Start (or enable trusted-Wi-Fi auto-start), then tap here to resume.",
+    "g5_boot_notif_classic": "Bot was running before reboot — tap to re-grant capture and resume.",
+    "g5_boot_notif_classic_stale": "Bot was running a while ago — tap to re-grant capture and resume.",
     "g5_boot_headless_title": "Start headlessly?",
     "g5_boot_headless_msg": "Shizuku is ready. Start the bot now without the capture pop-up? (Screen capture runs through Shizuku; taps go through shell input.)",
     "g5_boot_headless_go": "Start",

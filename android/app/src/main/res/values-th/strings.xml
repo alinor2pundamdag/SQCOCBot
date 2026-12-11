@@ -614,6 +614,8 @@
     <string name="g5_boot_headless_msg">Shizuku is ready. Start the bot now without the capture pop-up? (Screen capture runs through Shizuku; taps go through shell input.)</string>
     <string name="g5_boot_headless_started">Bot started headlessly (Shizuku)</string>
     <string name="g5_boot_headless_title">Start headlessly?</string>
+    <string name="g5_boot_notif_classic">Bot was running before reboot — tap to re-grant capture and resume.</string>
+    <string name="g5_boot_notif_classic_stale">Bot was running a while ago — tap to re-grant capture and resume.</string>
     <string name="g5_boot_notif_guide">Bot was running before reboot — open Shizuku, tap Start (or enable trusted-Wi-Fi auto-start), then tap here to resume.</string>
     <string name="g5_boot_notif_headless">Bot was running before reboot — Shizuku is ready. Tap to start the bot headlessly (no capture permission needed).</string>
     <string name="g5_boot_open_shizuku">Open Shizuku</string>

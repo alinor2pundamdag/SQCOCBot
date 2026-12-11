@@ -153,7 +153,7 @@ class CaptureService : Service() {
             watchdogHandler?.postDelayed({ action() }, delayMs)
                 ?: run(action) // no handler yet: run immediately (defensive)
         },
-        upMs = { System.currentTimeMillis() - watchdogArmedAtMs },
+        upMs = { SystemClock.uptimeMillis() - watchdogArmedAtMs },
     )
 
     /** UserService connection: binder in -> start the loop; binder
@@ -731,7 +731,9 @@ class CaptureService : Service() {
         val shizukuReady = ShizukuBridge.isReady(
             this, prefs?.optBoolean("shizukuEnabled", false) ?: false)
         if (!shizukuReady) return
-        watchdogArmedAtMs = System.currentTimeMillis()
+        // G6 LOW: uptime clock (not wall clock) so NTP/timezone jumps
+        // cannot distort the healthy-reset uptime reading.
+        watchdogArmedAtMs = SystemClock.uptimeMillis()
         watchdogDriver.start()
         BotApp.shizukuWatchdogActive = true
         // Ticker thread (paired teardown in onDestroy).

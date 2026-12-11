@@ -92,9 +92,9 @@ class BootReceiver : BroadcastReceiver() {
                 BOOT_GUIDE_G5 ->
                     context.getString(R.string.g5_boot_notif_guide)
                 else -> if (d.stale) {
-                    "Bot was running a while ago — tap to re-grant capture and resume"
+                    context.getString(R.string.g5_boot_notif_classic_stale)
                 } else {
-                    "Bot was running before reboot — tap to re-grant capture and resume"
+                    context.getString(R.string.g5_boot_notif_classic)
                 }
             }
             val launch = Intent(context, MainActivity::class.java)

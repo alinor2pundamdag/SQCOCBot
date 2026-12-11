@@ -173,10 +173,10 @@ def test_kotlin_zip_mirror_present():
 
 # ------------------------------------------------------- signing / version
 
-def test_version_bump_030():
+def test_version_bump_031():
     gradle = (ROOT / "android/app/build.gradle.kts").read_text()
-    assert "versionCode = 3" in gradle
-    assert 'versionName = "0.3.0"' in gradle
+    assert "versionCode = 4" in gradle
+    assert 'versionName = "0.3.1"' in gradle
 
 
 def test_gradle_release_signing_config():

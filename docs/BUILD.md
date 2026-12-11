@@ -1,6 +1,6 @@
 # Build SQCOCBot
 
-Current version: **0.3.0** (`versionCode 3` in
+Current version: **0.3.1** (`versionCode 4` in
 `android/app/build.gradle.kts`).
 
 ## Python core (Termux, no Android SDK needed)
@@ -58,7 +58,7 @@ falls back to pure-Kotlin NCC.
 
 ## Keystore (release signing) — permanent, local only
 
-v0.3.0 is signed with a permanent release keystore generated once,
+v0.3.0+ is signed with a permanent release keystore generated once,
 locally (BLUEPRINT_V03 §10):
 
 - Keystore: `~/SQCOCBot/keystore/sqcocbot-release.jks` (RSA 4096,
@@ -75,9 +75,14 @@ locally (BLUEPRINT_V03 §10):
   template/step names by reflection and string keys at runtime —
   R8 obfuscation would break them.
 
-> ⚠ **One-time signature break:** v0.1/v0.2 APKs are debug-signed;
-> v0.3.0 is release-signed (different signature). Existing installs
-> must **uninstall the old version first**, then install v0.3.0.
+> ⚠ **Signature break (once, v0.2.0 → v0.3.0):** v0.1/v0.2 APKs are
+> debug-signed; v0.3.0+ are release-signed. Installing over a v0.2.0
+> build requires **uninstall first**.
+>
+> ✅ **Signing continuity (v0.3.0 → v0.3.1):** the SAME release
+> keystore signs every release (cert SHA-256
+> `1E:51:2E:12:EB:30:…:0A:64`). v0.3.1 therefore **updates v0.3.0
+> in place** — no uninstall, no data loss.
 >
 > 🔑 **Backup:** copy the keystore + passwords to a password
 > manager / USB. Losing them = losing the app's update identity

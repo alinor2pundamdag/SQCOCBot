@@ -172,9 +172,13 @@ def test_boot_receiver_sets_pending_flag_and_copies():
     assert "BOOT_HEADLESS_G5 || decision == BOOT_GUIDE_G5" in src
     assert "putLong(KEY_PENDING_AT" in src
     assert "putString(KEY_PENDING_VER" in src
-    # Notification copy per decision (headless-offer / guide / classic).
+    # Notification copy per decision (headless-offer / guide / classic
+    # G6 LOW: classic copy is localized too — no hardcoded EN strings).
     assert "g5_boot_notif_headless" in src
     assert "g5_boot_notif_guide" in src
+    assert "g5_boot_notif_classic" in src
+    assert "g5_boot_notif_classic_stale" in src
+    assert '"Bot was running' not in src  # no hardcoded copy left
     # Shizuku state probed through the bridge (never crashes absent).
     assert "ShizukuBridge.isReady" in src
     # HONESTY: the receiver is notify-only — it never starts the
@@ -343,6 +347,7 @@ def test_pairing_guide_in_onboarding_and_settings():
 
 def test_boot_offer_strings_all_langs():
     keys = ["g5_boot_notif_headless", "g5_boot_notif_guide",
+            "g5_boot_notif_classic", "g5_boot_notif_classic_stale",
             "g5_boot_headless_title", "g5_boot_headless_msg",
             "g5_boot_headless_go", "g5_boot_headless_started",
             "g5_boot_guide_title", "g5_boot_guide_msg", "g5_boot_open_shizuku"]
@@ -471,8 +476,9 @@ def test_kotlin_healthy_reset_wired():
     assert "upMs: () -> Long = { HEALTHY_AFTER_MS_G4 }" in src
     assert '"healthy-wait"' in src
     # CaptureService wires the REAL uptime (stricter path in prod).
+    # G6 LOW: uptimeMillis (monotonic), not wall clock.
     svc = kt("CaptureService.kt")
-    assert "upMs = { System.currentTimeMillis() - watchdogArmedAtMs }" in svc
+    assert "upMs = { SystemClock.uptimeMillis() - watchdogArmedAtMs }" in svc
 
 
 # ------------------------------------------------- G4 NOTE (c): depth-scan
