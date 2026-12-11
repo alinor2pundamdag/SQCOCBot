@@ -273,7 +273,7 @@ def test_kotlin_exec_checked_wired():
     the exit code (-1 on failure); the gesture exec checks == 0
     (the old `exec(...) != null` was always true for a live binder)."""
     aidl = AIDL.read_text(encoding="utf-8")
-    assert "int execChecked(String[] argv);" in aidl
+    assert "int execChecked(in String[] argv);" in aidl
     sss = kt("ShizukuScreencapService.kt")
     assert "override fun execChecked(argv: Array<String>): Int" in sss
     assert "proc.waitFor()" in sss and "-1" in sss

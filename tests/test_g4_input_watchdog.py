@@ -487,7 +487,7 @@ def test_g4_strings_present():
 
 def test_aidl_g4_methods():
     src = AIDL.read_text(encoding="utf-8")
-    assert "String exec(String[] argv);" in src
+    assert "String exec(in String[] argv);" in src
     assert "boolean pidAlive(String pkg);" in src
     assert "String restartHeadless(String pkg, String service);" in src
 
