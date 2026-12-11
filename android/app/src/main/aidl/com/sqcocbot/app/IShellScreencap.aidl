@@ -16,13 +16,14 @@ interface IShellScreencap {
     // G4 S2: run one shell command (argv list) and return its
     // stdout (trimmed), or "" on failure / non-zero exit.
     // Used for `input tap/swipe`, `settings put/get global`.
-    String exec(String[] argv);
+    // AGP aidl requires array direction (in) for Java String[] params.
+    String exec(in String[] argv);
 
     // G4 fix #3: same command, but returns the EXIT CODE (0 = ok)
     // or -1 when the call itself failed — callers that must tell
     // "success with empty stdout" from "command failed" use this
     // (e.g. failed `input tap` -> a11y fallback, never a false ok).
-    int execChecked(String[] argv);
+    int execChecked(in String[] argv);
 
     // G4 S3: is the app process alive? (pidof com.sqcocbot.app).
     // True when the watchdog should keep waiting.
