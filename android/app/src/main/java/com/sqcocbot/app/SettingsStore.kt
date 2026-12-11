@@ -92,10 +92,45 @@ class SettingsStore(private val dir: File) {
         "extras" -> extrasDefaults(); else -> managerDefaults()
     }
 
+    /** H2 heal content: RAW-shaped defaults (what a fresh install's
+     *  loadRaw would return), NOT the defaults-filled merge — writing
+     *  defaults-filled prefs into app-settings.json would make
+     *  loadRaw stomp bot.json at the next merge (Phase B gate fix). */
+    private fun healContent(kind: String): JSONObject = when (kind) {
+        "app" -> JSONObject()
+            .put("prefs", JSONObject())
+            .put("derived", JSONObject().put("villages", JSONArray()))
+        else -> defaults(kind)
+    }
+
+    /**
+     * H2 (BLUEPRINT_V032 §2): SELF-HEAL load — never throws.
+     *
+     * Corrupt/missing/partial JSON (power loss mid-write, OEM cleanup,
+     * a hand-edited file) falls back to defaults AND the file is
+     * rewritten so the heal is durable. Reached from 6+ main-thread
+     * call sites (ThemeManager.applyTheme before super.onCreate,
+     * consumeBootStart, swipeEnabled, screenReceiver, the screencap
+     * binder callbacks, the wake ticker) — a throw here crashed the
+     * app at open on EVERY launch (the v0.3.1 open-crash class).
+     */
     fun load(kind: String): JSONObject {
         val f = file(kind)
-        if (!f.exists()) return defaults(kind)
-        return deepMerge(defaults(kind), JSONObject(f.readText()))
+        val d = defaults(kind)
+        if (!f.exists()) return d
+        return try {
+            val raw = JSONObject(f.readText())
+            deepMerge(d, raw)
+        } catch (t: Throwable) {
+            // Corrupt file: heal (rewrite raw-shaped defaults) and
+            // return the defaults-filled version.
+            try {
+                save(kind, healContent(kind))
+            } catch (t2: Throwable) {
+                android.util.Log.w("SettingsStore", "self-heal rewrite failed: ${t2.message}")
+            }
+            d
+        }
     }
 
     /** File content only, no defaults filled (Phase B gate fix): merge

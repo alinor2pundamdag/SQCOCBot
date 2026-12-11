@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- F6: share exported calibration-pack zips (filesDir/pack-exports/). -->
+<!-- F6: share exported calibration-pack zips (filesDir/pack-exports/).
+     H3 (BLUEPRINT_V032 §3): share crash-report snapshots
+     (filesDir/crash-reports/) via the system share sheet. -->
 <paths>
     <files-path name="pack_exports" path="pack-exports/" />
+    <files-path name="crash_reports" path="crash-reports/" />
 </paths>

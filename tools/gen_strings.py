@@ -188,6 +188,12 @@ EXTRA_ENGLISH = {
     "g5_boot_guide_title": "Start Shizuku first",
     "g5_boot_guide_msg": "The bot was running before the reboot, but Shizuku is not ready. Open Shizuku and tap Start (the full pairing guide is in Settings), then tap here again.",
     "g5_boot_open_shizuku": "Open Shizuku",
+    # H1a/H3 (BLUEPRINT_V032 §3-§4): notification allow + crash-report
+    # share; EN-only, documented (same policy as cal_*/g5_* extras).
+    "h3_allow_notif": "Allow notifications",
+    "h3_crash_title": "Crash report",
+    "h3_share_crash": "Share crash report",
+    "h3_no_crash": "No crash report yet — nothing has crashed.",
 }
 
 

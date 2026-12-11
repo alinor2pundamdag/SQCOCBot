@@ -141,22 +141,26 @@ def fgs_type_decision(consent_grant_alive: bool) -> str:
 
 def headless_intent_components(pkg: str = "com.sqcocbot.app",
                                service: str = ".CaptureService") -> List[str]:
-    """Shell command that recreates the service headlessly
-    (blueprint §3 S3): `am start-foreground-service -n pkg/.Service
-    --es action HEADLESS`. Returned as the argv list (the UserService
-    runs it with ProcessBuilder)."""
-    return ["am", "start-foreground-service", "-n",
+    """H1b (BLUEPRINT_V032 §4): shell command that recreates the
+    service headlessly — PRIMARY is now plain `am start-service`
+    (NO fgsRequired). The service self-promotes specialUse inside
+    onStartCommand; a plain start carries no 5-second promotion
+    deadline, so a refused/failed promotion can never detonate the
+    ForegroundServiceDidNotStartInTimeException timeout class.
+    (`am start-foreground-service` remains only as the last-resort
+    fallback below — it re-introduces the deadline, used solely
+    when plain start-service itself is refused.)"""
+    return ["am", "start-service", "-n",
             f"{pkg}/{service}", "--es", "action", ACTION_HEADLESS]
 
 
 def headless_fallback_components(pkg: str = "com.sqcocbot.app",
                                  service: str = ".CaptureService") -> List[str]:
-    """Fallback when start-foreground-service is refused on the
-    device (FGS-start restriction): plain `am start-service`. The
-    service then promotes itself via startForeground (background-
-    start applies to the CALL, not to promotion of a started
-    service — device-experiment item)."""
-    return ["am", "start-service", "-n",
+    """Last resort when plain start-service is refused: FGS-family
+    start (fgsRequired). Rare (the shell uid is exempt from the
+    background-FGS-start restriction); the service's self-promotion
+    inside the headless branch covers it."""
+    return ["am", "start-foreground-service", "-n",
             f"{pkg}/{service}", "--es", "action", ACTION_HEADLESS]
 
 

@@ -62,8 +62,16 @@ class BotManagerFragment : BasePageFragment() {
         button(R.string.e_scan) { refresh() }
 
         // Single-instance lock file (manager.lock equivalent).
+        // H2 (REA #10): the write must never crash the manager screen
+        // (read-only filesDir edge / OEM storage hiccup).
         val lockFile = File(storeDir(ctx), "manager.lock")
-        if (!lockFile.exists()) lockFile.writeText("sqcocbot")
+        if (!lockFile.exists()) {
+            try {
+                lockFile.writeText("sqcocbot")
+            } catch (t: Throwable) {
+                android.util.Log.w("BotManager", "lock write failed: ${t.message}")
+            }
+        }
         info("${getString(R.string.em_locked_mine)}: manager.lock")
 
         refresh()

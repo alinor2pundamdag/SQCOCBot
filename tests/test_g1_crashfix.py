@@ -123,14 +123,26 @@ def test_kotlin_on_start_order_guard_first():
     assert "if (d.needsConsent) return regrantAndStop()" in src
     # Dead-service action guard (#4).
     assert "if (d.stopSelf) return regrantAndStop()" in src
-    # regrantAndStop: notification + flag clear + stopSelf, NO promotion.
+    # regrantAndStop (H1b): notification + flag clear + stopSelf, AND
+    # the specialUse FGS promotion BEFORE stopSelf (the v0.3.1
+    # ForegroundServiceDidNotStartInTimeException class killed —
+    # stopSelf alone did not cancel the fgsRequired deadline). The
+    # promotion helper is separate so a refusal degrades gracefully.
     m = re.search(r"private fun regrantAndStop\(\): Int \{(.*?)\n    \}", src, re.S)
     assert m, "regrantAndStop helper missing"
     body = m.group(1)
     assert "postRegrantNotification(this)" in body
     assert "stopSelf()" in body
-    assert "startForeground" not in body, "regrant path must never promote FGS"
+    assert "promoteRegrantFgs()" in body
+    i_promote = body.index("promoteRegrantFgs()")
+    i_stop = body.index("stopSelf()")
+    assert i_promote < i_stop, "promotion must happen BEFORE stopSelf (H1b)"
     assert "return START_NOT_STICKY" in body
+    mp = re.search(r"private fun promoteRegrantFgs\(\) \{(.*?)\n    \}", src, re.S)
+    assert mp, "promoteRegrantFgs helper missing"
+    pbody = mp.group(1)
+    assert "FOREGROUND_SERVICE_TYPE_SPECIAL_USE" in pbody
+    assert "startForeground(NOTIF_ID" in pbody
     """Re-grant notification copy is shared (CrashHandler.kt) and the
     notification taps MainActivity (MediaProjection flow)."""
     ch = kt("CrashHandler.kt")
@@ -181,8 +193,9 @@ def test_kotlin_botapp_handler_wired():
     assert '"crash.log"' in src
     assert '"activity.log"' in src
     assert "decideCrash(" in src
-    # Notification taps MainActivity.
-    assert "MainActivity::class.java" in src
+    # H3: the crash notification taps the CRASH REPORT screen (one tap
+    # -> exception + Share), not the plain app.
+    assert "CrashReportActivity::class.java" in src
     # No process-kill auto-restart loop (no exit() / restartSelf).
     assert "exitProcess" not in src and "System.exit" not in src
     # Handler never re-crashes.

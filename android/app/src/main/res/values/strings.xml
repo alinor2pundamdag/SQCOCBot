@@ -717,6 +717,10 @@
     <string name="gs_subnote">{h} is {st}. {s} plays instead with its current loadout.</string>
     <string name="gs_wait">Ranked waits for this</string>
     <string name="gs_will">Uses {x} instead</string>
+    <string name="h3_allow_notif">Allow notifications</string>
+    <string name="h3_crash_title">Crash report</string>
+    <string name="h3_no_crash">No crash report yet — nothing has crashed.</string>
+    <string name="h3_share_crash">Share crash report</string>
     <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
     <string name="hard_delay_max">Delay between steps max (ms)</string>
     <string name="hard_delay_min">Delay between steps min (ms)</string>

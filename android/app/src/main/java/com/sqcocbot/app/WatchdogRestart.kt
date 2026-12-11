@@ -150,18 +150,22 @@ fun headlessIntentCommandG4(
     pkg: String = "com.sqcocbot.app",
     service: String = ".CaptureService",
 ): List<String> = listOf(
-    "am", "start-foreground-service", "-n",
+    // H1b (BLUEPRINT_V032 §4): PRIMARY is plain `am start-service`
+    // (NO fgsRequired) — the service self-promotes specialUse inside
+    // onStartCommand, so a refused promotion can never detonate the
+    // ForegroundServiceDidNotStartInTimeException timeout class.
+    "am", "start-service", "-n",
     "$pkg/$service", "--es", "action", ACTION_HEADLESS_G4,
 )
 
-/** Fallback when start-foreground-service is refused on the device
- *  (FGS-start restriction): plain `am start-service`. The service
- *  then promotes itself via startForeground. */
+/** Last resort when plain start-service is refused: FGS-family start
+ *  (fgsRequired). The service's self-promotion inside the headless
+ *  branch covers the deadline; used ONLY when start-service fails. */
 fun headlessFallbackCommandG4(
     pkg: String = "com.sqcocbot.app",
     service: String = ".CaptureService",
 ): List<String> = listOf(
-    "am", "start-service", "-n",
+    "am", "start-foreground-service", "-n",
     "$pkg/$service", "--es", "action", ACTION_HEADLESS_G4,
 )
 

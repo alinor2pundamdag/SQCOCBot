@@ -717,6 +717,10 @@
     <string name="gs_subnote">{h} {st} है। बदले में {s} अपने मौजूदा लोडआउट से खेलता है।</string>
     <string name="gs_wait">रैंक्ड इसका इंतज़ार करता है</string>
     <string name="gs_will">बदले में {x} लेता है</string>
+    <string name="h3_allow_notif">Allow notifications</string>
+    <string name="h3_crash_title">Crash report</string>
+    <string name="h3_no_crash">No crash report yet — nothing has crashed.</string>
+    <string name="h3_share_crash">Share crash report</string>
     <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
     <string name="hard_delay_max">Delay between steps max (ms)</string>
     <string name="hard_delay_min">Delay between steps min (ms)</string>

@@ -180,3 +180,35 @@ class MockDevice:
     def wait_for(self, template, timeout_s: float = 5.0, threshold: float = 0.8):
         self.waits.append(float(timeout_s))
         return wait_for_template(self, template, timeout_s, threshold)
+
+
+# ------------------------- H1a (BLUEPRINT_V032 §4): notif permission gate
+
+NOTIF_ASK = "ask"
+NOTIF_GRANTED = "granted"
+NOTIF_OFF = "off"
+
+
+def notif_permission_decision(api_level: int, granted: bool, asked_before: bool) -> str:
+    """Pure decision for the POST_NOTIFICATIONS runtime request.
+
+    A13+ (API 33) gates notifications behind a runtime permission; an
+    unrequested permission is DENIED by default and every app
+    notification is hidden (FGS, re-grant, crash, a11y-off — the
+    entire G1-G5 safety net becomes invisible, REA cause #1).
+
+    - api < 33            -> "granted" (no runtime gate exists).
+    - granted             -> "granted" (nothing to do).
+    - denied + asked once -> "off"     (never nag after a decline).
+    - denied + never ask  -> "ask".
+
+    Mirror: Hardening.notifPermissionDecision (Kotlin) +
+    MainActivity requestNotificationPermission + Onboarding button.
+    """
+    if api_level < 33:
+        return NOTIF_GRANTED
+    if granted:
+        return NOTIF_GRANTED
+    if asked_before:
+        return NOTIF_OFF
+    return NOTIF_ASK

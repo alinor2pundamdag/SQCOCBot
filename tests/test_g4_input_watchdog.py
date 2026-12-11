@@ -373,8 +373,11 @@ def test_watchdog_poll_interval():
 # ------------------------------------------------- S3 headless restart
 
 def test_headless_intent_components():
+    # H1b (BLUEPRINT_V032 §4): PRIMARY is now plain am start-service
+    # (no fgsRequired) — the service self-promotes specialUse, so a
+    # refused promotion can never detonate the FGS-timeout class.
     cmd = headless_intent_components()
-    assert cmd == ["am", "start-foreground-service", "-n",
+    assert cmd == ["am", "start-service", "-n",
                    "com.sqcocbot.app/.CaptureService",
                    "--es", "action", ACTION_HEADLESS]
     assert ACTION_HEADLESS == "HEADLESS"
@@ -382,7 +385,8 @@ def test_headless_intent_components():
 
 def test_headless_fallback_components():
     cmd = headless_fallback_components()
-    assert cmd[1] == "start-service"  # plain am start-service fallback
+    # Last resort only (plain start refused): FGS family.
+    assert cmd[1] == "start-foreground-service"
     assert cmd[-1] == ACTION_HEADLESS
 
 

@@ -84,20 +84,23 @@ class ShizukuScreencapService : IShellScreencap.Stub() {
     }
 
     override fun restartHeadless(pkg: String, service: String): String {
-        // Primary: am start-foreground-service (shell is exempt from
-        // the per-app background-FGS-start restriction — REA §B.2 #3).
+        // H1b (BLUEPRINT_V032 §4): PRIMARY is plain `am start-service`
+        // (NO fgsRequired). The service self-promotes specialUse inside
+        // onStartCommand; a plain start carries no ~5s promotion
+        // deadline, so a refused promotion can never detonate the
+        // ForegroundServiceDidNotStartInTimeException timeout class.
         val primary = listOf(
-            "am", "start-foreground-service", "-n",
-            "$pkg/$service", "--es", "action", "HEADLESS"
-        )
-        if (runOk(primary)) return "fgs"
-        // Fallback: plain am start-service (promotion happens in the
-        // service's own startForeground call).
-        val fallback = listOf(
             "am", "start-service", "-n",
             "$pkg/$service", "--es", "action", "HEADLESS"
         )
-        return if (runOk(fallback)) "service" else ""
+        if (runOk(primary)) return "service"
+        // Last resort: FGS-family start (fgsRequired, shell uid is
+        // normally exempt from the background-FGS-start restriction).
+        val fallback = listOf(
+            "am", "start-foreground-service", "-n",
+            "$pkg/$service", "--es", "action", "HEADLESS"
+        )
+        return if (runOk(fallback)) "fgs" else ""
     }
 
     private fun runOk(cmd: List<String>): Boolean = try {

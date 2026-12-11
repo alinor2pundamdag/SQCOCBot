@@ -717,6 +717,10 @@
     <string name="gs_subnote">{h}: {st}. 대신 {s}이(가) 현재 구성으로 플레이해요.</string>
     <string name="gs_wait">랭크전은 이걸 기다려요</string>
     <string name="gs_will">대신 {x} 사용</string>
+    <string name="h3_allow_notif">Allow notifications</string>
+    <string name="h3_crash_title">Crash report</string>
+    <string name="h3_no_crash">No crash report yet — nothing has crashed.</string>
+    <string name="h3_share_crash">Share crash report</string>
     <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
     <string name="hard_delay_max">Delay between steps max (ms)</string>
     <string name="hard_delay_min">Delay between steps min (ms)</string>

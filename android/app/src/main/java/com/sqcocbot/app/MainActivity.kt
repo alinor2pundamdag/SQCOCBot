@@ -38,6 +38,7 @@ import com.sqcocbot.app.ui.RewardsFragment
 import com.sqcocbot.app.ui.SettingsFragment
 import com.sqcocbot.app.ui.StatisticsFragment
 import com.sqcocbot.app.ui.UpgradesFragment
+import org.json.JSONObject
 import kotlin.math.abs
 
 /**
@@ -91,6 +92,13 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         // F1: design-system theme (prefs.theme gold|blue|red) before super.
         ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
+        // H1a (BLUEPRINT_V032 §4 H1a): request POST_NOTIFICATIONS at
+        // first run (A13+ runtime permission). Without it EVERY app
+        // notification is hidden (FGS, re-grant, crash, a11y-off) and
+        // the whole safety net is invisible. One-shot: never nag after
+        // a decline (prefs.notifAskedH1a), and the Onboarding screen
+        // carries a manual "Allow notifications" button as well.
+        requestNotificationPermission()
         setContentView(R.layout.activity_main)
         drawer = findViewById(R.id.drawerLayout)
         // Themed scrim (DrawerLayout 1.2.0 has no scrimColor XML attr):
@@ -173,6 +181,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
      * Open-Shizuku link; gate OFF at consume time -> nothing.
      */
     private fun consumeBootStart() {
+        // H2 (BLUEPRINT_V032 §2): main-thread callback reached from
+        // onCreate — the whole body is wrapped (loadApp inside was the
+        // unguarded read); a failure degrades the boot offer, never
+        // the app open.
+        try {
         val sp = getSharedPreferences(BootReceiver.PREFS, MODE_PRIVATE)
         val pending = sp.getBoolean(BootReceiver.KEY_PENDING_BOOT, false)
         val at = sp.getLong(BootReceiver.KEY_PENDING_AT, 0L)
@@ -225,19 +238,31 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 .show()
             else -> Unit
         }
+        } catch (t: Throwable) {
+            android.util.Log.w("MainActivity", "consumeBootStart failed: ${t.message}")
+        }
     }
 
-    /** G5 S4: headless start after the boot offer — the SAME service
-     *  path the watchdog restart uses (EXTRA_HEADLESS: no projection
-     *  extras, screencap via Shizuku, specialUse FGS promotion). The
-     *  user tapped Start in the dialog: this is the explicit consent
-     *  action, never an auto-start. */
+    /** G5 S4 + H1b: headless start after the boot offer — the SAME
+     *  service path the watchdog restart uses (EXTRA_HEADLESS: no
+     *  projection extras, screencap via Shizuku, specialUse FGS
+     *  promotion). The user tapped Start in the dialog: this is the
+     *  explicit consent action, never an auto-start.
+     *  H1b: started with plain startService (the activity is in the
+     *  foreground — legal) instead of startForegroundService: the
+     *  service self-promotes specialUse; a plain start carries NO
+     *  ~5s promotion deadline, so a refused promotion can never
+     *  detonate ForegroundServiceDidNotStartInTimeException. */
     private fun startHeadlessBoot() {
         BotUiState.control.start()
         BootReceiver.recordRunning(this, true)
         val intent = Intent(this, CaptureService::class.java)
             .putExtra(CaptureService.EXTRA_HEADLESS_G4, true)
-        androidx.core.content.ContextCompat.startForegroundService(this, intent)
+        // Plain startService: the activity is in the foreground (the
+        // user just tapped the dialog) -> legal on O+; the service
+        // self-promotes specialUse. startForegroundService would add
+        // the ~5s promotion deadline (the H1b timeout class).
+        startService(intent)
         Toast.makeText(this, R.string.g5_boot_headless_started, Toast.LENGTH_SHORT).show()
         refreshStatus()
     }
@@ -317,10 +342,63 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
     // ---- swipe -----------------------------------------------------------
 
     private fun swipeEnabled(): Boolean {
-        val app = BotUiState.store(this).loadApp()
-        val prefs = app.optJSONObject("prefs") ?: return true
-        return prefs.optBoolean("swipeNav", true)
+        // H2 (BLUEPRINT_V032 §2): every fling reads settings on the main
+        // thread — a corrupt file must degrade to "swipe on" (the
+        // default), never crash the process.
+        return try {
+            val app = BotUiState.store(this).loadApp()
+            val prefs = app.optJSONObject("prefs") ?: return true
+            prefs.optBoolean("swipeNav", true)
+        } catch (t: Throwable) {
+            true
+        }
     }
+
+    // ---- H1a: POST_NOTIFICATIONS runtime gate (A13+) --------------------
+
+    /** True once the app asked for the runtime permission (any answer).
+     *  Stored in app-settings prefs so the request fires at most once
+     *  per install (never nags after a decline; the Onboarding screen
+     *  carries the manual re-ask button). */
+    private fun notifAskedBefore(): Boolean = try {
+        BotUiState.store(this).loadApp().optJSONObject("prefs")
+            ?.optBoolean("notifAskedH1a", false) ?: false
+    } catch (t: Throwable) {
+        false
+    }
+
+    private fun markNotifAsked() {
+        try {
+            val store = BotUiState.store(this)
+            val app = store.loadApp()
+            val prefs = app.optJSONObject("prefs") ?: JSONObject().also { app.put("prefs", it) }
+            prefs.put("notifAskedH1a", true)
+            store.save("app", app)
+        } catch (t: Throwable) {
+            // Self-heal store: worst case we ask again next launch.
+        }
+    }
+
+    /** H1a: fire the runtime request when the pure decision says "ask"
+     *  (A13+ AND not granted AND never asked). Never throws. */
+    fun requestNotificationPermission() {
+        try {
+            val granted = Hardening.notificationsEnabled(this)
+            val asked = notifAskedBefore()
+            val d = Hardening.notifPermissionDecision(
+                android.os.Build.VERSION.SDK_INT, granted, asked)
+            if (d == Hardening.NOTIF_ASK_G1H) {
+                markNotifAsked()
+                Hardening.requestNotifications(this)
+            }
+        } catch (t: Throwable) {
+            // Open-crash doctrine: permission flow is an enhancement.
+        }
+    }
+
+    /** H1a re-check helper (public: Onboarding + report flows). True
+     *  when the system will actually SHOW notifications. */
+    fun notificationsAllowed(): Boolean = Hardening.notificationsEnabled(this)
 
     private var swipeDetector: GestureDetector? = null
 

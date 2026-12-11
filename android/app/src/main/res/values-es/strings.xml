@@ -717,6 +717,10 @@
     <string name="gs_subnote">{h} es {st}. {s} juega en su lugar con su equipamiento actual.</string>
     <string name="gs_wait">Las partidas clasificatorias esperan esto</string>
     <string name="gs_will">Usa {x} en su lugar</string>
+    <string name="h3_allow_notif">Allow notifications</string>
+    <string name="h3_crash_title">Crash report</string>
+    <string name="h3_no_crash">No crash report yet — nothing has crashed.</string>
+    <string name="h3_share_crash">Share crash report</string>
     <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
     <string name="hard_delay_max">Delay between steps max (ms)</string>
     <string name="hard_delay_min">Delay between steps min (ms)</string>

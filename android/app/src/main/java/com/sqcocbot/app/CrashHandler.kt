@@ -183,3 +183,111 @@ fun bootDecision(
         BootDecision(true, false, versionChanged, false)
     }
 }
+
+// ------------------------------- H1a/H1b/H1c/H3 (BLUEPRINT_V032 §2-§4)
+
+/** H1a: notification-permission decision constants (mirror
+ *  core/device.py notif_permission_decision; the live system check
+ *  lives in Hardening.notificationsEnabled). */
+const val NOTIF_ASK_G1H = "ask"
+const val NOTIF_GRANTED_G1H = "granted"
+const val NOTIF_OFF_G1H = "off"
+
+/** H1a: pure decision — request now / nothing (granted) / nothing
+ *  (pre-A13 or already asked-and-denied: never nag). */
+fun notifPermissionDecision(apiLevel: Int, granted: Boolean, askedBefore: Boolean): String {
+    if (apiLevel < 33) return NOTIF_GRANTED_G1H
+    if (granted) return NOTIF_GRANTED_G1H
+    if (askedBefore) return NOTIF_OFF_G1H
+    return NOTIF_ASK_G1H
+}
+
+/** H1b: regrantAndStop promotion modes (mirror core/crash.py
+ *  regrant_fgs_outcome_decision). */
+const val REGRANT_FGS_PROMOTED_G1 = "promoted"
+const val REGRANT_FGS_REFUSED_G1 = "refused"
+const val REGRANT_FGS_NOT_NEEDED_G1 = "not_needed"
+
+/** H1b: what regrantAndStop does after the specialUse promotion
+ *  attempt — promoted (stopSelf is now timeout-safe) / refused
+ *  (degraded: log+notify+stopSelf, the old behavior) / not_needed. */
+fun regrantFgsOutcomeDecision(promotionOk: Boolean, fgsRequired: Boolean): String {
+    if (!fgsRequired) return REGRANT_FGS_NOT_NEEDED_G1
+    return if (promotionOk) REGRANT_FGS_PROMOTED_G1 else REGRANT_FGS_REFUSED_G1
+}
+
+/** H1c: process-exit policy for the uncaught handler (mirror
+ *  core/crash.py uncaught_exit_action). killProcess = silent death
+ *  (SO 46070393-verified: NO framework dialog); chain = the v0.3.1
+ *  KillApplicationHandler path that provokes "keeps stopping". */
+const val UNCAUGHT_KILL_G1 = "killProcess"
+const val UNCAUGHT_CHAIN_G1 = "chain"
+
+fun uncaughtExitAction(silentDialog: Boolean = true): String =
+    if (silentDialog) UNCAUGHT_KILL_G1 else UNCAUGHT_CHAIN_G1
+
+/** H1c: crash-burst guard constants — in a crash LOOP (process dies
+ *  and a sticky re-creation crashes again) the crash.log lines pile
+ *  up; after CRASH_BURST_MAX crashes inside CRASH_BURST_WINDOW_S the
+ *  notification is skipped (the reports keep being written; the user
+ *  is not spammed on every loop iteration). */
+const val CRASH_BURST_WINDOW_S_G1 = 60.0
+const val CRASH_BURST_MAX_G1 = 3
+
+/** H1c: notify or stay quiet — pure count decision (the counter comes
+ *  from crash.log lines inside the window, so it survives process
+ *  deaths: an in-memory counter would reset with the process). */
+fun crashBurstNotify(recentCrashes: Int, maxBurst: Int = CRASH_BURST_MAX_G1): Boolean =
+    recentCrashes < maxBurst
+
+/** H3: crash-report export constants (mirror core/crash.py). */
+const val CRASH_REPORTS_DIR_G1 = "crash-reports"
+const val CRASH_REPORT_MAX_REPORTS_G1 = 20
+const val CRASH_REPORT_ACTIVITY_TAIL_G1 = 50
+const val CRASH_REPORT_LOG_TAIL_G1 = 50
+
+/** H3: snapshot file name (timestamp-sorted, shareable). */
+fun crashReportFileNameG1(tsMs: Long): String = "crash-$tsMs.txt"
+
+/** H3: one-line device-info block (states only — no secrets, no user
+ *  data beyond the log lines already stored locally). */
+fun crashReportDeviceLineG1(
+    model: String, androidVer: String, osVer: String, appVer: String,
+    notifEnabled: Boolean, a11yEnabled: Boolean, shizukuState: String,
+): String = "device=$model android=$androidVer magicos=$osVer app=$appVer " +
+    "notif=${if (notifEnabled) "on" else "off"} " +
+    "a11y=${if (a11yEnabled) "on" else "off"} shizuku=$shizukuState"
+
+/** H3: full report text (the shareable evidence file body). */
+fun crashReportTextG1(
+    deviceLine: String, exceptionBlock: String,
+    crashTail: List<String>, activityTail: List<String>,
+): String = buildString {
+    appendLine("SQCOCBot crash report")
+    appendLine(deviceLine)
+    append("")
+    appendLine("--- exception ---")
+    appendLine(exceptionBlock)
+    append("")
+    appendLine("--- crash.log (last $CRASH_REPORT_LOG_TAIL_G1) ---")
+    crashTail.forEach { appendLine(it) }
+    append("")
+    appendLine("--- activity.log (last $CRASH_REPORT_ACTIVITY_TAIL_G1) ---")
+    activityTail.forEach { appendLine(it) }
+}
+
+/** H3: newest report name among crash-*.txt (max timestamp), null
+ *  when the directory holds none. */
+fun crashReportLatestNameG1(names: List<String>): String? {
+    var bestTs = Long.MIN_VALUE
+    var best: String? = null
+    for (n in names) {
+        if (!n.startsWith("crash-") || !n.endsWith(".txt")) continue
+        val ts = n.removePrefix("crash-").removeSuffix(".txt").toLongOrNull() ?: continue
+        if (ts > bestTs) {
+            bestTs = ts
+            best = n
+        }
+    }
+    return best
+}

@@ -570,7 +570,11 @@ def test_kotlin_shizuku_screencap_service():
     assert "override fun exec(argv: Array<String>)" in src
     assert "override fun pidAlive(pkg: String)" in src
     assert "override fun restartHeadless(pkg: String, service: String)" in src
-    assert "start-foreground-service" in src and "start-service" in src
+    # H1b: primary am start-service (no fgsRequired), FGS family only
+    # as the last-resort fallback.
+    i_primary = src.index('"am", "start-service"')
+    i_fallback = src.index('"am", "start-foreground-service"')
+    assert i_primary < i_fallback
     assert "pidof" in src
     # Never throws across the binder.
     assert 'return try' in src or "catch (t: Throwable)" in src

@@ -31,22 +31,42 @@ object ThemeManager {
         else -> R.style.Theme_SQCOCBot_Gold
     }
 
-    /** Read prefs.theme (defaults-filled) without writing anything. */
+    /** Read prefs.theme (defaults-filled) without writing anything.
+     *  H2 (BLUEPRINT_V032 §2): never throws — a corrupt settings file
+     *  (self-healed in SettingsStore.load) or any probe failure falls
+     *  back to the default theme. */
     fun readThemeName(context: Context): String {
-        val prefs = BotUiState.store(context).loadApp().optJSONObject("prefs")
-            ?: JSONObject()
-        val raw = prefs.optString("theme", GOLD)
-        return when (raw) {
-            BLUE, RED -> raw
-            else -> GOLD
+        return try {
+            val prefs = BotUiState.store(context).loadApp().optJSONObject("prefs")
+                ?: JSONObject()
+            val raw = prefs.optString("theme", GOLD)
+            when (raw) {
+                BLUE, RED -> raw
+                else -> GOLD
+            }
+        } catch (t: Throwable) {
+            GOLD
         }
     }
 
-    /** Apply the saved theme. Must run before super.onCreate. */
+    /** Apply the saved theme. Must run before super.onCreate.
+     *  H2: WRAPPED — this runs before super.onCreate in every
+     *  activity; a throw here crashed the app at open on every
+     *  launch. Degrade to the default theme, never the process. */
     fun applyTheme(activity: Activity) {
-        val name = readThemeName(activity)
-        currentTheme = name
-        activity.setTheme(themeResId(name))
+        try {
+            val name = readThemeName(activity)
+            currentTheme = name
+            activity.setTheme(themeResId(name))
+        } catch (t: Throwable) {
+            currentTheme = GOLD
+            try {
+                activity.setTheme(themeResId(GOLD))
+            } catch (t2: Throwable) {
+                // Even setTheme failed (exotic OEM state): the manifest
+                // default theme stays; do not rethrow.
+            }
+        }
     }
 
     /**

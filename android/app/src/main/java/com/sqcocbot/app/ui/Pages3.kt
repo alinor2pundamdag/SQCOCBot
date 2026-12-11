@@ -1,5 +1,6 @@
 package com.sqcocbot.app.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -1146,6 +1147,29 @@ class SettingsFragment : BasePageFragment() {
         intInput(R.string.hard_anomaly_k, "prefs.anomalyK").also { used += R.string.hard_anomaly_k }
         check(R.string.hard_wakelock, "prefs.wakeLock").also { used += R.string.hard_wakelock }
         check(R.string.set_notif, "prefs.notif").also { used += R.string.set_notif }
+        // H1a: system notification state + one-tap re-ask (the A13+
+        // runtime permission — denied = every notification hidden).
+        run {
+            val allowed = com.sqcocbot.app.Hardening.notificationsEnabled(requireContext())
+            info("${getString(R.string.set_notif)}: ${if (allowed) getString(R.string.em_ok) else getString(R.string.em_missing)}")
+            button(R.string.h3_allow_notif) {
+                (activity as? com.sqcocbot.app.MainActivity)
+                    ?.requestNotificationPermission()
+                startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,
+                        requireContext().packageName))
+            }
+        }
+        // H3: share the latest crash-report snapshot (one tap; covers
+        // the case where the crash notification was dismissed).
+        run {
+            val hasReport = com.sqcocbot.app.CrashReport.latestReport(requireContext()) != null
+            info("${getString(R.string.h3_crash_title)}: ${if (hasReport) getString(R.string.em_ok) else getString(R.string.h3_no_crash)}")
+            button(R.string.h3_share_crash) {
+                val ok = com.sqcocbot.app.CrashReport.shareLatest(requireContext())
+                if (!ok) info(getString(R.string.h3_no_crash))
+            }
+        }
         infoRes(R.string.reg_am).also { used += R.string.reg_am }
         infoRes(R.string.reg_eu).also { used += R.string.reg_eu }
         infoRes(R.string.reg_me).also { used += R.string.reg_me }

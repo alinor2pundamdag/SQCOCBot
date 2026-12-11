@@ -72,8 +72,16 @@ class OverlayController(private val context: Context) {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
         ).apply { gravity = Gravity.TOP or Gravity.START; x = 16; y = 120 }
-        wm?.addView(root, params)
-        view = root
+        // H2 (REA #10): addView throws when the overlay permission was
+        // revoked between the check and the call (or the window is
+        // gone) — degrade to "no overlay", never crash the caller.
+        try {
+            wm?.addView(root, params)
+            view = root
+        } catch (t: Throwable) {
+            android.util.Log.w("Overlay", "addView failed: ${t.message}")
+            view = null
+        }
     }
 
     fun hide() {

@@ -58,6 +58,14 @@
             android:exported="false"
             android:label="@string/nav_set" />
 
+        <!-- H3 (BLUEPRINT_V032 §3): crash-report screen — the crash
+             notification taps here; one tap shows the exception and
+             shares the evidence file (no logcat needed). -->
+        <activity
+            android:name=".ui.CrashReportActivity"
+            android:exported="false"
+            android:label="@string/h3_crash_title" />
+
         <!-- Tap/swipe injection via AccessibilityService -->
         <service
             android:name=".BotAccessibilityService"

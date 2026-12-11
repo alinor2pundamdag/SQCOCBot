@@ -157,7 +157,11 @@ class CaptureService : Service() {
     )
 
     /** UserService connection: binder in -> start the loop; binder
-     *  dead -> fallback-chain decision (never spin on a dead source). */
+     *  dead -> fallback-chain decision (never spin on a dead source).
+     *  H2 (BLUEPRINT_V032 §2): binder callbacks arrive on the MAIN
+     *  thread — the whole connected body is wrapped (the loadApp()
+     *  reads inside startShellInputIfEnabled/startWatchdogIfEnabled
+     *  were the last unguarded main-thread throws). */
     private val screencapConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             screencapService = try {
@@ -171,10 +175,23 @@ class CaptureService : Service() {
             shellService = screencapService
             if (screencapService == null) {
                 switchToProjectionFallback("screencap binder unusable")
-            } else {
+                return
+            }
+            try {
                 startShellInputIfEnabled()
+            } catch (t: Throwable) {
+                Log.w(TAG, "startShellInputIfEnabled failed: ${t.message}")
+            }
+            try {
                 startWatchdogIfEnabled()
+            } catch (t: Throwable) {
+                Log.w(TAG, "startWatchdogIfEnabled failed: ${t.message}")
+            }
+            try {
                 startScreencapLoop()
+            } catch (t: Throwable) {
+                Log.w(TAG, "startScreencapLoop failed: ${t.message}")
+                switchToProjectionFallback("screencap loop start failed")
             }
         }
 
@@ -294,6 +311,14 @@ class CaptureService : Service() {
             }
             startForegroundCompat()
             val mpm = getSystemService(MediaProjectionManager::class.java)
+            // H2 #7 (G3 leak): a second startForegroundService while a
+            // projection already exists must stop the OLD projection
+            // object first (orphaned grant/display leak).
+            try {
+                projection?.stop()
+            } catch (t: Throwable) {
+                Log.w(TAG, "stale projection stop failed: ${t.message}")
+            }
             projection = mpm.getMediaProjection(resultCode, data!!)
             // G3 S1: capture-source decision (prefs.captureMethod,
             // default auto). The consent grant exists here (legal
@@ -341,17 +366,60 @@ class CaptureService : Service() {
     }
 
     /**
-     * G1 #1/#4: sticky re-creation or tray action on a dead service ->
-     * post the re-grant notification, clear the boot flag, stopSelf.
-     * NO startForeground call on this path (never promote FGS without
-     * a projection grant). The notification taps MainActivity, which
-     * runs the MediaProjection consent flow (Start button).
+     * G1 #1/#4 + H1b (BLUEPRINT_V032 §4 H1b): sticky re-creation or
+     * tray action on a dead service -> FGS-TIMEOUT FIX.
+     *
+     * When the service was started with startForegroundService()
+     * (consent path, headless boot tap, old `am start-foreground-
+     * service` watchdog), the platform demands promotion within ~5 s —
+     * stopSelf() ALONE does NOT cancel it
+     * (ForegroundServiceDidNotStartInTimeException, the v0.3.1
+     * regression class). So: promote specialUse (manifest-declared,
+     * needs NO projection grant, cannot fail for permission reasons)
+     * WITH the re-grant notification BEFORE stopSelf. When promotion
+     * is not owed (plain startService / sticky re-creation) or refused,
+     * degrade gracefully (log + notify + stopSelf — worst case is the
+     * old timeout behavior, never a new crash class).
      */
     private fun regrantAndStop(): Int {
+        // The re-grant notification doubles as the user-facing prompt;
+        // the promotion below uses the SAME content under NOTIF_ID.
         postRegrantNotification(this)
+        // H1b: ALWAYS attempt the specialUse promotion before stopSelf
+        // (the fgsRequired state of a sticky re-creation is unverifiable
+        // on MagicOS — promoting is a no-op cost when not owed, and a
+        // saved life when it is). specialUse is manifest-declared and
+        // needs NO projection grant; a refusal degrades gracefully
+        // (log + notify already done + stopSelf — worst case is the old
+        // timeout behavior, never a new crash class).
+        try {
+            promoteRegrantFgs()
+        } catch (t: Throwable) {
+            Log.w(TAG, "regrant specialUse promotion refused: ${t.message}")
+        }
         BootReceiver.recordRunning(this, false)
         stopSelf()
         return START_NOT_STICKY
+    }
+
+    /**
+     * H1b: promote specialUse FGS with the re-grant notification as
+     * content (same channel/ID as the running notification, so the
+     * system FGS notification IS the re-grant prompt the user taps).
+     * May throw (exotic OEM refusal) — caller catches and degrades.
+     */
+    private fun promoteRegrantFgs() {
+        val nm = getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, "SQCOCBot", NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        val notif = regrantNotificationForPromotion(this)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIF_ID, notif,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            startForeground(NOTIF_ID, notif)
+        }
     }
 
     /**
@@ -397,10 +465,19 @@ class CaptureService : Service() {
                 startForeground(NOTIF_ID, notif)
             }
         } catch (t: Throwable) {
-            // Promotion refused (FGS-type experiment fails on this
-            // device): stay a plain started service — the loop still
-            // runs; the OEM may kill it sooner (documented limit).
+            // H1b (BLUEPRINT_V032 §4 H1b): promotion refused (specialUse
+            // experiment fails on this device). Under the FGS command
+            // family (`am start-foreground-service`, fgsRequired) an
+            // unpromoted service detonates ForegroundServiceDidNotStart
+            // InTimeException ~5 s later — so STOP and re-prompt via
+            // regrantAndStop (it promotes specialUse again with the
+            // re-grant content before stopSelf; if THAT is also refused
+            // we are no worse than v0.3.1). Under the plain
+            // `am start-service` family (the H1b primary) there is no
+            // deadline, but without a promotion the FGS notification
+            // never shows either: same graceful stop + re-prompt.
             Log.w(TAG, "headless FGS promotion failed: ${t.message}")
+            return regrantAndStop()
         }
         running = true
         startLoopThread()
@@ -472,6 +549,12 @@ class CaptureService : Service() {
     private fun startScreencapLoop() {
         screencapLoopStarted = true
         screencapFails = 0
+        // H2 #7 (G3 leak): quit a stale capture thread BEFORE creating
+        // the new one — a rebind race must not orphan HandlerThreads.
+        captureHandler?.removeCallbacksAndMessages(null)
+        captureThread?.quitSafely()
+        captureThread = null
+        captureHandler = null
         captureThread = HandlerThread("capture").apply { start() }
         captureHandler = Handler(captureThread!!.looper)
         val metrics = resources.displayMetrics
@@ -479,40 +562,51 @@ class CaptureService : Service() {
         val h = metrics.heightPixels
         val ticker = object : Runnable {
             override fun run() {
-                if (!running) return
-                // Screen-off guard: skip (never capture the Keyguard).
-                if (!screenCaptureAllowed(screenOn)) {
-                    captureHandler?.postDelayed(this, SCREENCAP_INTERVAL_MS_G3)
-                    return
-                }
-                val svc = screencapService
-                if (svc == null || !ShizukuBridge.isReady(
-                        this@CaptureService,
-                        BotUiState.store(this@CaptureService).loadApp()
-                            .optJSONObject("prefs")?.optBoolean("shizukuEnabled", false)
-                            ?: false
-                    )
-                ) {
+                // H2: capture-thread body wrapped — a settings/binder
+                // failure degrades one frame, never the thread/process.
+                try {
+                    if (!running) {
+                        captureHandler?.postDelayed(this, SCREENCAP_INTERVAL_MS_G3)
+                        return
+                    }
+                    // Screen-off guard: skip (never capture the Keyguard).
+                    if (!screenCaptureAllowed(screenOn)) {
+                        captureHandler?.postDelayed(this, SCREENCAP_INTERVAL_MS_G3)
+                        return
+                    }
+                    val svc = screencapService
+                    if (svc == null || !ShizukuBridge.isReady(
+                            this@CaptureService,
+                            BotUiState.store(this@CaptureService).loadApp()
+                                .optJSONObject("prefs")?.optBoolean("shizukuEnabled", false)
+                                ?: false
+                        )
+                    ) {
+                        screencapFails++
+                        onScreencapSourceLost()
+                        captureHandler?.postDelayed(this, SCREENCAP_INTERVAL_MS_G3)
+                        return
+                    }
+                    val fmt = screencapFormatDecision(screencapRawFails)
+                    var frame = shellScreencap.capture(svc, w, h, fmt)
+                    if (frame == null && fmt == FMT_RAW_G3) {
+                        // Raw payload unusable once (stride/rotation):
+                        // retry this frame as PNG, then stay on PNG.
+                        screencapRawFails++
+                        frame = shellScreencap.capture(svc, w, h, FMT_PNG_G3)
+                    }
+                    if (frame == null) {
+                        screencapFails++
+                        onScreencapSourceLost()
+                    } else {
+                        screencapFails = 0
+                        frameLatency.record(frame.latencyMs)
+                        deliverScreencapFrame(frame, w, h)
+                    }
+                } catch (t: Throwable) {
+                    Log.w(TAG, "screencap ticker failed: ${t.message}")
                     screencapFails++
                     onScreencapSourceLost()
-                    captureHandler?.postDelayed(this, SCREENCAP_INTERVAL_MS_G3)
-                    return
-                }
-                val fmt = screencapFormatDecision(screencapRawFails)
-                var frame = shellScreencap.capture(svc, w, h, fmt)
-                if (frame == null && fmt == FMT_RAW_G3) {
-                    // Raw payload unusable once (stride/rotation):
-                    // retry this frame as PNG, then stay on PNG.
-                    screencapRawFails++
-                    frame = shellScreencap.capture(svc, w, h, FMT_PNG_G3)
-                }
-                if (frame == null) {
-                    screencapFails++
-                    onScreencapSourceLost()
-                } else {
-                    screencapFails = 0
-                    frameLatency.record(frame.latencyMs)
-                    deliverScreencapFrame(frame, w, h)
                 }
                 captureHandler?.postDelayed(this, SCREENCAP_INTERVAL_MS_G3)
             }
@@ -736,7 +830,10 @@ class CaptureService : Service() {
         watchdogArmedAtMs = SystemClock.uptimeMillis()
         watchdogDriver.start()
         BotApp.shizukuWatchdogActive = true
-        // Ticker thread (paired teardown in onDestroy).
+        // Ticker thread (paired teardown in onDestroy). H2 #7: quit a
+        // stale watchdog thread first (rebind race must not leak one).
+        watchdogHandler?.removeCallbacksAndMessages(null)
+        watchdogThread?.quitSafely()
         val wdThread = HandlerThread("watchdog").apply { start() }
         watchdogThread = wdThread
         val wdHandler = Handler(wdThread.looper)
@@ -884,34 +981,42 @@ class CaptureService : Service() {
             val wakeThread = HandlerThread("wake").apply { start() }
             val wakeHandler = Handler(wakeThread.looper)
             val screenReceiver = object : BroadcastReceiver() {
+                // H2 (BLUEPRINT_V032 §2): main-thread callback — the
+                // whole body is wrapped; a settings/lock failure degrades
+                // this one screen event, never the process (open-crash
+                // doctrine: any single failure degrades a feature).
                 override fun onReceive(c: Context?, i: Intent?) {
-                    if (!running) return
-                    val enabled = BotUiState.store(this@CaptureService).loadApp()
-                        .optJSONObject("prefs")?.optBoolean("wakeLock", true) ?: true
-                    when (i?.action) {
-                        Intent.ACTION_SCREEN_OFF -> {
-                            // G3: screencap screen-off guard flag
-                            // (the loop skips captures while off —
-                            // screencap would grab the Keyguard).
-                            screenOn = false
-                            // Release on screen-off (paired with the
-                            // screen-on re-acquire below).
-                            Hardening.releaseWakeLock(wakeLock)
-                            wakeLock = null
-                        }
-                        Intent.ACTION_SCREEN_ON -> {
-                            // G3: screen back on -> screencap allowed.
-                            screenOn = true
-                            // Re-acquire if the loop still runs and the
-                            // lock is gone/expired (fresh lock: no-op).
-                            val held = wakeLock?.isHeld == true
-                            val d = wakeRefreshDecision(held, true,
-                                SystemClock.uptimeMillis(), lastWakeRefreshMs, enabled)
-                            if (d.reAcquired) {
-                                wakeLock = Hardening.acquireWakeLock(this@CaptureService, true)
-                                lastWakeRefreshMs = d.refreshedAtMs
+                    try {
+                        if (!running) return
+                        val enabled = BotUiState.store(this@CaptureService).loadApp()
+                            .optJSONObject("prefs")?.optBoolean("wakeLock", true) ?: true
+                        when (i?.action) {
+                            Intent.ACTION_SCREEN_OFF -> {
+                                // G3: screencap screen-off guard flag
+                                // (the loop skips captures while off —
+                                // screencap would grab the Keyguard).
+                                screenOn = false
+                                // Release on screen-off (paired with the
+                                // screen-on re-acquire below).
+                                Hardening.releaseWakeLock(wakeLock)
+                                wakeLock = null
+                            }
+                            Intent.ACTION_SCREEN_ON -> {
+                                // G3: screen back on -> screencap allowed.
+                                screenOn = true
+                                // Re-acquire if the loop still runs and the
+                                // lock is gone/expired (fresh lock: no-op).
+                                val held = wakeLock?.isHeld == true
+                                val d = wakeRefreshDecision(held, true,
+                                    SystemClock.uptimeMillis(), lastWakeRefreshMs, enabled)
+                                if (d.reAcquired) {
+                                    wakeLock = Hardening.acquireWakeLock(this@CaptureService, true)
+                                    lastWakeRefreshMs = d.refreshedAtMs
+                                }
                             }
                         }
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "screen receiver failed: ${t.message}")
                     }
                 }
             }
@@ -922,15 +1027,21 @@ class CaptureService : Service() {
                 }, ContextCompat.RECEIVER_NOT_EXPORTED)
             val wakeTicker = object : Runnable {
                 override fun run() {
-                    if (!running) return
-                    val enabled = BotUiState.store(this@CaptureService).loadApp()
-                        .optJSONObject("prefs")?.optBoolean("wakeLock", true) ?: true
-                    val held = wakeLock?.isHeld == true
-                    val d = wakeRefreshDecision(held, true,
-                        SystemClock.uptimeMillis(), lastWakeRefreshMs, enabled)
-                    if (d.reAcquired) {
-                        wakeLock = Hardening.acquireWakeLock(this@CaptureService, true)
-                        lastWakeRefreshMs = d.refreshedAtMs
+                    // H2: settings read wrapped — a corrupt file degrades
+                    // one refresh tick, never the loop/process.
+                    try {
+                        if (!running) return
+                        val enabled = BotUiState.store(this@CaptureService).loadApp()
+                            .optJSONObject("prefs")?.optBoolean("wakeLock", true) ?: true
+                        val held = wakeLock?.isHeld == true
+                        val d = wakeRefreshDecision(held, true,
+                            SystemClock.uptimeMillis(), lastWakeRefreshMs, enabled)
+                        if (d.reAcquired) {
+                            wakeLock = Hardening.acquireWakeLock(this@CaptureService, true)
+                            lastWakeRefreshMs = d.refreshedAtMs
+                        }
+                    } catch (t: Throwable) {
+                        Log.w(TAG, "wake ticker failed: ${t.message}")
                     }
                     wakeHandler.postDelayed(this, WAKE_TICK_MS)
                 }
@@ -1191,6 +1302,31 @@ class CaptureService : Service() {
             } catch (t: Throwable) {
                 Log.w(TAG, "re-grant notification failed: ${t.message}")
             }
+        }
+
+        /**
+         * H1b: the re-grant notification OBJECT for the specialUse FGS
+         * promotion in regrantAndStop — same content as the posted
+         * prompt (tap -> MainActivity consent flow). The promoted copy
+         * lives under NOTIF_ID (sacrificial: onDestroy cancels it);
+         * the durable prompt was already posted under NOTIF_REGRANT,
+         * so the user always keeps a tappable re-grant notification.
+         */
+        fun regrantNotificationForPromotion(context: Context): Notification {
+            val launch = Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val pi = android.app.PendingIntent.getActivity(
+                context, 0, launch,
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT or
+                    android.app.PendingIntent.FLAG_IMMUTABLE
+            )
+            return NotificationCompat.Builder(context, CHANNEL_ID)
+                .setContentTitle(REGRAIN_TITLE_G1)
+                .setContentText(REGRAIN_TEXT_G1)
+                .setSmallIcon(R.drawable.ic_stat_logo)
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .build()
         }
 
         /**

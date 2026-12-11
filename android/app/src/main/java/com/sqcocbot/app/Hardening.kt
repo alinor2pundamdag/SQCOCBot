@@ -1,8 +1,11 @@
 package com.sqcocbot.app
 
+import android.Manifest
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
@@ -19,6 +22,66 @@ import kotlin.random.Random
 object Hardening {
 
     private const val TAG = "Hardening"
+
+    // ---- H1a (BLUEPRINT_V032 §4 H1a): POST_NOTIFICATIONS runtime gate
+
+    /** Notification permission request code (MainActivity). */
+    const val REQ_NOTIF_H1A = 1002
+
+    /** A13+ (API 33) gates notifications behind a runtime permission;
+     *  an unrequested permission is DENIED by default and every app
+     *  notification is hidden (FGS, re-grant, crash, a11y-off). This
+     *  decision makes the request once-per-fresh-install; existing
+     *  installs that already allowed notifications are never nagged.
+     *  Mirrored in core/device.py notifPermissionDecision. */
+    const val NOTIF_ASK_G1H = "ask"
+    const val NOTIF_GRANTED_G1H = "granted"
+    const val NOTIF_OFF_G1H = "off"
+
+    /** Pure decision: request now / do nothing (granted) / do nothing
+     *  (A12- or older — no runtime permission exists there). */
+    fun notifPermissionDecision(apiLevel: Int, granted: Boolean, askedBefore: Boolean): String {
+        if (apiLevel < 33) return NOTIF_GRANTED_G1H // no runtime gate pre-A13
+        if (granted) return NOTIF_GRANTED_G1H
+        if (askedBefore) return NOTIF_OFF_G1H       // denied after ask: never nag
+        return NOTIF_ASK_G1H
+    }
+
+    /** Live system state (never throws — API < 33 reports granted). */
+    fun notificationsEnabled(context: Context): Boolean = try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val nm = context.getSystemService(NotificationManager::class.java)
+            nm?.areNotificationsEnabled() ?: false
+        } else {
+            true
+        }
+    } catch (t: Throwable) {
+        true
+    }
+
+    /** Fire the runtime request (no-op when already granted / pre-A13).
+     *  Called from MainActivity.onCreate + the Onboarding button. */
+    fun requestNotifications(context: Context, askIfDeniedBefore: Boolean = true) {
+        try {
+            val d = notifPermissionDecision(
+                Build.VERSION.SDK_INT,
+                notificationsEnabled(context),
+                !askIfDeniedBefore
+            )
+            if (d == NOTIF_ASK_G1H &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            ) {
+                val activity = context as? android.app.Activity ?: return
+                androidx.core.app.ActivityCompat.requestPermissions(
+                    activity,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    REQ_NOTIF_H1A
+                )
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "notification request failed: ${t.message}")
+        }
+    }
 
     /** F4 §8: partial WakeLock timeout while running (never indefinite). */
     const val WAKELOCK_TIMEOUT_MS: Long = 4L * 60 * 60 * 1000 // 4h max

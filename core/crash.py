@@ -257,3 +257,175 @@ def boot_decision(flag_on: bool, age_ms: Optional[int], version_changed: bool,
     if stale:
         return BootDecision(True, True, version_changed, True)
     return BootDecision(True, False, version_changed, False)
+
+# ---------------------------------------------- H1b (BLUEPRINT_V032 §4 H1)
+
+REGRANT_FGS_PROMOTED_G1 = "promoted"
+REGRANT_FGS_REFUSED_G1 = "refused"
+REGRANT_FGS_NOT_NEEDED_G1 = "not_needed"
+REGRANT_FGS_UNKNOWN_G1 = "unknown"
+
+
+def regrant_promotion_decision(fgs_required: bool) -> str:
+    """H1b: which promotion mode regrantAndStop() uses BEFORE stopSelf.
+
+    A service started with startForegroundService() (consent path,
+    headless boot tap, old `am start-foreground-service` watchdog)
+    MUST be promoted within ~5 s — stopSelf() alone does NOT cancel
+    the requirement and the platform throws
+    ForegroundServiceDidNotStartInTimeException (v0.3.1 regression
+    class, FORCESTOP_V031_DIAGNOSIS §0.2).
+
+    - fgs_required True  -> promote specialUse (declared in the
+      manifest, needs NO projection grant, cannot fail for permission
+      reasons) BEFORE stopSelf, keeping the re-grant notification as
+      the promotion content.
+    - fgs_required False -> no promotion (a plain startService /
+      sticky re-creation never owed a promotion; promoting anyway
+      could throw SecurityException on a background-restricted start).
+
+    The caller treats promotion failure gracefully (log + notify +
+    stopSelf — worst case is the old timeout behavior, never a new
+    crash class), so the decision never raises.
+    """
+    return (REGRANT_FGS_PROMOTED_G1 if fgs_required
+            else REGRANT_FGS_NOT_NEEDED_G1)
+
+
+def regrant_fgs_outcome_decision(promotion_ok: bool, fgs_required: bool) -> str:
+    """What regrantAndStop() does after the promotion attempt.
+
+    promoted  -> promotion succeeded; stopSelf now (no timeout bomb).
+    refused   -> specialUse promotion threw; stopSelf anyway (log +
+                 notify already happened) — honest degradation.
+    not_needed-> plain start; stopSelf with no promotion attempt.
+    """
+    if not fgs_required:
+        return REGRANT_FGS_NOT_NEEDED_G1
+    return (REGRANT_FGS_PROMOTED_G1 if promotion_ok
+            else REGRANT_FGS_REFUSED_G1)
+
+
+# -------------------------------------------------- H1c (dialog suppression)
+
+CRASH_BURST_WINDOW_S = 60.0
+CRASH_BURST_MAX = 3
+
+
+def crash_burst_notify(recent_crashes: int, max_burst: int = CRASH_BURST_MAX) -> bool:
+    """Notify or stay quiet in a crash LOOP — pure count decision.
+
+    The counter comes from crash.log lines inside
+    CRASH_BURST_WINDOW_S (read from disk in BotApp, so it survives the
+    process death that ends each burst — an in-memory counter would
+    reset with the process). Below the cap: post the tap-to-report
+    notification; at/above the cap: keep writing reports, skip the
+    notification (no spam while a sticky re-creation crash-loops).
+
+    Mirror: CrashHandler.kt crashBurstNotify + BotApp.recentCrashCount.
+    """
+    return recent_crashes < max_burst
+
+
+UNCAUGHT_KILL_G1 = "killProcess"
+UNCAUGHT_CHAIN_G1 = "chain"
+
+
+def uncaught_exit_action(silent_dialog: bool = True) -> str:
+    """H1c: process-exit policy for the uncaught handler.
+
+    killProcess (silent_dialog True — the SO 46070393-verified
+    pattern): the handler does NOT chain to the previous handler, it
+    calls Process.killProcess(myPid()) directly. Abnormal death
+    (killProcess/SIGKILL class) never triggers the AMS crash-report
+    dialog, unlike KillApplicationHandler which chains and provokes
+    the framework "keeps stopping" UI. The trade-off (documented in
+    BotApp): no ANR trace for the dying main thread — crash.log +
+    the crash notification + the crash-report screen are the
+    evidence path instead.
+
+    chain (legacy) -> prev.uncaughtException (v0.3.1 behavior; kept
+    only as the named alternative in tests).
+    """
+    return "killProcess" if silent_dialog else "chain"
+
+
+# --------------------------------------------- H3 (crash-report export)
+
+CRASH_REPORTS_DIR = "crash-reports"
+CRASH_REPORT_MAX_REPORTS = 20
+CRASH_REPORT_ACTIVITY_TAIL = 50
+CRASH_REPORT_LOG_TAIL = 50
+
+
+def crash_report_filename(ts_ms: int) -> str:
+    """crash-<ts>.txt snapshot name (timestamp-sorted, shareable)."""
+    return "crash-%d.txt" % ts_ms
+
+
+def crash_report_device_line(model: str, android_ver: str, os_ver: str,
+                             app_ver: str, notif_enabled: bool,
+                             a11y_enabled: bool, shizuku_state: str) -> str:
+    """One-line device info block header for the report (no secrets —
+    states only, matching BLUEPRINT_V032 §3/§6)."""
+    return ("device=%s android=%s magicos=%s app=%s notif=%s a11y=%s shizuku=%s"
+            % (model, android_ver, os_ver, app_ver,
+               "on" if notif_enabled else "off",
+               "on" if a11y_enabled else "off", shizuku_state))
+
+
+def crash_report_text(device_line: str, exception_block: str,
+                      crash_tail, activity_tail) -> str:
+    """Full report text (mirror of Kotlin crashReportTextG1): header +
+    device line + exception block + both log tails."""
+    parts = ["SQCOCBot crash report", device_line, "",
+             "--- exception ---", exception_block, "",
+             "--- crash.log (last %d) ---" % CRASH_REPORT_LOG_TAIL]
+    parts += [str(x) for x in crash_tail]
+    parts += ["", "--- activity.log (last %d) ---" % CRASH_REPORT_ACTIVITY_TAIL]
+    parts += [str(x) for x in activity_tail]
+    return "\n".join(parts) + "\n"
+
+
+def crash_report_latest_name(names) -> Optional[str]:
+    """Name of the newest crash report (max timestamp), or None.
+    Input: any iterable of file names in crash-reports/."""
+    best = None
+    for n in names:
+        if not n.startswith("crash-") or not n.endswith(".txt"):
+            continue
+        try:
+            ts = int(n[len("crash-"):-len(".txt")])
+        except ValueError:
+            continue
+        if best is None or ts > best[0]:
+            best = (ts, n)
+    return best[1] if best else None
+
+
+def crash_report_prune(names, keep: int = CRASH_REPORT_MAX_REPORTS) -> list:
+    """Which report names to delete so at most `keep` newest remain
+    (unparseable names count toward the total and go first)."""
+    dated = []
+    other = []
+    for n in names:
+        try:
+            ts = int(n[len("crash-"):-len(".txt")])
+            dated.append((ts, n))
+        except ValueError:
+            other.append(n)
+    dated.sort(key=lambda t: t[0], reverse=True)
+    drop = [n for _, n in dated[keep:]] + other
+    return drop
+
+
+def crash_report_activity_tail(lines) -> list:
+    """Last CRASH_REPORT_ACTIVITY_TAIL lines of activity.log (report
+    body section; lines may be plain strings or JSONL dicts)."""
+    return [str(x) for x in list(lines)[-CRASH_REPORT_ACTIVITY_TAIL:]]
+
+
+def crash_report_log_tail(lines) -> list:
+    """Last CRASH_REPORT_LOG_TAIL lines of crash.log (report body
+    section)."""
+    return [str(x) for x in list(lines)[-CRASH_REPORT_LOG_TAIL:]]

@@ -35,6 +35,31 @@ def _read(path: Path) -> dict:
     return data
 
 
+def _heal_content(kind: str) -> dict:
+    """H2 heal content: RAW-shaped defaults (what a fresh install's
+    load_raw would return), NOT the defaults-filled merge — writing
+    defaults-filled prefs into app-settings.json would make load_raw
+    stomp bot.json at the next merge (Phase B gate fix)."""
+    if kind == "app":
+        return {"prefs": {}, "derived": {"villages": []}}
+    return _DEFAULTS[kind]()
+
+
+def _read_self_heal(path: Path, kind: str) -> dict:
+    """H2 (BLUEPRINT_V032 §2): self-heal raw read — parse errors fall
+    back to defaults and the file is rewritten so the heal is durable.
+    Never raises (a corrupt app-settings.json used to crash load() at
+    6+ main-thread call sites)."""
+    try:
+        return _read(path)
+    except (OSError, ValueError, json.JSONDecodeError):
+        try:
+            atomic_write_json(path, _heal_content(kind))
+        except OSError:
+            pass
+        return {}
+
+
 class SettingsStore:
     """One settings directory (assets/settings/ in repo, filesDir/settings/ on device)."""
 
@@ -45,7 +70,8 @@ class SettingsStore:
         return self.dir / FILES[kind]
 
     def load(self, kind: str) -> dict:
-        data = S.deep_merge(_DEFAULTS[kind](), _read(self.path(kind)))
+        # H2: self-heal — corrupt file -> defaults + rewrite, never throw.
+        data = S.deep_merge(_DEFAULTS[kind](), _read_self_heal(self.path(kind), kind))
         if kind == "app":
             S.validate(data.get("prefs", {}), S.PREF_FIELDS, "prefs")
         else:

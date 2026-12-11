@@ -69,6 +69,22 @@ class OnboardingFragment : BasePageFragment() {
             }
         }
 
+        // H1a (BLUEPRINT_V032 §4 H1a): notification state + one-tap
+        // allow. A13+ hides EVERY notification (FGS, re-grant, crash,
+        // a11y-off) when the runtime permission is denied — the whole
+        // safety net is invisible without it. MainActivity.onCreate
+        // already asked at first run; this is the visible manual step.
+        run {
+            val allowed = com.sqcocbot.app.Hardening.notificationsEnabled(ctx)
+            info("${getString(R.string.set_notif)}: ${if (allowed) getString(R.string.em_ok) else getString(R.string.em_missing)}")
+            button(R.string.h3_allow_notif) {
+                (activity as? com.sqcocbot.app.MainActivity)
+                    ?.requestNotificationPermission()
+                startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName))
+            }
+        }
+
         // Accessibility.
         val a11yOn = BotAccessibilityService.isEnabled(ctx)
         info("${getString(R.string.e_guard)}: ${if (a11yOn) getString(R.string.em_ok) else getString(R.string.em_missing)}")
@@ -101,12 +117,30 @@ class OnboardingFragment : BasePageFragment() {
             infoRes(R.string.em_coc_no)
             infoRes(R.string.em_fix_coc)
             button(R.string.em_dl_browser) {
-                startActivity(
-                    Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("market://details?id=com.supercell.clashofclans")
+                // H2 (REA #10): market:// throws ActivityNotFoundException
+                // on devices without the Play Store app — degrade to the
+                // Play website instead, never crash the setup screen.
+                try {
+                    startActivity(
+                        Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse("market://details?id=com.supercell.clashofclans")
+                        )
                     )
-                )
+                } catch (t: Throwable) {
+                    try {
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse(
+                                    "https://play.google.com/store/details?id=com.supercell.clashofclans"
+                                )
+                            )
+                        )
+                    } catch (t2: Throwable) {
+                        android.util.Log.w("Onboarding", "no store/browser: ${t2.message}")
+                    }
+                }
             }
         }
 
