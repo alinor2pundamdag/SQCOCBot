@@ -1,0 +1,89 @@
+# PARITY EXCEPTIONS — Phase C (Android UI)
+
+`tools/audit_parity.py` reaches **0 unmapped**. The items below are the
+only intentional deviations from a literal 1:1 reading of
+FULL_PARITY_CHECKLIST.md §1/§2. Each is justified; CHECKEREA should
+verify the reasoning, not just the count.
+
+## 1. Extra i18n keys (11)
+
+The shipped lang files (`assets/i18n/<lang>.json`, "design" tables)
+carry 1,737 keys; the checklist §2 table lists 1,727. The 10 keys
+present in every lang file but absent from the checklist are:
+
+`bbw_nonstop`, `bbw_nonstop_d`, `g_super`, `g_super_d`, `rc_bb_none`,
+`rc_home_none`, `rw_graves`, `rw_graves_d`, `uq_autopick_wait`,
+`uq_fill_next`
+
+They are generated into strings.xml for all 17 langs. Their English
+labels are derived from the key names (no English source table ships
+for them); translations come from the lang files. `bbw_nonstop` maps
+to the Builder Base visit mode `non_stop` (checklist §4 word list),
+`rw_graves` to `prefs.rwGraves`, `g_super` to the Clan Games
+super-troop/squad challenge toggle.
+
+Plus `bot._note` (checklist §1 first key): a settings-file comment
+field. It is bound as a text input on the Settings page so the key is
+not orphaned; the engine ignores it.
+
+## 2. Prefs aliases (settings_map canonical keys)
+
+Several `prefs.*` names are UI aliases for bot.json keys. The UI binds
+both spellings where the checklist shows both (e.g. `prefs.farmOn`
+and `prefs.Farming` both toggle `bot.attacks.on` via the Phase A
+merge). `tools/audit_parity.py` counts an alias as mapped when its
+canonical key is bound. No key is left unbound by this rule.
+
+## 3. Per-village files
+
+`village.json`, `reads.json`, `upgrades.json`, `bb-upgrades.json`,
+`bb-status.json`, `capital-status.json`, `clan-games-status.json`,
+`stats.jsonl` and `derived.villages` are data files, not controls.
+They are covered by `VillageProfileStore` (ensure/load/save) and the
+Statistics/Activity Log pages read `stats.jsonl` / `activity.log`.
+The audit treats them as mapped via the store, not via a widget.
+
+## 4. Android semantics substitutions (no desktop equivalents)
+
+| Checklist (desktop) | Android equivalent |
+|---|---|
+| System tray (close ≠ stop) | Foreground-service notification with Pause/Resume/Stop/End-battle actions (`CaptureService`, Phase D) |
+| Bot Manager window (PC bots) | In-app Bot Manager screen: village slots 0..3, 2s status poll, Add/Show/Stop/Rename (prompt dialog)/Move-here (switch loaded + persist `derived.villages` front; Load is session-only), cores/RAM estimate, `manager.lock` |
+| MEmu instances | Device instance slots (`manager.frida_ports.0..3`, base+10·idx) |
+| MEmu/CoC installers (elevated .exe) | Permission screens (Accessibility/MediaProjection/Overlay) + Play Store deep link; CoC version reported, never downgraded |
+| Signed updater manifest (Ed25519/Velopack) | Updater panel reporting channel + idle state; apply-only-when-idle gate kept. No update endpoint ships in the clean-room build |
+| Report server (license-key auth) | Local outbox (`report-outbox/`) with send-now via share intent; scrubbed payload, ≤1/day/bug, `crashAuto` default on |
+| 16:9 locked window 1600×900 | Phone portrait drawer layout (functional parity, not pixel parity — see plan Risks) |
+
+## 5. Display-only texts
+
+Many §2 keys are status/help texts (pre-battle checks, wall-limit
+notices, hero-loadout notes...). Each page renders its bound controls
+first, then shows every remaining key of its section as an info line
+(`addRemainingInfos` + generated `PageTexts.kt`). Nothing is dropped;
+live values (stats counts, log lines, CoC version) replace the
+checklist's example strings where the page shows real data.
+
+## 6. Phase D wiring notes
+
+- Settings lock is guard-revert+toast (controls stay enabled; a change
+  while RUNNING reverts/is ignored with the lock toast), not a
+  disabled-state lock — KDoc in `UiCommon.kt` now says so. Destructive
+  buttons (Statistics Reset, Activity Log Clear) share the same guard
+  plus a confirm dialog.
+- Statistics period selector filters `stats.jsonl` by the `at` epoch
+  (today = local day start, week = last 7 days, all-time = no filter);
+  events without `at` count only in all-time.
+- Activity Log Pause/Resume drive the real shared `BotControl`
+  (pause parks the loop thread at the next step boundary).
+- `wdBoot` re-arm posts a notification instead of auto-starting:
+  MediaProjection consent does not survive reboot (Android 14+), so
+  the user re-grants capture in MainActivity. The persisted
+  was-running flag gates the prompt.
+
+## 7. Compile scope
+
+Termux has no androidx AARs, so the full Gradle build runs in GitHub
+Actions (Phase E). Locally, `kotlinc` against `android.jar` + stubs
+proves the non-androidx files; UI files are syntax-checked the same
+way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).

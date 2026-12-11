@@ -6,10 +6,13 @@ swipe(x1,y1,x2,y2) works. Tests use MockDevice (no real taps).
 from __future__ import annotations
 
 import enum
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable
 
+from .device import MockDevice  # re-exported: existing imports keep working
 from .matcher import find_template
+from .settings_map import merge_settings
+from .settings_schema import get_path
 
 
 class State(enum.Enum):
@@ -31,23 +34,6 @@ class StepResult:
     verified: bool = False
 
 
-@dataclass
-class MockDevice:
-    """In-memory device for tests: serves a fixed screenshot, records input."""
-    screen: object = None  # PIL.Image | np.ndarray | path
-    taps: list = field(default_factory=list)
-    swipes: list = field(default_factory=list)
-
-    def screenshot(self):
-        return self.screen
-
-    def tap(self, x: int, y: int) -> None:
-        self.taps.append((int(x), int(y)))
-
-    def swipe(self, x1: int, y1: int, x2: int, y2: int, duration_ms: int = 300) -> None:
-        self.swipes.append((int(x1), int(y1), int(x2), int(y2), int(duration_ms)))
-
-
 class BotLoop:
     """Scan templates in order; on hit, tap its center, then verify.
 
@@ -58,8 +44,20 @@ class BotLoop:
 
     def __init__(self, device, templates: dict, threshold: float = 0.8,
                  verify_gone: bool = True, actions: dict | None = None,
-                 matcher: Callable = find_template, template_size: dict | None = None):
+                 matcher: Callable = find_template, template_size: dict | None = None,
+                 settings_store=None, village_settings: dict | None = None,
+                 gates: dict | None = None, village_profiles=None,
+                 account: str | None = None):
         self.device = device
+        self.settings_store = settings_store  # SettingsStore; re-read every step
+        self.village_settings = village_settings  # static overrides (highest, legacy)
+        # Phase B gate fix: per-village settings are loaded from VillageProfiles
+        # on EVERY step (raw file, no defaults) so mid-run edits apply and the
+        # loaded village's file wins over app prefs — no static dict.
+        self.village_profiles = village_profiles  # VillageProfiles | None
+        self.account = account  # currently loaded village account | None
+        self.gates = gates or {}  # template name -> bot.json dotted path gating it
+        self.effective_settings: dict = {}
         self.templates = dict(templates)
         self.threshold = threshold
         self.verify_gone = verify_gone
@@ -84,14 +82,42 @@ class BotLoop:
         except Exception:
             return 0, 0
 
+    def _village_overlay(self) -> dict:
+        """Per-step village settings: VillageProfiles raw file for the loaded
+        account wins; static village_settings dict is the fallback."""
+        if self.village_profiles is not None and self.account:
+            try:
+                return self.village_profiles.load_settings_raw(self.account)
+            except Exception:
+                return dict(self.village_settings or {})
+        return dict(self.village_settings or {})
+
+    def load_settings(self) -> dict:
+        """Re-read settings files (no cross-step cache), merge prefs>village."""
+        village = self._village_overlay()
+        if self.settings_store is None:
+            self.effective_settings = merge_settings({}, None, village)
+        else:
+            all_ = self.settings_store.reload_all()
+            raw_app = self.settings_store.load_raw("app")  # unset prefs don't stomp bot.json
+            self.effective_settings = merge_settings(all_["bot"], raw_app, village)
+        return self.effective_settings
+
+    def _gated_off(self, name: str) -> bool:
+        path = self.gates.get(name)
+        return bool(path) and not get_path(self.effective_settings, path, False)
+
     def run_once(self) -> StepResult | None:
         """One scan->act->verify pass over all templates. First hit wins."""
+        self.load_settings()  # every step start: pick up mid-run edits
         self._go(State.SCAN)
         screen = self.device.screenshot()
         if screen is None:
             self._go(State.ERROR, "no screenshot")
             return None
         for name, tpl in self.templates.items():
+            if self._gated_off(name):
+                continue
             found, x, y, score = self.matcher(screen, tpl, self.threshold)
             if not found:
                 self.results.append(StepResult(name, False, x, y, score))

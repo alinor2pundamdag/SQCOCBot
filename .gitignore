@@ -10,3 +10,4 @@ local.properties
 keystore.properties
 bot.json
 assets/settings/bot.json
+*.apk

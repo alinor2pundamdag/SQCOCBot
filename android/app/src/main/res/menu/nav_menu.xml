@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/grp_play">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:title="@string/nav_dash" />
+        <item
+            android:id="@+id/nav_multivillage"
+            android:title="@string/nav_vill" />
+        <item
+            android:id="@+id/nav_homeattack"
+            android:title="@string/nav_attack" />
+        <item
+            android:id="@+id/nav_builderbase"
+            android:title="@string/nav_bb" />
+        <item
+            android:id="@+id/nav_clan"
+            android:title="@string/nav_clan2" />
+        <item
+            android:id="@+id/nav_capital"
+            android:title="@string/nav_cap" />
+        <item
+            android:id="@+id/nav_upgrades"
+            android:title="@string/nav_upg" />
+        <item
+            android:id="@+id/nav_rewards"
+            android:title="@string/nav_rew2" />
+        <item
+            android:id="@+id/nav_createattack"
+            android:title="@string/nav_rec" />
+    </group>
+    <group android:id="@+id/grp_tools">
+        <item
+            android:id="@+id/nav_statistics"
+            android:title="@string/nav_stats" />
+        <item
+            android:id="@+id/nav_emulator"
+            android:title="@string/nav_emu" />
+        <item
+            android:id="@+id/nav_activitylog"
+            android:title="@string/nav_logs" />
+        <item
+            android:id="@+id/nav_settings"
+            android:title="@string/nav_set" />
+        <item
+            android:id="@+id/nav_botmanager"
+            android:title="@string/nav_vill" />
+        <item
+            android:id="@+id/nav_setup"
+            android:title="@string/em_s4" />
+    </group>
+</menu>

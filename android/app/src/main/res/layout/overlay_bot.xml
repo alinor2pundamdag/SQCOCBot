@@ -10,12 +10,30 @@
         android:id="@+id/overlayStatus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SQCOCBot: Idle"
+        android:text="@string/stopped"
         android:textColor="#FFFFFF" />
 
     <Button
         android:id="@+id/overlayToggle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Start/Stop" />
+        android:text="@string/start" />
+
+    <Button
+        android:id="@+id/overlayPause"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/pause" />
+
+    <Button
+        android:id="@+id/overlayStop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/stop" />
+
+    <Button
+        android:id="@+id/overlayEndBattle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/rt_end_now" />
 </LinearLayout>

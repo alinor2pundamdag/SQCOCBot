@@ -1,0 +1,574 @@
+{
+  "generated_by": "tools/gen_template_mapping.py",
+  "mapping": {
+    "apprentice_start_button": {
+      "asset": "templates/apprentice_start_button.webp",
+      "kind": "proxy",
+      "note": "proxy: apprentice unit asset (no UI button asset)",
+      "source": "images/units/apprentice-warden.webp"
+    },
+    "army_ready_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no army-ready marker asset in catalog tree; step degrades to not-ready"
+    },
+    "attack_button": {
+      "asset": "templates/attack_button.webp",
+      "kind": "synonym",
+      "note": "synonym: attack icon asset",
+      "source": "images/icons/attack.webp"
+    },
+    "battle_button": {
+      "asset": "templates/battle_button.webp",
+      "kind": "proxy",
+      "note": "proxy: attack icon asset (no battle-button asset)",
+      "source": "images/icons/attack.webp"
+    },
+    "bb_army_ready_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no BB army-ready marker asset in catalog tree; step degrades to not-ready"
+    },
+    "bb_attack_button": {
+      "asset": "templates/bb_attack_button.webp",
+      "kind": "proxy",
+      "note": "proxy: attack icon asset (no BB-specific attack asset)",
+      "source": "images/icons/attack.webp"
+    },
+    "bb_build_menu_button": {
+      "asset": "templates/bb_build_menu_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no BB build-menu asset)",
+      "source": "images/icons/target.webp"
+    },
+    "bb_deploy_point": {
+      "asset": null,
+      "kind": "null",
+      "reason": "deploy points are screen positions, not assets; step swipes fixed points"
+    },
+    "bb_hero_ability_button": {
+      "asset": "templates/bb_hero_ability_button.webp",
+      "kind": "proxy",
+      "note": "proxy: hero icon asset (no BB ability-button asset)",
+      "source": "images/icons/pekka.webp"
+    },
+    "bb_upgrade_button": {
+      "asset": "templates/bb_upgrade_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up icon asset (no BB upgrade-button asset)",
+      "source": "images/icons/up.webp"
+    },
+    "bb_upgrade_confirm_button": {
+      "asset": "templates/bb_upgrade_confirm_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up icon asset (no BB confirm-button asset)",
+      "source": "images/icons/up.webp"
+    },
+    "bb_wall_button": {
+      "asset": "templates/bb_wall_button.webp",
+      "kind": "synonym",
+      "note": "synonym: BB wall building asset",
+      "source": "images/buildings/bb_wall.webp"
+    },
+    "bb_wall_pay_elixir": {
+      "asset": "templates/bb_wall_pay_elixir.webp",
+      "kind": "synonym",
+      "note": "synonym: elixir resource icon asset",
+      "source": "images/icons/elixir.webp"
+    },
+    "bb_wall_pay_gold": {
+      "asset": "templates/bb_wall_pay_gold.webp",
+      "kind": "synonym",
+      "note": "synonym: gold resource icon asset",
+      "source": "images/icons/gold.webp"
+    },
+    "build_menu_button": {
+      "asset": "templates/build_menu_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no build-menu asset)",
+      "source": "images/icons/target.webp"
+    },
+    "builder_boat_button": {
+      "asset": "templates/builder_boat_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no boat-button asset)",
+      "source": "images/icons/target.webp"
+    },
+    "builders_free_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no builders-free marker asset in catalog tree; worker read degrades to unknown"
+    },
+    "capital_attack_button": {
+      "asset": "templates/capital_attack_button.webp",
+      "kind": "proxy",
+      "note": "proxy: attack icon asset (no capital-specific attack asset)",
+      "source": "images/icons/attack.webp"
+    },
+    "capital_attacks_left_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no attacks-left marker asset in catalog tree; step degrades to unknown count"
+    },
+    "capital_button": {
+      "asset": "templates/capital_button.webp",
+      "kind": "synonym",
+      "note": "synonym: capital icon asset",
+      "source": "images/icons/capital.webp"
+    },
+    "capital_contribute_button": {
+      "asset": "templates/capital_contribute_button.webp",
+      "kind": "proxy",
+      "note": "proxy: capital gold asset (no contribute-button asset)",
+      "source": "images/capital/capgold.webp"
+    },
+    "capital_contribute_confirm_button": {
+      "asset": "templates/capital_contribute_confirm_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up icon asset (no contribute-confirm asset)",
+      "source": "images/icons/up.webp"
+    },
+    "capital_deploy_point": {
+      "asset": null,
+      "kind": "null",
+      "reason": "deploy points are screen positions, not assets; step swipes fixed points"
+    },
+    "capital_fast_exit_button": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no fast-exit button asset in catalog tree; step relies on back gesture"
+    },
+    "capital_hall_upgrade_button": {
+      "asset": "templates/capital_hall_upgrade_button.webp",
+      "kind": "proxy",
+      "note": "proxy: capital hall building asset",
+      "source": "images/buildings/cc_capital_hall.webp"
+    },
+    "capital_spell_button": {
+      "asset": "templates/capital_spell_button.webp",
+      "kind": "proxy",
+      "note": "proxy: capital spell storage asset (no spell-button asset)",
+      "source": "images/capital/spell-storage.webp"
+    },
+    "capital_upgrade_button": {
+      "asset": "templates/capital_upgrade_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up icon asset (no capital upgrade-button asset)",
+      "source": "images/icons/up.webp"
+    },
+    "capital_upgrade_confirm_button": {
+      "asset": "templates/capital_upgrade_confirm_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up icon asset (no capital confirm-button asset)",
+      "source": "images/icons/up.webp"
+    },
+    "castle_cake": {
+      "asset": "templates/castle_cake.webp",
+      "kind": "synonym",
+      "note": "synonym: castle_cake is the Clan Castle Cake snack asset",
+      "source": "images/snacks/clan_castle_cake.webp"
+    },
+    "clan_castle": {
+      "asset": "templates/clan_castle.webp",
+      "kind": "exact",
+      "note": "exact: basename match",
+      "source": "images/buildings/clan_castle.webp"
+    },
+    "clan_chat_button": {
+      "asset": "templates/clan_chat_button.webp",
+      "kind": "proxy",
+      "note": "proxy: castle icon asset (no chat-button asset)",
+      "source": "images/icons/castle.webp"
+    },
+    "clan_games_button": {
+      "asset": "templates/clan_games_button.webp",
+      "kind": "synonym",
+      "note": "synonym: clan games icon asset",
+      "source": "images/icons/games.webp"
+    },
+    "clan_games_challenge_button": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no challenge-button asset in catalog tree; step skips challenge tap"
+    },
+    "clan_games_claim_button": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no claim-button asset in catalog tree; step skips claim tap"
+    },
+    "clan_games_deploy_point": {
+      "asset": null,
+      "kind": "null",
+      "reason": "deploy points are screen positions, not assets; step swipes fixed points"
+    },
+    "clan_games_live_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no live marker asset in catalog tree; step degrades to not-live"
+    },
+    "clock_tower_button": {
+      "asset": "templates/clock_tower_button.webp",
+      "kind": "synonym",
+      "note": "synonym: BB clock tower building asset",
+      "source": "images/buildings/bb_clock_tower.webp"
+    },
+    "collector_dark": {
+      "asset": "templates/collector_dark.webp",
+      "kind": "synonym",
+      "note": "synonym: dark-elixir collector building asset",
+      "source": "images/buildings/hv_dark_elixir_drill.webp"
+    },
+    "collector_elixir": {
+      "asset": "templates/collector_elixir.webp",
+      "kind": "synonym",
+      "note": "synonym: elixir collector building asset",
+      "source": "images/buildings/hv_elixir_collector.webp"
+    },
+    "collector_gold": {
+      "asset": "templates/collector_gold.webp",
+      "kind": "synonym",
+      "note": "synonym: gold collector is the gold mine asset",
+      "source": "images/buildings/hv_gold_mine.webp"
+    },
+    "connection_lost_dialog": {
+      "asset": "templates/connection_lost_dialog.webp",
+      "kind": "proxy",
+      "note": "proxy: close icon asset (no connection-lost screenshot asset)",
+      "source": "images/css/oi-ex-close.webp"
+    },
+    "daily_reward_button": {
+      "asset": "templates/daily_reward_button.webp",
+      "kind": "synonym",
+      "note": "synonym: daily-reward icon asset",
+      "source": "images/css/oi-ex-daily.webp"
+    },
+    "deploy_point_left": {
+      "asset": null,
+      "kind": "null",
+      "reason": "deploy points are screen positions, not assets; step swipes fixed points"
+    },
+    "deploy_point_right": {
+      "asset": null,
+      "kind": "null",
+      "reason": "deploy points are screen positions, not assets; step swipes fixed points"
+    },
+    "deploy_point_top": {
+      "asset": null,
+      "kind": "null",
+      "reason": "deploy points are screen positions, not assets; step swipes fixed points"
+    },
+    "disconnect_dialog": {
+      "asset": "templates/disconnect_dialog.webp",
+      "kind": "proxy",
+      "note": "proxy: close icon asset (no disconnect-dialog screenshot asset)",
+      "source": "images/css/oi-ex-close.webp"
+    },
+    "donate_button": {
+      "asset": "templates/donate_button.webp",
+      "kind": "proxy",
+      "note": "proxy: donate-troops challenge icon (no donate-button asset)",
+      "source": "images/clan_games/Home_Donate_Troops.webp"
+    },
+    "end_battle_button": {
+      "asset": "templates/end_battle_button.webp",
+      "kind": "proxy",
+      "note": "proxy: pause icon asset (no end-battle asset)",
+      "source": "images/icons/pause.webp"
+    },
+    "fast_forward_button": {
+      "asset": "templates/fast_forward_button.webp",
+      "kind": "proxy",
+      "note": "proxy: play icon asset (no fast-forward asset)",
+      "source": "images/icons/play.webp"
+    },
+    "find_match_button": {
+      "asset": "templates/find_match_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no find-match asset)",
+      "source": "images/icons/target.webp"
+    },
+    "forge_button": {
+      "asset": "templates/forge_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no forge-button asset)",
+      "source": "images/icons/target.webp"
+    },
+    "forge_claim_button": {
+      "asset": "templates/forge_claim_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no forge-claim asset)",
+      "source": "images/icons/target.webp"
+    },
+    "forge_craft_button": {
+      "asset": "templates/forge_craft_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no forge-craft asset)",
+      "source": "images/icons/target.webp"
+    },
+    "forge_craft_confirm_button": {
+      "asset": "templates/forge_craft_confirm_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up icon asset (no forge confirm-button asset)",
+      "source": "images/icons/up.webp"
+    },
+    "gear_confirm_button": {
+      "asset": "templates/gear_confirm_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up/confirm icon asset (no confirm-button asset)",
+      "source": "images/icons/up.webp"
+    },
+    "gear_swap_button": {
+      "asset": "templates/gear_swap_button.webp",
+      "kind": "synonym",
+      "note": "synonym: swap icon asset",
+      "source": "images/icons/swap.webp"
+    },
+    "grave_button": {
+      "asset": "templates/grave_button.webp",
+      "kind": "synonym",
+      "note": "synonym: grave icon asset",
+      "source": "images/css/oi-ex-grave.webp"
+    },
+    "helper_hut_button": {
+      "asset": "templates/helper_hut_button.webp",
+      "kind": "synonym",
+      "note": "synonym: helper hut building asset",
+      "source": "images/buildings/hv_helper_hut.webp"
+    },
+    "hero_ability_button": {
+      "asset": "templates/hero_ability_button.webp",
+      "kind": "proxy",
+      "note": "proxy: hero icon asset (no ability-button asset)",
+      "source": "images/icons/pekka.webp"
+    },
+    "hero_gear_button": {
+      "asset": "templates/hero_gear_button.webp",
+      "kind": "proxy",
+      "note": "proxy: hero gear asset (no gear-button asset)",
+      "source": "images/gear/life-gem.webp"
+    },
+    "home_village": {
+      "asset": "templates/home_village.png",
+      "kind": "proxy",
+      "note": "proxy: app logo asset (no home-village marker asset)",
+      "source": "images/icons/logo.png"
+    },
+    "instance_claim_button": {
+      "asset": "templates/instance_claim_button.webp",
+      "kind": "proxy",
+      "note": "proxy: emulator icon asset (no instance-claim asset)",
+      "source": "images/icons/memu.webp"
+    },
+    "instance_take_button": {
+      "asset": "templates/instance_take_button.webp",
+      "kind": "proxy",
+      "note": "proxy: emulator icon asset (no instance-take asset)",
+      "source": "images/icons/memu.webp"
+    },
+    "lab_assistant_start_button": {
+      "asset": "templates/lab_assistant_start_button.webp",
+      "kind": "proxy",
+      "note": "proxy: laboratory building asset (no UI button asset)",
+      "source": "images/buildings/hv_laboratory.webp"
+    },
+    "loot_cart": {
+      "asset": "templates/loot_cart.webp",
+      "kind": "synonym",
+      "note": "synonym: loot cart asset is the Loot Cart Lolly snack icon",
+      "source": "images/snacks/loot_cart_lolly.webp"
+    },
+    "other_device_dialog": {
+      "asset": "templates/other_device_dialog.webp",
+      "kind": "proxy",
+      "note": "proxy: close icon asset (no other-device screenshot asset)",
+      "source": "images/css/oi-ex-close.webp"
+    },
+    "popup_close": {
+      "asset": "templates/popup_close.webp",
+      "kind": "synonym",
+      "note": "synonym: close icon asset",
+      "source": "images/css/oi-ex-close.webp"
+    },
+    "ranked_attack_button": {
+      "asset": "templates/ranked_attack_button.webp",
+      "kind": "proxy",
+      "note": "proxy: attack icon asset (no ranked-specific attack asset)",
+      "source": "images/icons/attack.webp"
+    },
+    "ranked_button": {
+      "asset": "templates/ranked_button.webp",
+      "kind": "proxy",
+      "note": "proxy: trophy icon asset (no ranked-button asset)",
+      "source": "images/icons/trophy.webp"
+    },
+    "rate_never_button": {
+      "asset": "templates/rate_never_button.webp",
+      "kind": "synonym",
+      "note": "synonym: rate-dialog icon asset",
+      "source": "images/css/oi-ex-rate.webp"
+    },
+    "reconnect_button": {
+      "asset": "templates/reconnect_button.webp",
+      "kind": "proxy",
+      "note": "proxy: play icon asset (no reconnect-button asset)",
+      "source": "images/icons/play.webp"
+    },
+    "remove_unneeded_button": {
+      "asset": "templates/remove_unneeded_button.webp",
+      "kind": "proxy",
+      "note": "proxy: target icon asset (no remove-button asset)",
+      "source": "images/icons/target.webp"
+    },
+    "request_button": {
+      "asset": "templates/request_button.webp",
+      "kind": "proxy",
+      "note": "proxy: castle icon asset (no request-button asset)",
+      "source": "images/icons/castle.webp"
+    },
+    "request_send_button": {
+      "asset": "templates/request_send_button.webp",
+      "kind": "proxy",
+      "note": "proxy: castle icon asset (no request-send asset)",
+      "source": "images/icons/castle.webp"
+    },
+    "return_home_button": {
+      "asset": "templates/return_home_button.webp",
+      "kind": "proxy",
+      "note": "proxy: play icon asset (no return-home asset)",
+      "source": "images/icons/play.webp"
+    },
+    "shop_free_gift_button": {
+      "asset": "templates/shop_free_gift_button.webp",
+      "kind": "synonym",
+      "note": "synonym: free-gift icon asset",
+      "source": "images/css/oi-ex-gift.webp"
+    },
+    "snack_bake2": {
+      "asset": "templates/snack_bake2.webp",
+      "kind": "synonym",
+      "note": "synonym: 2x Battle Bake snack asset",
+      "source": "images/snacks/2x_battle_bake.webp"
+    },
+    "snack_bake3": {
+      "asset": "templates/snack_bake3.webp",
+      "kind": "synonym",
+      "note": "synonym: 3x Battle Bake snack asset",
+      "source": "images/snacks/3x_battle_bake.webp"
+    },
+    "snack_bake4": {
+      "asset": "templates/snack_bake4.webp",
+      "kind": "synonym",
+      "note": "synonym: 4x Battle Bake snack asset",
+      "source": "images/snacks/4x_battle_bake.webp"
+    },
+    "snack_bite": {
+      "asset": "templates/snack_bite.webp",
+      "kind": "synonym",
+      "note": "synonym: Builder Bite snack asset",
+      "source": "images/snacks/builder_bite.webp"
+    },
+    "snack_cake": {
+      "asset": "templates/snack_cake.webp",
+      "kind": "synonym",
+      "note": "synonym: Clan Castle Cake snack asset",
+      "source": "images/snacks/clan_castle_cake.webp"
+    },
+    "snack_contract": {
+      "asset": "templates/snack_contract.webp",
+      "kind": "proxy",
+      "note": "proxy: no Challenger Contract asset; target icon is closest",
+      "source": "images/icons/target.webp"
+    },
+    "snack_lolly": {
+      "asset": "templates/snack_lolly.webp",
+      "kind": "synonym",
+      "note": "synonym: Loot Cart Lolly snack asset",
+      "source": "images/snacks/loot_cart_lolly.webp"
+    },
+    "snack_morsel": {
+      "asset": "templates/snack_morsel.webp",
+      "kind": "synonym",
+      "note": "synonym: Mighty Morsel snack asset",
+      "source": "images/snacks/mighty_morsel.webp"
+    },
+    "snack_pancakes": {
+      "asset": "templates/snack_pancakes.webp",
+      "kind": "synonym",
+      "note": "synonym: Power Pancakes snack asset",
+      "source": "images/snacks/power_pancakes.webp"
+    },
+    "snack_slice": {
+      "asset": "templates/snack_slice.webp",
+      "kind": "synonym",
+      "note": "synonym: Clan Castle Slice snack asset",
+      "source": "images/snacks/clan_castle_slice.webp"
+    },
+    "snack_soup": {
+      "asset": "templates/snack_soup.webp",
+      "kind": "synonym",
+      "note": "synonym: Study Soup snack asset",
+      "source": "images/snacks/study_soup.webp"
+    },
+    "snack_star": {
+      "asset": "templates/snack_star.webp",
+      "kind": "synonym",
+      "note": "synonym: Star Bonus Snack asset",
+      "source": "images/snacks/star_bonus_snack.webp"
+    },
+    "snack_treat": {
+      "asset": "templates/snack_treat.webp",
+      "kind": "synonym",
+      "note": "synonym: Training Treat snack asset",
+      "source": "images/snacks/training_treat.webp"
+    },
+    "spell_button": {
+      "asset": "templates/spell_button.webp",
+      "kind": "proxy",
+      "note": "proxy: siege icon asset (no spell-button asset)",
+      "source": "images/icons/siege.webp"
+    },
+    "star_bonus_button": {
+      "asset": "templates/star_bonus_button.webp",
+      "kind": "proxy",
+      "note": "proxy: 3-star icon asset (no star-bonus button asset)",
+      "source": "images/icons/s3.webp"
+    },
+    "star_bonus_claimed_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no claimed marker asset in catalog tree; BB step degrades to unclaimed"
+    },
+    "storages_almost_full_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no storage marker asset in catalog tree; forge step degrades to not-full"
+    },
+    "storages_full_marker": {
+      "asset": null,
+      "kind": "null",
+      "reason": "no storage marker asset in catalog tree; worker read degrades to unknown"
+    },
+    "treasure_hunt_button": {
+      "asset": "templates/treasure_hunt_button.webp",
+      "kind": "synonym",
+      "note": "synonym: treasure icon asset",
+      "source": "images/css/oi-ex-treasure.webp"
+    },
+    "upgrade_button": {
+      "asset": "templates/upgrade_button.webp",
+      "kind": "synonym",
+      "note": "synonym: up icon asset",
+      "source": "images/icons/up.webp"
+    },
+    "upgrade_confirm_button": {
+      "asset": "templates/upgrade_confirm_button.webp",
+      "kind": "proxy",
+      "note": "proxy: up icon asset (no confirm-button asset)",
+      "source": "images/icons/up.webp"
+    }
+  },
+  "resolved": 80,
+  "template_names_count": 97,
+  "unresolved": 17,
+  "version": 1
+}

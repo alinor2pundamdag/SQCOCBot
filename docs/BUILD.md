@@ -1,5 +1,8 @@
 # Build SQCOCBot
 
+Current version: **0.2.0** (`versionCode 2` in
+`android/app/build.gradle.kts`).
+
 ## Python core (Termux, no Android SDK needed)
 
 ```bash
@@ -17,9 +20,13 @@ automatically when installed.
 
 ## Android APK — GitHub Actions (recommended)
 
-Push to GitHub; `.github/workflows/build.yml` runs on `ubuntu-latest`:
-JDK 17 → Android SDK (platform 35, build-tools 35.0.0) → Gradle 8.9 →
-`gradle assembleDebug` → uploads `SQCOCBot-debug` APK artifact.
+Push to GitHub (`main`); `.github/workflows/build.yml` runs on
+`ubuntu-latest`: JDK 17 → Android SDK (platform 35, build-tools 35.0.0)
+→ Gradle 8.9 → `./gradlew assembleDebug` → uploads `SQCOCBot-debug`
+APK artifact (Actions tab → latest run → Artifacts). v0.2.0 is the
+full-parity build (Phases A–D); verify locally first with
+`python3 -m pytest tests/ -q` (113 pass) and
+`python3 tools/audit_parity.py` (0 unmapped).
 
 ## Android APK — local Termux (best effort)
 

@@ -1,0 +1,86 @@
+{
+ "_note": "Copy to settings/bot.json to change the real bot turn. Read again at every step. Spending steps are off until turned on here.",
+ "watchdog": {
+  "restart_after_crash": true
+ },
+ "collect": {
+  "on": true
+ },
+ "snacks": {
+  "on": false,
+  "settings": {
+   "snacks": {
+    "Builder Bite": true,
+    "Lab Licorice": true
+   }
+  }
+ },
+ "request": {
+  "on": false,
+  "settings": {
+   "enabled": true,
+   "remove": "unneeded",
+   "army": {
+    "troops": {
+     "Dragon": 1,
+     "Balloon": 2,
+     "Electro Dragon": 1
+    },
+    "spells": {
+     "Freeze": 1,
+     "Haste": 1,
+     "Ice Block": 1,
+     "Poison": 1
+    },
+    "siege": {
+     "Log Launcher": 1,
+     "Flame Flinger": 1,
+     "Troop Launcher": 1
+    }
+   }
+  }
+ },
+ "donate": {
+  "on": false,
+  "reserve": 0,
+  "order": "bottom_first",
+  "max_taps": 120,
+  "gem_donations": false
+ },
+ "upgrades": {
+  "on": false,
+  "helper_hut": false,
+  "settings": {
+   "max_per_run": 3
+  },
+  "helper_settings": {}
+ },
+ "attacks": {
+  "on": false,
+  "per_turn": 1,
+  "strategy": "drag"
+ },
+ "builder_base": {
+  "on": false,
+  "visit": "star_bonus",
+  "plan": "the_night_witches",
+  "clock": true,
+  "every_minutes": 240,
+  "max_battles": 6,
+  "upgrades": false,
+  "walls": {
+   "on": false,
+   "pay": "elixir",
+   "to_level": 5
+  }
+ },
+ "villages": {
+  "on": false,
+  "order": [
+   1,
+   5
+  ],
+  "rule": "turns",
+  "turns": 1
+ }
+}

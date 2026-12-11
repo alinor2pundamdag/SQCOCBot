@@ -14,8 +14,10 @@ import android.widget.Button
 import android.widget.TextView
 
 /**
- * Floating start/stop overlay (SYSTEM_ALERT_WINDOW). Stub: shows status
- * and toggles CaptureService. Real bot controls wire in later.
+ * Floating start/stop overlay (SYSTEM_ALERT_WINDOW). Phase D: every
+ * button drives the SAME shared BotUiState.control as MainActivity and
+ * the foreground notification. Start requires a MediaProjection result
+ * (MainActivity owns that flow); the overlay toggles pause/stop/end.
  */
 class OverlayController(private val context: Context) {
 
@@ -40,6 +42,23 @@ class OverlayController(private val context: Context) {
         status = root.findViewById(R.id.overlayStatus)
         root.findViewById<Button>(R.id.overlayToggle).setOnClickListener {
             status?.text = if (CaptureServiceRunning.toggle(context)) "Running" else "Stopped"
+        }
+        root.findViewById<Button>(R.id.overlayPause).setOnClickListener {
+            if (BotUiState.control.state == ControlState.PAUSED) {
+                BotUiState.resume()
+                status?.text = "Running"
+            } else {
+                BotUiState.pause()
+                status?.text = "Paused"
+            }
+        }
+        root.findViewById<Button>(R.id.overlayStop).setOnClickListener {
+            BotUiState.stop(context)
+            status?.text = "Stopped"
+        }
+        root.findViewById<Button>(R.id.overlayEndBattle).setOnClickListener {
+            BotUiState.endBattleNow(context)
+            status?.text = "Stopped"
         }
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
@@ -67,7 +86,12 @@ class OverlayController(private val context: Context) {
     }
 }
 
-/** Tiny holder so overlay/main can toggle the capture service. */
+/** Overlay toggle: drives the SAME shared control as every other path.
+ *  Stopping only flags the control (loop exits after the current step
+ *  and CaptureService stopSelf()s from its finally block) — never an
+ *  immediate stopService, which would race onDestroy mid-step.
+ *  Starting requires a MediaProjection result from MainActivity; the
+ *  overlay only stops. Start path lives in MainActivity. */
 object CaptureServiceRunning {
     @Volatile
     var isRunning: Boolean = false
@@ -75,10 +99,8 @@ object CaptureServiceRunning {
     fun toggle(context: Context): Boolean {
         isRunning = !isRunning
         if (!isRunning) {
-            context.stopService(Intent(context, CaptureService::class.java))
+            BotUiState.stop(context)
         }
-        // Starting requires a MediaProjection result from MainActivity;
-        // the overlay only stops. Start path lives in MainActivity.
         return isRunning
     }
 }

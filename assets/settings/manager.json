@@ -1,0 +1,15 @@
+{
+ "frida_ports": {
+  "0": 41403,
+  "1": 41413,
+  "2": 41367,
+  "3": 41433
+ },
+ "auto_fix_root": true,
+ "frida_port_base": 0,
+ "keep_performance": false,
+ "memu_install_dir": "",
+ "adb_path": "",
+ "scan_fixed_drives": true,
+ "scan_depth": 3
+}
