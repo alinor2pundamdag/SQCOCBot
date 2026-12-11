@@ -72,7 +72,8 @@ BOT_FIELDS = [
     Field("villages.turns", "int", 1, min_value=0),
 ]
 
-# --- app-settings.json prefs.* : 53 checklist keys + prefs.swipeNav (F2, BLUEPRINT §3) ---
+# --- app-settings.json prefs.* : 53 checklist keys + swipeNav (F2, BLUEPRINT §3)
+#     + ocrOn/templatePack (F3) + 7 hardening (F5) + 3 Shizuku (G5, BLUEPRINT_V031 §3) ---
 _B = lambda p, d=False: Field(p, "bool", d)  # noqa: E731
 PREF_FIELDS = [
     Field("lang", "str", "en", enum=LANGS),
@@ -107,6 +108,13 @@ PREF_FIELDS = [
     Field("upKeep", "int", 0, min_value=0),
     Field("bbEvery", "int", 240, min_value=0),
     _B("bbBusy"), _B("Farming"), _B("Ranked"),
+    # G5 (BLUEPRINT_V031 §3): Shizuku master gate + capture/input method.
+    # shizukuEnabled defaults OFF — the user enables it after pairing
+    # (docs/SETTINGS_DEFAULTS.md rationale); captureMethod/inputMethod
+    # default "auto" (Shizuku when ready, consent/a11y path otherwise).
+    _B("shizukuEnabled"),
+    Field("captureMethod", "str", "auto", enum=("auto", "screencap", "projection")),
+    Field("inputMethod", "str", "auto", enum=("auto", "input", "accessibility")),
 ]
 
 EXTRAS_FIELDS = [Field("shop_free_gift", "bool", False)]

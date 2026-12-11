@@ -65,6 +65,22 @@ fun shizukuStatus(p: ShizukuProbe): String = when {
 fun binderReceivedDecision(hadBinder: Boolean): String =
     if (hadBinder) "reprobe" else "first_bind"
 
+/**
+ * G5: badge tone for the Settings status card (mirror of
+ * shizuku_status_tone in core/shizuku.py). Tones match the
+ * design-system badge drawables (UiCommon.badge): ready=ok,
+ * off=info, missing=bad, needs-action=warn. Unknown kinds degrade
+ * to info (never crash the card).
+ */
+fun shizukuStatusToneG5(status: String): String = when (status) {
+    ST_READY_G3 -> "ok"
+    ST_DISABLED_G3 -> "info"
+    ST_NOT_INSTALLED_G3 -> "bad"
+    ST_NOT_STARTED_G3 -> "warn"
+    ST_PERMISSION_G3 -> "warn"
+    else -> "info"
+}
+
 object ShizukuBridge {
 
     private const val TAG = "ShizukuBridge"
@@ -115,6 +131,17 @@ object ShizukuBridge {
     /** True only when every gate passed (capture decisions use this). */
     fun isReady(context: Context, enabled: Boolean): Boolean =
         status(context, enabled) == ST_READY_G3
+
+    /** G5: launch intent for the Shizuku app (Settings "Open Shizuku"
+     *  fix link + boot-guide dialog). null when Shizuku is not
+     *  installed — the caller then shows the GitHub-APK install note
+     *  (there is NO in-app download; guidance text only). Never throws. */
+    fun launchIntent(context: Context): android.content.Intent? = try {
+        context.packageManager.getLaunchIntentForPackage(SHIZUKU_PKG_G3)
+    } catch (t: Throwable) {
+        Log.w(TAG, "shizuku launchIntent failed: ${t.message}")
+        null
+    }
 
     /** Request the Shizuku permission dialog (runtime-permission style;
      *  the result listener UI lands in G5). Never throws. */

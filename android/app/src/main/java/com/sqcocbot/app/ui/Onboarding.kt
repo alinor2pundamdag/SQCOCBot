@@ -47,6 +47,28 @@ class OnboardingFragment : BasePageFragment() {
         infoRes(R.string.oem_desc)
         OemSteps.render(ctx, currentParent() as android.widget.LinearLayout)
 
+        // G5 (BLUEPRINT_V031 §3): optional Shizuku — pairing guide
+        // TEXT only (no in-app download, honest), plain language,
+        // Honor 200 Pro wireless-debugging steps. Shizuku stays
+        // optional: everything works without it (progressive
+        // enhancement); the guide explains what it adds.
+        section(R.string.g5_shizuku_title)
+        infoRes(R.string.g5_shizuku_desc)
+        infoRes(R.string.g5_pair_title)
+        infoRes(R.string.g5_pair_1)
+        infoRes(R.string.g5_pair_2)
+        infoRes(R.string.g5_pair_3)
+        infoRes(R.string.g5_pair_4)
+        infoRes(R.string.g5_pair_note)
+        button(R.string.g5_fix_start) {
+            val it = com.sqcocbot.app.ShizukuBridge.launchIntent(ctx)
+            if (it != null) {
+                startActivity(it)
+            } else {
+                info(getString(R.string.g5_install_note))
+            }
+        }
+
         // Accessibility.
         val a11yOn = BotAccessibilityService.isEnabled(ctx)
         info("${getString(R.string.e_guard)}: ${if (a11yOn) getString(R.string.em_ok) else getString(R.string.em_missing)}")

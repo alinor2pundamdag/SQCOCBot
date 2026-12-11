@@ -107,17 +107,17 @@ way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).
 
 ## Phase G3 exceptions / notes
 
-- **Shizuku prefs not yet in the schema**: `prefs.shizukuEnabled`
-  (default OFF), `prefs.captureMethod` (auto/screencap/projection,
-  default auto) and `prefs.inputMethod` (G4: auto/input/
-  accessibility, default auto) are READ from the raw app store in
-  G3/G4 (`optString`/`optBoolean` with defaults, so a missing key is
-  fine) but are NOT yet in `PREF_FIELDS`/Settings UI — that binding
-  lands in G5 (BLUEPRINT_V031 §7). Keeping them out of the schema
-  now avoids audit-unmapped keys before the UI exists; the core
-  decision logic (`core/shizuku.py`, `core/screencap.py`,
-  `core/shell_input.py`, `core/watchdog_restart.py`, Kotlin mirrors)
-  is fully tested independent of the schema.
+- **Shizuku prefs — RESOLVED in G5** (was: not yet in the schema):
+  `prefs.shizukuEnabled` (default OFF), `prefs.captureMethod`
+  (auto/screencap/projection, default auto) and `prefs.inputMethod`
+  (auto/input/accessibility, default auto) are now in
+  `PREF_FIELDS`/golden/app-settings.json/Kotlin defaults (66 prefs)
+  AND bound in the Settings UI (G5 status card). G3/G4 read them
+  from the raw store with `optString`/`optBoolean` defaults, so the
+  migration was drop-in; the core decision logic
+  (`core/shizuku.py`, `core/screencap.py`, `core/shell_input.py`,
+  `core/watchdog_restart.py`, Kotlin mirrors) was fully tested
+  independent of the schema. Rationale: docs/SETTINGS_DEFAULTS.md.
 - **Shizuku is optional** (progressive enhancement): with the Shizuku
   app absent/dead, `ShizukuBridge` reports a non-ready status and the
   capture path falls back to MediaProjection exactly as in v0.3.0 —
@@ -131,7 +131,8 @@ way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).
   holds the stuck 0.0 values) and consumed once by the next
   `startShellInputIfEnabled` (persisted scales win over the live
   `settings get` capture). Runtime-only key — NOT in PREF_FIELDS /
-  Settings UI (like the G3 Shizuku prefs, schema binding is G5);
+  Settings UI (deliberate: it is runtime state, not a user setting —
+  unlike the G3 Shizuku prefs, which G5 bound to the schema);
   read/written via the raw app store with `optJSONArray` defaults.
 - **Watchdog driver is app-side** (G4 gate fix #2): an app-side
   ticker cannot observe its OWN process death — full survive-an-OEM-
@@ -139,3 +140,23 @@ way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).
   ARCHITECTURE.md G4 #4). The driver covers service-level restarts
   while the process lives; the kill-switch (user stop disarms) is
   complete either way.
+
+## Phase G5 exceptions / notes
+
+- **`g5_*` strings are EN-only** (43 keys, `gen_strings.py`
+  EXTRA_ENGLISH): Shizuku status card + pairing guide + boot-offer
+  copy — same pattern as the F3–F6 and G2/G4 extras. The other 16
+  langs fall back to English (gen_strings merges), so the app never
+  shows a missing-key; translations can land later without touching
+  the schema.
+- **Boot coordination is notify-only** (S4, `core/boot_coord.py` +
+  `BootCoordination.kt`): BootReceiver never starts the service by
+  itself — the pending_boot_start flag makes MainActivity OFFER the
+  headless start (Shizuku ready) or the start-Shizuku guide on first
+  launch. Capture starts only on an explicit user action (the
+  dialog's Start button); no auto-capture without consent, with or
+  without Shizuku.
+- **Watchdog status card is a snapshot** (`WatchdogStatus` holder):
+  CaptureService syncs it per tick + on teardown; when the bot is
+  not running the card reads "disarmed (bot not running)" with the
+  last-known restart info — labelled, never claimed as live.

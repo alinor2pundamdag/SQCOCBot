@@ -77,3 +77,17 @@ def binder_received_decision(had_binder: bool) -> str:
     churn while the state is unchanged).
     """
     return "reprobe" if had_binder else "first_bind"
+
+
+def shizuku_status_tone(status: str) -> str:
+    """G5 Settings-card badge tone for a status kind (Kotlin mirror:
+    shizukuStatusToneG5). Tones match the design-system badge drawables
+    (UiCommon.badge): ready=ok, off=info, missing=bad, needs-action=warn.
+    Unknown kinds degrade to info (never crash the card)."""
+    return {
+        ST_READY: "ok",
+        ST_DISABLED: "info",
+        ST_NOT_INSTALLED: "bad",
+        ST_NOT_STARTED: "warn",
+        ST_PERMISSION: "warn",
+    }.get(status, "info")

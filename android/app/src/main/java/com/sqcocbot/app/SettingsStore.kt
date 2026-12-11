@@ -64,6 +64,10 @@ class SettingsStore(private val dir: File) {
         put("cart", false); put("maxLvl", false); put("removeU", true)
         put("upKeep", 0); put("bbEvery", 240); put("bbBusy", false)
         put("Farming", false); put("Ranked", false)
+        // G5 (BLUEPRINT_V031 §3): Shizuku master gate (OFF until the
+        // user pairs + enables) + capture/input method ("auto" =
+        // Shizuku when ready, consent/a11y path otherwise).
+        put("shizukuEnabled", false); put("captureMethod", "auto"); put("inputMethod", "auto")
     }
 
     fun appDefaults(): JSONObject = JSONObject()

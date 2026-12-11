@@ -1186,6 +1186,131 @@ class SettingsFragment : BasePageFragment() {
         button(R.string.oem_refresh) { renderOem() }
         closeCard()
 
+        // ---- G5 Shizuku status card (BLUEPRINT_V031 §3 S4 + settings UI) ----
+        // Live 5-state badge + fix link, capture/input method dropdowns,
+        // watchdog snapshot, pairing guide (text only — no in-app
+        // download). Shizuku is OPTIONAL: gate OFF -> badge "Off",
+        // nothing else nags (progressive enhancement, honest).
+        section(R.string.g5_shizuku_title)
+        used += R.string.g5_shizuku_title
+        infoRes(R.string.g5_shizuku_desc).also { used += R.string.g5_shizuku_desc }
+        check(R.string.g5_shizuku_toggle, "prefs.shizukuEnabled").also { used += R.string.g5_shizuku_toggle }
+        val shizStatusBox = android.widget.LinearLayout(requireContext()).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+        }
+        currentParent().addView(shizStatusBox)
+        fun renderShizStatus() {
+            shizStatusBox.removeAllViews()
+            val sctx = requireContext()
+            val enabled = readValue("prefs.shizukuEnabled") as? Boolean ?: false
+            val status = try {
+                com.sqcocbot.app.ShizukuBridge.status(sctx, enabled)
+            } catch (_: Throwable) {
+                com.sqcocbot.app.ST_DISABLED_G3
+            }
+            // Colored badge (5 states) — same drawables as UiCommon.badge,
+            // tone from the pure shizukuStatusToneG5 decision.
+            val badgeBg = when (com.sqcocbot.app.shizukuStatusToneG5(status)) {
+                "ok" -> R.drawable.bg_badge_ok
+                "warn" -> R.drawable.bg_badge_warn
+                "bad" -> R.drawable.bg_badge_bad
+                else -> R.drawable.bg_badge_info
+            }
+            val badgeText = getString(
+                when (status) {
+                    com.sqcocbot.app.ST_READY_G3 -> R.string.g5_st_ready
+                    com.sqcocbot.app.ST_NOT_INSTALLED_G3 -> R.string.g5_st_not_installed
+                    com.sqcocbot.app.ST_NOT_STARTED_G3 -> R.string.g5_st_not_started
+                    com.sqcocbot.app.ST_PERMISSION_G3 -> R.string.g5_st_permission
+                    else -> R.string.g5_st_disabled
+                }
+            )
+            shizStatusBox.addView(TextView(sctx).apply {
+                text = badgeText
+                setBackgroundResource(badgeBg)
+                setTextAppearance(R.style.TextAppearance_SQCOCBot_Tiny)
+                setPadding(dp(8), dp(2), dp(8), dp(2))
+            })
+            fun noteRes(res: Int) {
+                shizStatusBox.addView(TextView(sctx).apply {
+                    text = getString(res)
+                    setTextAppearance(R.style.TextAppearance_SQCOCBot_Body)
+                    setPadding(0, dp(2), 0, dp(2))
+                })
+            }
+            // Fix link per state: not_started/permission -> open Shizuku
+            // (tap Start / grant there); not_installed -> GitHub-APK note
+            // (rikka.shizuku releases; NO in-app download, honest).
+            when (status) {
+                com.sqcocbot.app.ST_NOT_STARTED_G3,
+                com.sqcocbot.app.ST_PERMISSION_G3 -> {
+                    if (status == com.sqcocbot.app.ST_PERMISSION_G3) {
+                        noteRes(R.string.g5_perm_note)
+                    }
+                    shizStatusBox.addView(
+                        android.widget.Button(sctx, null, R.style.Widget_SQCOCBot_Button_Ghost).apply {
+                            text = getString(R.string.g5_fix_start)
+                            setOnClickListener { openShizuku() }
+                        }
+                    )
+                }
+                com.sqcocbot.app.ST_NOT_INSTALLED_G3 -> noteRes(R.string.g5_install_note)
+                else -> Unit
+            }
+        }
+        renderShizStatus()
+        button(R.string.oem_refresh) { renderShizStatus() }
+        // Capture/input method dropdowns (G3/G4 decisions, G5 bindings).
+        dropdown(
+            R.string.g5_capture_method, "prefs.captureMethod",
+            listOf("auto", "screencap", "projection"),
+            listOf(R.string.g5_cap_auto, R.string.g5_cap_screencap, R.string.g5_cap_projection)
+        ).also { used += R.string.g5_capture_method }
+        infoRes(R.string.g5_capture_method_desc).also { used += R.string.g5_capture_method_desc }
+        dropdown(
+            R.string.g4_input_title, "prefs.inputMethod",
+            listOf("auto", "input", "accessibility"),
+            listOf(R.string.g5_inp_auto, R.string.g5_inp_input, R.string.g5_inp_a11y)
+        ).also { used += R.string.g4_input_title }
+        infoRes(R.string.g4_input_desc).also { used += R.string.g4_input_desc }
+        // Watchdog snapshot (honest: "disarmed (bot not running)" when
+        // idle; last-restart info is a labelled snapshot, not live).
+        run {
+            val wd = com.sqcocbot.app.WatchdogStatus
+            info(getString(
+                R.string.g5_wd_status,
+                if (wd.armed) getString(R.string.g5_wd_armed) else getString(R.string.g5_wd_disarmed)
+            ))
+            val last = wd.lastRestartAtMs
+            if (last > 0L) {
+                val okText = if (wd.lastRestartOk == true) {
+                    getString(R.string.g5_wd_ok)
+                } else {
+                    getString(R.string.g5_wd_fail)
+                }
+                val time = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
+                    .format(java.util.Date(last))
+                info(getString(R.string.g5_wd_last, "$time ($okText)"))
+            } else {
+                infoRes(R.string.g5_wd_last_none).also { used += R.string.g5_wd_last_none }
+            }
+            info(getString(
+                R.string.g5_wd_retries,
+                (com.sqcocbot.app.MAX_RETRIES_G4 - wd.attempt).coerceAtLeast(0),
+                com.sqcocbot.app.MAX_RETRIES_G4
+            ))
+        }
+        infoRes(R.string.g5_oem_link).also { used += R.string.g5_oem_link }
+        // Pairing guide (plain language, Honor 200 Pro steps; text only).
+        section(R.string.g5_pair_title)
+        used += R.string.g5_pair_title
+        infoRes(R.string.g5_pair_1).also { used += R.string.g5_pair_1 }
+        infoRes(R.string.g5_pair_2).also { used += R.string.g5_pair_2 }
+        infoRes(R.string.g5_pair_3).also { used += R.string.g5_pair_3 }
+        infoRes(R.string.g5_pair_4).also { used += R.string.g5_pair_4 }
+        infoRes(R.string.g5_pair_note).also { used += R.string.g5_pair_note }
+        closeCard()
+
         section(R.string.set_lic)
         used += R.string.set_lic
         infoRes(R.string.beginner).also { used += R.string.beginner }
@@ -1325,5 +1450,19 @@ class SettingsFragment : BasePageFragment() {
 
         addRemainingInfos(PageTexts.settings, used)
         return scrollWrap(root)
+    }
+
+    /** G5: open the Shizuku app (status-card fix link). When Shizuku
+     *  is not installed, show the GitHub-APK note instead — there is
+     *  NO in-app download (guidance text only, honest). */
+    private fun openShizuku() {
+        val intent = com.sqcocbot.app.ShizukuBridge.launchIntent(requireContext())
+        if (intent != null) {
+            startActivity(intent)
+        } else {
+            android.widget.Toast.makeText(
+                requireContext(), R.string.g5_install_note, android.widget.Toast.LENGTH_LONG
+            ).show()
+        }
     }
 }

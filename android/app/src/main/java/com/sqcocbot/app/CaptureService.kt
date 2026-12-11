@@ -123,9 +123,13 @@ class CaptureService : Service() {
      *  ticker calling [WatchdogDriver.tick] every POLL_INTERVAL_MS_G4
      *  (pidof via the shell binder -> restartHeadless with backoff).
      *  Before this fix nothing polled: onPoll/pidAlive/restartHeadless
-     *  had zero callers and the watchdog never fired. */
+     *  had zero callers and the watchdog never fired.
+     *  G5: upMs wires the REAL uptime (ms since armed) into the
+     *  healthy-reset decision (stricter ladder reset — note (b)). */
     private var watchdogThread: HandlerThread? = null
     private var watchdogHandler: Handler? = null
+    @Volatile
+    private var watchdogArmedAtMs: Long = 0L
     private val watchdogDriver = WatchdogDriver(
         watchdog = watchdog,
         pollAlive = {
@@ -149,6 +153,7 @@ class CaptureService : Service() {
             watchdogHandler?.postDelayed({ action() }, delayMs)
                 ?: run(action) // no handler yet: run immediately (defensive)
         },
+        upMs = { System.currentTimeMillis() - watchdogArmedAtMs },
     )
 
     /** UserService connection: binder in -> start the loop; binder
@@ -726,6 +731,7 @@ class CaptureService : Service() {
         val shizukuReady = ShizukuBridge.isReady(
             this, prefs?.optBoolean("shizukuEnabled", false) ?: false)
         if (!shizukuReady) return
+        watchdogArmedAtMs = System.currentTimeMillis()
         watchdogDriver.start()
         BotApp.shizukuWatchdogActive = true
         // Ticker thread (paired teardown in onDestroy).
@@ -737,6 +743,10 @@ class CaptureService : Service() {
             override fun run() {
                 if (watchdogThread == null) return
                 watchdogDriver.tick()
+                // G5: keep the Settings-card snapshot in sync (honest
+                // display: armed/attempt/last-restart, not a second
+                // source of truth).
+                WatchdogStatus.sync(watchdog, watchdogDriver)
                 watchdogHandler?.postDelayed(this, POLL_INTERVAL_MS_G4)
             }
         }
@@ -1105,6 +1115,7 @@ class CaptureService : Service() {
         // tear the poll ticker down (paired with startWatchdogIfEnabled)
         // so a user-stopped bot is NEVER resurrected.
         watchdogDriver.stop()
+        WatchdogStatus.disarm() // G5: Settings card shows disarmed (paired with the ticker)
         watchdogHandler?.removeCallbacksAndMessages(null)
         watchdogHandler = null
         watchdogThread?.quitSafely()

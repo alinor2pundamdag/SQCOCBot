@@ -20,6 +20,12 @@ import android.util.Log
  * STALE: it is cleared (no phantom "bot was running" after a
  * force-stop from Settings) and the re-arm stays notify-only — never
  * an auto-start without consent.
+ *
+ * G5 S4 (BLUEPRINT_V031 §3): Shizuku coordination — when the Shizuku
+ * gate is ON, the notification copy depends on the live Shizuku state
+ * (headless-offer vs guide), and the pending_boot_start flag is set
+ * for MainActivity to OFFER the headless start on first launch.
+ * Notify-only, always: the receiver never starts the service itself.
  */
 class BootReceiver : BroadcastReceiver() {
 
@@ -50,8 +56,47 @@ class BootReceiver : BroadcastReceiver() {
                 // does not re-prompt from a dead state.
                 sp.edit().putBoolean(KEY_WAS_RUNNING, false).apply()
             }
-            // Re-arm: prompt for fresh MediaProjection consent. The bot
-            // loop starts only after MainActivity obtains it (Start flow).
+            // G5 S4 (BLUEPRINT_V031 §3): Shizuku coordination. The
+            // decision picks the notification copy; for the two
+            // Shizuku paths the pending_boot_start flag is set
+            // (timestamp + version, G1 #7 freshness rules) so
+            // MainActivity can OFFER the headless start on first
+            // launch. Notify-only: the receiver never starts the
+            // service by itself (no auto-capture without consent).
+            val shizEnabled = prefs.optBoolean("shizukuEnabled", false)
+            val shizReady = try {
+                ShizukuBridge.isReady(context, shizEnabled)
+            } catch (t: Throwable) {
+                false
+            }
+            val decision = bootStartDecisionG5(
+                wdBoot = true, // reArm already requires wdBoot
+                wasRunning = wasRunning,
+                wasRunningFresh = !d.stale,
+                shizukuEnabled = shizEnabled,
+                shizukuReady = shizReady,
+            )
+            if (decision == BOOT_HEADLESS_G5 || decision == BOOT_GUIDE_G5) {
+                sp.edit()
+                    .putBoolean(KEY_PENDING_BOOT, true)
+                    .putLong(KEY_PENDING_AT, System.currentTimeMillis())
+                    .putString(KEY_PENDING_VER, curVer)
+                    .apply()
+            }
+            // Re-arm: prompt for fresh MediaProjection consent (or the
+            // Shizuku headless path). The bot loop starts only after an
+            // explicit user action (MainActivity Start flow / dialog).
+            val text = when (decision) {
+                BOOT_HEADLESS_G5 ->
+                    context.getString(R.string.g5_boot_notif_headless)
+                BOOT_GUIDE_G5 ->
+                    context.getString(R.string.g5_boot_notif_guide)
+                else -> if (d.stale) {
+                    "Bot was running a while ago — tap to re-grant capture and resume"
+                } else {
+                    "Bot was running before reboot — tap to re-grant capture and resume"
+                }
+            }
             val launch = Intent(context, MainActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             val pi = android.app.PendingIntent.getActivity(
@@ -65,11 +110,6 @@ class BootReceiver : BroadcastReceiver() {
                     CHANNEL_ID, "SQCOCBot", android.app.NotificationManager.IMPORTANCE_DEFAULT
                 )
             )
-            val text = if (d.stale) {
-                "Bot was running a while ago — tap to re-grant capture and resume"
-            } else {
-                "Bot was running before reboot — tap to re-grant capture and resume"
-            }
             val notif = androidx.core.app.NotificationCompat.Builder(context, CHANNEL_ID)
                 .setContentTitle("SQCOCBot")
                 .setContentText(text)
@@ -78,7 +118,7 @@ class BootReceiver : BroadcastReceiver() {
                 .setAutoCancel(true)
                 .build()
             nm.notify(NOTIF_ID, notif)
-            Log.i(TAG, "boot: wdBoot on + wasRunning (stale=${d.stale}) — posted re-arm notification")
+            Log.i(TAG, "boot: wdBoot on + wasRunning (stale=${d.stale}, decision=$decision) — posted re-arm notification")
         } catch (t: Throwable) {
             Log.w(TAG, "boot receiver failed: ${t.message}")
         }
@@ -86,7 +126,13 @@ class BootReceiver : BroadcastReceiver() {
 
     companion object {
         private const val TAG = "BootReceiver"
-        private const val PREFS = "sqcocbot_boot"
+
+        // Shared prefs file + keys (internal: MainActivity consumes the
+        // G5 pending_boot_start flag; recordRunning writes wasRunning).
+        internal const val PREFS = "sqcocbot_boot"
+        internal const val KEY_PENDING_BOOT = "pending_boot_start"
+        internal const val KEY_PENDING_AT = "pending_boot_at"
+        internal const val KEY_PENDING_VER = "pending_boot_version"
         private const val KEY_WAS_RUNNING = "was_running"
         private const val KEY_WAS_AT = "was_running_at"
         private const val KEY_WAS_VERSION = "was_running_version"

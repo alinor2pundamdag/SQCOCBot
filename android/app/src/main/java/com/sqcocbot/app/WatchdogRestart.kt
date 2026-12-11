@@ -235,6 +235,24 @@ class ShellWatchdog(
  * is NEVER resurrected (the ticker is the only restart trigger, and a
  * stopped driver never fires again). [start] re-arms (paired).
  *
+ * G5 note (a) restart result: the boolean the restart call returns is
+ * RECORDED ([lastRestartOk] / [lastRestartAtMs] — the Settings
+ * watchdog card reads them) instead of being discarded. The retry
+ * budget is still burned by DEAD POLLS, not by restart success —
+ * bounded behavior unchanged: a restart the shell accepted counts as
+ * one attempt even if the service fails to come back; the next dead
+ * poll burns the next slot.
+ *
+ * G5 note (b) healthy reset: [healthyResetDecisionG4] is now WIRED
+ * into [tick] (it used to be a pure function nobody called): a
+ * restarted service resets the backoff ladder only after being
+ * continuously up for HEALTHY_AFTER_MS_G4 (stricter than "any alive
+ * poll resets" — quick kill/restart cycles escalate the ladder
+ * instead of resetting it to 1s). [upMs] defaults permissive (always
+ * healthy) so callers without an uptime source — and the pre-G5
+ * tests — keep the old behavior; CaptureService wires the real
+ * uptime (ms since the driver was armed).
+ *
  * Honest limit (KDoc, not overclaim): an app-side ticker cannot observe
  * its OWN process death (if the process dies, the ticker dies with it)
  * — it covers service-level restarts while the process lives and keeps
@@ -250,7 +268,19 @@ class WatchdogDriver(
     private val pollAlive: () -> Boolean,
     private val restart: () -> Boolean,
     private val schedule: (delayMs: Long, action: () -> Unit) -> Unit,
+    private val upMs: () -> Long = { HEALTHY_AFTER_MS_G4 },
 ) {
+    /** G5 note (a): recorded restart result (Settings watchdog card).
+     *  null = no restart attempted yet. */
+    @Volatile
+    var lastRestartOk: Boolean? = null
+        private set
+
+    /** Wall-clock ms of the last restart attempt (0 = none yet). */
+    @Volatile
+    var lastRestartAtMs: Long = 0L
+        private set
+
     /** One poll cycle (the ticker body). Returns the tick decision. */
     fun tick(): WdTickG4 {
         if (!watchdog.active) return WdTickG4("none", 0L, watchdog.state.attempt, "")
@@ -261,9 +291,19 @@ class WatchdogDriver(
             // burn the restart budget on an unobservable state.
             true
         }
+        // G5 note (b): a service that is back but not yet continuously
+        // healthy keeps the ladder (no reset) until HEALTHY_AFTER_MS_G4.
+        if (alive && watchdog.state.attempt > 0 &&
+            !healthyResetDecisionG4(upMs(), attempt = watchdog.state.attempt)
+        ) {
+            return WdTickG4("wait", 0L, watchdog.state.attempt, "healthy-wait")
+        }
         val tick = watchdog.onPoll(alive)
         if (tick.action == "restart") {
-            schedule(tick.delayMs) { restart() }
+            schedule(tick.delayMs) {
+                lastRestartOk = restart()
+                lastRestartAtMs = System.currentTimeMillis()
+            }
         }
         return tick
     }
@@ -277,5 +317,34 @@ class WatchdogDriver(
      *  with [start]; CaptureService onDestroy + ACTION_STOP path). */
     fun stop() {
         watchdog.disarm()
+    }
+}
+
+/**
+ * G5: shared watchdog status snapshot for the Settings card (honest
+ * display, not a second source of truth): CaptureService updates it
+ * while the service runs (arm/tick/teardown); the card reads it. When
+ * the bot is not running the card shows "disarmed (bot not running)"
+ * with the last known restart info — labelled, never stale-claimed as
+ * live. Mirror: none in Python (UI-only holder; the decisions live in
+ * [WatchdogDriver]/[ShellWatchdog]).
+ */
+object WatchdogStatus {
+    @Volatile var armed: Boolean = false
+    @Volatile var attempt: Int = 0
+    @Volatile var lastRestartOk: Boolean? = null
+    @Volatile var lastRestartAtMs: Long = 0L
+
+    /** Pull the live snapshot from the controller/driver (per tick). */
+    fun sync(watchdog: ShellWatchdog, driver: WatchdogDriver) {
+        armed = watchdog.active
+        attempt = watchdog.state.attempt
+        lastRestartOk = driver.lastRestartOk
+        lastRestartAtMs = driver.lastRestartAtMs
+    }
+
+    /** Teardown (service destroyed / watchdog disarmed). */
+    fun disarm() {
+        armed = false
     }
 }

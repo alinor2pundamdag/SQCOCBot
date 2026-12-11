@@ -154,6 +154,92 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         if (!BotAccessibilityService.isEnabled(this)) {
             statusText.text = getString(R.string.pf_coc_t)
         }
+        // G5 S4: consume the pending_boot_start flag set by
+        // BootReceiver (boot while the bot was running + Shizuku gate
+        // ON). Offers the headless start (Shizuku ready) or the
+        // start-Shizuku guide (off) — an explicit user action, never
+        // an auto-start (honest: no capture without consent).
+        consumeBootStart()
+    }
+
+    /**
+     * G5 S4: consume the pending_boot_start flag (BootReceiver set it
+     * at boot; the notification tapped here). Freshness rules are the
+     * G1 #7 ones (timestamp + version; stale -> cleared silently).
+     * Shizuku is RE-PROBED here — it may have come up between the boot
+     * notification and the tap (trusted-Wi-Fi auto-start on A13+).
+     * Ready -> headless-offer dialog (Start -> CaptureService HEADLESS,
+     * no MediaProjection consent needed); off -> guide dialog with an
+     * Open-Shizuku link; gate OFF at consume time -> nothing.
+     */
+    private fun consumeBootStart() {
+        val sp = getSharedPreferences(BootReceiver.PREFS, MODE_PRIVATE)
+        val pending = sp.getBoolean(BootReceiver.KEY_PENDING_BOOT, false)
+        val at = sp.getLong(BootReceiver.KEY_PENDING_AT, 0L)
+        val ver = sp.getString(BootReceiver.KEY_PENDING_VER, null)
+        val curVer = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (t: Throwable) {
+            null
+        }
+        val state = bootFlagStateG5(pending, at, ver, System.currentTimeMillis(), curVer)
+        if (state != "fresh") {
+            if (pending) {
+                // Stale (or never set): clear so a later launch never
+                // offers from a dead state (G1 #7 rule).
+                sp.edit().remove(BootReceiver.KEY_PENDING_BOOT).apply()
+            }
+            return
+        }
+        // Consume: the flag fires once (a second launch sees it gone).
+        sp.edit().remove(BootReceiver.KEY_PENDING_BOOT).apply()
+        val prefs = BotUiState.store(this).loadApp().optJSONObject("prefs")
+        val enabled = prefs?.optBoolean("shizukuEnabled", false) ?: false
+        val ready = try {
+            ShizukuBridge.isReady(this, enabled)
+        } catch (t: Throwable) {
+            false
+        }
+        when (bootConsumeDecisionG5(state, enabled, ready)) {
+            CONSUME_HEADLESS_G5 -> android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.g5_boot_headless_title)
+                .setMessage(R.string.g5_boot_headless_msg)
+                .setPositiveButton(R.string.g5_boot_headless_go) { _, _ -> startHeadlessBoot() }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            CONSUME_GUIDE_G5 -> android.app.AlertDialog.Builder(this)
+                .setTitle(R.string.g5_boot_guide_title)
+                .setMessage(R.string.g5_boot_guide_msg)
+                .setPositiveButton(R.string.g5_boot_open_shizuku) { _, _ ->
+                    val it = ShizukuBridge.launchIntent(this)
+                    if (it != null) {
+                        startActivity(it)
+                    } else {
+                        // Not installed: the Settings/Onboarding pairing
+                        // guide carries the GitHub-APK note (no in-app
+                        // download — honest).
+                        Toast.makeText(this, R.string.g5_install_note, Toast.LENGTH_LONG).show()
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            else -> Unit
+        }
+    }
+
+    /** G5 S4: headless start after the boot offer — the SAME service
+     *  path the watchdog restart uses (EXTRA_HEADLESS: no projection
+     *  extras, screencap via Shizuku, specialUse FGS promotion). The
+     *  user tapped Start in the dialog: this is the explicit consent
+     *  action, never an auto-start. */
+    private fun startHeadlessBoot() {
+        BotUiState.control.start()
+        BootReceiver.recordRunning(this, true)
+        val intent = Intent(this, CaptureService::class.java)
+            .putExtra(CaptureService.EXTRA_HEADLESS_G4, true)
+        androidx.core.content.ContextCompat.startForegroundService(this, intent)
+        Toast.makeText(this, R.string.g5_boot_headless_started, Toast.LENGTH_SHORT).show()
+        refreshStatus()
     }
 
     // ---- page registry (drawer order == swipe order) ---------------------

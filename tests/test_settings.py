@@ -39,7 +39,7 @@ def test_bot_schema_covers_checklist():
 def test_pref_schema_covers_checklist():
     have = {f.path for f in S.PREF_FIELDS}
     assert checklist_pref_keys() <= have
-    assert len(S.PREF_FIELDS) == 63  # 53 checklist + swipeNav (F2) + ocrOn/templatePack (F3) + 7 hardening (F5)
+    assert len(S.PREF_FIELDS) == 66  # 53 checklist + swipeNav (F2) + ocrOn/templatePack (F3) + 7 hardening (F5) + 3 Shizuku (G5)
 
 
 def test_counts():

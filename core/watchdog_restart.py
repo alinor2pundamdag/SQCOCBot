@@ -20,6 +20,7 @@ is available and mediaProjection only when a consent grant is alive.
 """
 from __future__ import annotations
 
+import time
 from dataclasses import dataclass, field
 from typing import List, Optional
 
@@ -210,6 +211,23 @@ class WatchdogDriver:
     KILL-SWITCH: [stop] disarms — a user-stopped bot is NEVER
     resurrected. [start] re-arms (paired).
 
+    G5 note (a) restart result: the boolean the restart call returns
+    is RECORDED ([last_restart_ok] / [last_restart_at_ms], read by
+    the Settings watchdog card) instead of being discarded. The
+    retry budget is still burned by DEAD POLLS, not by restart
+    success — bounded behavior unchanged: a restart the shell
+    accepted counts as one attempt even if the service fails to come
+    back; the next dead poll burns the next slot.
+
+    G5 note (b) healthy reset: [healthy_reset_decision] is now
+    WIRED into [tick] (it used to be a pure function nobody called):
+    a restarted service resets the backoff ladder only after being
+    continuously up for HEALTHY_AFTER_MS (stricter than "any alive
+    poll resets" — quick kill/restart cycles escalate the ladder
+    instead of resetting it to 1 s). [up_ms] defaults permissive
+    (always healthy) so callers without an uptime source — and the
+    pre-G5 tests — keep the old behavior.
+
     Honest limit: an app-side ticker cannot observe its OWN process
     death — it covers service-level restarts while the process lives
     (full survive-a-kill needs the shell-side loop; device-experiment
@@ -217,11 +235,17 @@ class WatchdogDriver:
     """
 
     def __init__(self, watchdog: ShellWatchdog, poll_alive,
-                 restart, schedule):
+                 restart, schedule, up_ms=None):
         self.watchdog = watchdog
         self._poll_alive = poll_alive
         self._restart = restart
         self._schedule = schedule
+        # Permissive default: always "healthy" (old behavior). CaptureService
+        # wires the real uptime (ms since the driver was armed).
+        self._up_ms = up_ms if up_ms is not None else (lambda: HEALTHY_AFTER_MS)
+        # G5 note (a): recorded restart result for the status UI.
+        self.last_restart_ok: Optional[bool] = None
+        self.last_restart_at_ms: int = 0
 
     def tick(self) -> WdTick:
         if not self.watchdog.active:
@@ -232,9 +256,18 @@ class WatchdogDriver:
             # Binder/dead-shizuku: unobservable — do not burn the
             # restart budget on it.
             alive = True
+        # G5 note (b): a service that is back but not yet continuously
+        # healthy keeps the ladder (no reset) until HEALTHY_AFTER_MS.
+        if (alive and self.watchdog.state.attempt > 0
+                and not healthy_reset_decision(self._up_ms(),
+                                               attempt=self.watchdog.state.attempt)):
+            return WdTick("wait", 0, self.watchdog.state.attempt, "healthy-wait")
         tick = self.watchdog.on_poll(alive)
         if tick.action == "restart":
-            self._schedule(tick.delay_ms, self._restart)
+            def _run():
+                self.last_restart_ok = bool(self._restart())
+                self.last_restart_at_ms = int(time.time() * 1000)
+            self._schedule(tick.delay_ms, _run)
         return tick
 
     def start(self) -> None:

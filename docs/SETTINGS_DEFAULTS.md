@@ -17,7 +17,11 @@ every_minutes=240, max_battles=6, upgrades=false, walls.on=false, walls.pay="eli
 walls.to_level=5, villages.on=false, order=[1,5], rule="turns", turns=1.
 Note: `upgrades.helper_settings={}` kept as empty container (present in example, non-leaf).
 
-## app-settings.json prefs.* (53 keys) — defaults chosen (checklist proves names only)
+## app-settings.json prefs.* (66 keys) — defaults chosen (checklist proves names only)
+Header note: the table below covers the original 53 checklist keys; F2 added
+swipeNav, F3 ocrOn/templatePack, F5 the 7 hardening keys (jitterPx/swipeMinMs/
+swipeMaxMs/delayMinMs/delayMaxMs/anomalyK/wakeLock — rationale in
+BLUEPRINT_V03 §9 + docs/ARCHITECTURE.md), G5 the 3 Shizuku keys (below).
 | key | default | rationale |
 |---|---|---|
 | lang | "en" | plan rule |
@@ -49,6 +53,9 @@ Note: `upgrades.helper_settings={}` kept as empty container (present in example,
 | upKeep | 0 | loot reserve amount, none set |
 | bbEvery | 240 | mirrors builder_base.every_minutes=240 |
 | bbBusy | false | "go when home busy" trigger, OFF |
+| shizukuEnabled | false | G5 (BLUEPRINT_V031 §3): Shizuku master gate — OFF until the user pairs Shizuku and enables it (pairing guide in Settings/Onboarding); never auto-on, even when Shizuku is detected |
+| captureMethod | "auto" | G5: auto = Shizuku screencap when ready, pop-up capture otherwise (core/screencap.py fallback chain); explicit values screencap/projection for power users |
+| inputMethod | "auto" | G5: auto = shell `input` when Shizuku ready (survives a11y-off-after-kill), accessibility otherwise (core/shell_input.py); explicit input/accessibility for power users |
 
 `derived.villages` = [] initially; rows {account, profile, ...} keep settings on reorder.
 

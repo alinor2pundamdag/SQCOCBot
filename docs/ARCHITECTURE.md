@@ -505,3 +505,99 @@ run before S3 ships enabled:**
 patched R.java (+6 g4_* string ids) → exit 0 (151 classes, new
 ShellInput / ShellWatchdog / WatchdogRestartKt / extended
 ShizukuScreencapService). Gradle/Actions remains the real build.
+
+## Phase G5 — Shizuku S4 boot coordination + settings/status UI (BLUEPRINT_V031 §3)
+
+### S4 — Boot coordination (core/boot_coord.py + BootCoordination.kt)
+
+BootReceiver (BOOT_COMPLETED) keeps the G1 #7 freshness gate
+(wasRunning flag + timestamp + version) and adds the Shizuku
+decision (`boot_start_decision`): wdBoot off / not running / stale
+flag / Shizuku gate OFF -> the classic re-grant prompt (unchanged
+G1 flow); gate ON + Shizuku ready -> headless-offer copy; gate ON +
+off -> guide copy (start Shizuku first — tap Start in the app, or
+trusted-Wi-Fi auto-start on Android 13+). For the two Shizuku paths
+the receiver sets the `pending_boot_start` flag (timestamp +
+version, same freshness rules). MainActivity consumes it on first
+launch (`consumeBootStart`): the Shizuku state is RE-PROBED at
+consume time (it may have come up between boot and the tap), then a
+dialog OFFERS the headless start (ready: Start -> CaptureService
+HEADLESS, the same path the watchdog restart uses) or the
+start-Shizuku guide (off: Open-Shizuku link / install note).
+Honesty rule: the receiver is NOTIFY-ONLY — it never starts the
+service; capture starts on an explicit user action, never an
+auto-start (test-guarded: no startForegroundService/startService in
+BootReceiver). Flag lifecycle is pure + tested: absent / fresh /
+stale (age > 1h, missing timestamp, backwards clock, version
+change) — stale is cleared, never offered.
+
+### Prefs 63 -> 66 (schema + golden + assets + Kotlin + UI)
+
+`shizukuEnabled` (bool, default OFF — the user enables it after
+pairing, never auto-on), `captureMethod` (auto/screencap/projection,
+default auto), `inputMethod` (auto/input/accessibility, default
+auto). All three: PREF_FIELDS + enum validation, golden fixture +
+app-settings.json regenerated, SettingsStore.kt defaults, Settings
+status-card bindings (check + 2 dropdowns). Rationale:
+docs/SETTINGS_DEFAULTS.md. The G3 "prefs not yet in schema"
+exception is resolved (PARITY_EXCEPTIONS.md).
+
+### Status card (SettingsFragment, after the OEM card)
+
+5-state badge (ready=ok / off=info / not_installed=bad /
+not_started=warn / permission_needed=warn — pure
+`shizuku_status_tone` / `shizukuStatusToneG5`, unknown degrades to
+info) + per-state fix link: not_started/permission -> Open Shizuku
+(launch intent; null when absent); not_installed -> GitHub-APK note
+(github.com/RikkaApps/Shizuku v13.6.0; Play stuck at 13.5.4; NO
+in-app download). Capture/input dropdowns + watchdog snapshot row
+(`WatchdogStatus` holder: armed/disarmed, last restart ok/failed +
+time, retries left — CaptureService syncs per tick and disarms on
+teardown; idle reads "disarmed (bot not running)", labelled, never
+claimed live). OEM card linked from the same section (g5_oem_link:
+Shizuku alone does not stop OEM kills). Re-check button re-renders
+the status (toggle changes re-render on re-check/reopen).
+
+### Pairing guide (Onboarding + Settings, text only)
+
+Plain-language Honor 200 Pro steps: (1) install the GitHub APK
+v13.6.0 (Play stale 13.5.4 note), (2) Developer options -> Wireless
+debugging -> Pair with pairing code (+ `adb pair` example),
+(3) Start Shizuku via the app / trusted-Wi-Fi auto-start (A13+),
+(4) return -> status card = Ready -> enable Use Shizuku. Honesty:
+the session ends at every reboot (re-tap Start); SQCOCBot cannot
+start Shizuku for you. 43 `g5_*` EN-only keys x 17 langs (English
+fallback, PARITY_EXCEPTIONS).
+
+### G4 NOTE cleanup (CHECKEREA G4 pass-with-notes)
+
+- **(a) restart-bool:** `WatchdogDriver` RECORDS the restart result
+  (`lastRestartOk` / `lastRestartAtMs`, Kotlin + Python) instead of
+  discarding it — the Settings watchdog card reads them. Bounded
+  behavior UNCHANGED: the retry budget is still burned by dead
+  polls, not restart success (a shell-accepted restart counts as one
+  attempt even if the service fails to come back).
+- **(b) healthy-reset:** `healthyResetDecisionG4` is now WIRED into
+  `tick` (was a pure function nobody called): a restarted service
+  resets the backoff ladder only after HEALTHY_AFTER_MS (90 s) of
+  continuous uptime — stricter than "any alive poll resets" (quick
+  kill/restart cycles escalate the ladder). `upMs` defaults
+  permissive (pre-G5 callers/tests keep old behavior);
+  CaptureService wires the real uptime (ms since armed).
+- **(c) depth-scan:** the G3 crude scanner false-positived on
+  OcrReader.kt (a `*/` inside the triple-quoted regex
+  `(\d+)\s*/\s*(\d+)`). G5 adds a syntax-aware scanner (line
+  comments, nested block comments, "..." strings with escapes +
+  ${...} templates, triple-quoted strings, char literals) and
+  extends the scope to ALL .kt files — 37/37 balanced at depth 0
+  (test_g5_all_kotlin_files_balanced; the G3 file-list test stays).
+
+### Compile proof (G5)
+
+`kotlinc` full tree vs android-34 `android.jar` + Shizuku 13.1.5
+api/provider jars + phase-f2 AAR cp + OpenCV/ML Kit stubs + g4fix
+AIDL stub classes + patched R.java (+43 g5_* string ids,
+2130709047..2130709089) -> exit 0 (155 classes; new
+BootCoordinationKt / WatchdogStatus). Gradle/Actions remains the
+real build. 452 pytest (418 + 34 new test_g5_boot_shizuku), audit
+0 unmapped, simplicitybot 0 in shipped code.
