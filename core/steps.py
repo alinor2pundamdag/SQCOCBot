@@ -68,11 +68,14 @@ def load_settings(settings_store, village_profiles=None, account=None) -> dict:
 
 def make_context(device, settings: dict, templates: dict | None = None,
                  threshold: float = 0.8, account: str | None = None,
-                 village_profiles=None, stats=None, checkpoint=None) -> StepContext:
+                 village_profiles=None, stats=None, checkpoint=None,
+                 ocr=None, thresholds: dict | None = None,
+                 ocr_rects: dict | None = None) -> StepContext:
     return StepContext(device=device, settings=settings,
                        templates=templates or {}, threshold=threshold,
                        account=account, village_profiles=village_profiles,
-                       stats=stats, checkpoint=checkpoint)
+                       stats=stats, checkpoint=checkpoint, ocr=ocr,
+                       thresholds=thresholds or {}, ocr_rects=ocr_rects or {})
 
 
 def run_step(step, ctx: StepContext) -> StepResult:

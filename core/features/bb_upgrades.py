@@ -37,6 +37,12 @@ class BbUpgradesStep(FeatureStep):
             # available; otherwise the step still taps only while the
             # "wall below target" marker is visible.
             lowest = self._lowest_wall_level(ctx)
+            if lowest is None:
+                # F3 (OCR-second): wall level text on the BB wall screen.
+                lvl = ctx.ocr_amount("bb_wall_level")
+                if lvl is not None:
+                    lowest = lvl
+                    actions.append(f"ocr_wall_level={lvl}")
             if lowest is None or lowest < to_level:
                 n = ctx.tap_if_present("bb_wall_button")
                 if n:

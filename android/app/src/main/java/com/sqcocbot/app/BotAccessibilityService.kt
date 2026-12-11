@@ -41,6 +41,19 @@ class BotAccessibilityService : AccessibilityService() {
         return dispatchGesture(gesture, null, null)
     }
 
+    /** F5: two-segment swipe via a jittered midpoint (JitterDevice). */
+    fun swipeVia(x1: Int, y1: Int, mx: Int, my: Int, x2: Int, y2: Int, durationMs: Int): Boolean {
+        val path = Path().apply {
+            moveTo(x1.toFloat(), y1.toFloat())
+            lineTo(mx.toFloat(), my.toFloat())
+            lineTo(x2.toFloat(), y2.toFloat())
+        }
+        val gesture = GestureDescription.Builder()
+            .addStroke(GestureDescription.StrokeDescription(path, 0, durationMs.toLong()))
+            .build()
+        return dispatchGesture(gesture, null, null)
+    }
+
     companion object {
         @Volatile
         private var instance: BotAccessibilityService? = null

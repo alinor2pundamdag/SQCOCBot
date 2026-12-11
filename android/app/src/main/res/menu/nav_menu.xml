@@ -1,52 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- F1: drawer items carry generated vector icons (tools/gen_icons.py).
+     Groups Play/Tools mirror the sidebar NavGroups (DESIGN_AUDIT §2). -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:id="@+id/grp_play">
-        <item
-            android:id="@+id/nav_dashboard"
-            android:title="@string/nav_dash" />
-        <item
-            android:id="@+id/nav_multivillage"
-            android:title="@string/nav_vill" />
-        <item
-            android:id="@+id/nav_homeattack"
-            android:title="@string/nav_attack" />
-        <item
-            android:id="@+id/nav_builderbase"
-            android:title="@string/nav_bb" />
-        <item
-            android:id="@+id/nav_clan"
-            android:title="@string/nav_clan2" />
-        <item
-            android:id="@+id/nav_capital"
-            android:title="@string/nav_cap" />
-        <item
-            android:id="@+id/nav_upgrades"
-            android:title="@string/nav_upg" />
-        <item
-            android:id="@+id/nav_rewards"
-            android:title="@string/nav_rew2" />
-        <item
-            android:id="@+id/nav_createattack"
-            android:title="@string/nav_rec" />
+        <item android:id="@+id/nav_dashboard" android:icon="@drawable/ic_i_dash" android:title="@string/nav_dash"/>
+        <item android:id="@+id/nav_multivillage" android:icon="@drawable/ic_i_vill" android:title="@string/nav_vill"/>
+        <item android:id="@+id/nav_homeattack" android:icon="@drawable/ic_i_sword" android:title="@string/nav_attack"/>
+        <item android:id="@+id/nav_builderbase" android:icon="@drawable/ic_i_hammer" android:title="@string/nav_bb"/>
+        <item android:id="@+id/nav_clan" android:icon="@drawable/ic_i_users" android:title="@string/nav_clan2"/>
+        <item android:id="@+id/nav_capital" android:icon="@drawable/ic_i_castle" android:title="@string/nav_cap"/>
+        <item android:id="@+id/nav_upgrades" android:icon="@drawable/ic_i_up" android:title="@string/nav_upg"/>
+        <item android:id="@+id/nav_rewards" android:icon="@drawable/ic_i_gift" android:title="@string/nav_rew2"/>
+        <item android:id="@+id/nav_createattack" android:icon="@drawable/ic_i_rec" android:title="@string/nav_rec"/>
     </group>
     <group android:id="@+id/grp_tools">
-        <item
-            android:id="@+id/nav_statistics"
-            android:title="@string/nav_stats" />
-        <item
-            android:id="@+id/nav_emulator"
-            android:title="@string/nav_emu" />
-        <item
-            android:id="@+id/nav_activitylog"
-            android:title="@string/nav_logs" />
-        <item
-            android:id="@+id/nav_settings"
-            android:title="@string/nav_set" />
-        <item
-            android:id="@+id/nav_botmanager"
-            android:title="@string/nav_vill" />
-        <item
-            android:id="@+id/nav_setup"
-            android:title="@string/em_s4" />
+        <item android:id="@+id/nav_statistics" android:icon="@drawable/ic_i_chart" android:title="@string/nav_stats"/>
+        <item android:id="@+id/nav_emulator" android:icon="@drawable/ic_i_chip" android:title="@string/nav_emu"/>
+        <item android:id="@+id/nav_activitylog" android:icon="@drawable/ic_i_list" android:title="@string/nav_logs"/>
+        <item android:id="@+id/nav_settings" android:icon="@drawable/ic_i_gear" android:title="@string/nav_set"/>
+        <item android:id="@+id/nav_botmanager" android:icon="@drawable/ic_i_window" android:title="@string/nav_vill"/>
+        <item android:id="@+id/nav_setup" android:icon="@drawable/ic_i_bolt" android:title="@string/em_s4"/>
     </group>
 </menu>

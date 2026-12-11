@@ -82,7 +82,7 @@ def test_capture_loop_device_end_to_end(tmp_path):
     templates.update(tpl)  # synthetic patches for the rest of the turn
     store = SettingsStore(tmp_path / "s")
     dev = clearing_device(img, ["collector_gold"])
-    loop = TurnLoop(dev, templates=templates, threshold=0.9, settings_store=store)
+    loop = TurnLoop(dev, templates=templates, threshold=0.9, settings_store=store, sleeper=lambda _s: None)
     loop.control.start()  # BotUiState.startService does this before the loop thread
     seen = []
     out = loop.run_loop(max_turns=1, on_step=seen.append)
@@ -99,7 +99,7 @@ def test_run_loop_pause_parks_and_resume_continues(tmp_path):
     dev = clearing_device(img, ["collector_gold"])
     control = BotControl()
     loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store,
-                    control=control)
+                    control=control, sleeper=lambda _s: None)
     control.start()
     control.request_pause()
     # at_step_boundary flips to PAUSED; run_loop parks instead of exiting
@@ -127,7 +127,7 @@ def test_run_loop_end_battle_stops_after_step(tmp_path):
     dev = clearing_device(img, ["collector_gold"])
     control = BotControl()
     loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store,
-                    control=control)
+                    control=control, sleeper=lambda _s: None)
     control.start()
     control.request_end_battle()
     out = loop.run_loop(max_turns=5)
@@ -144,7 +144,7 @@ def test_checkpoint_only_when_step_runs(tmp_path):
     img, tpl = make_screen(["home_village"])
     dev = clearing_device(img, ["home_village"])
     loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store,
-                    village_profiles=vp, account="acc_a", checkpoint=cp)
+                    village_profiles=vp, account="acc_a", checkpoint=cp, sleeper=lambda _s: None)
     loop.run_turn()  # donate gate OFF by default
     assert cp.data.get("last_step") == "donate"
     assert cp.data.get("last_status") == "started"  # untouched by gate-off run
@@ -155,7 +155,7 @@ def test_per_step_settings_reread_in_loop(tmp_path):
     store = SettingsStore(tmp_path / "s")
     img, tpl = make_screen(["collector_gold"])
     dev = clearing_device(img, ["collector_gold"])
-    loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store)
+    loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store, sleeper=lambda _s: None)
     r1 = loop.run_turn()
     assert [r for r in r1 if r.step == "collect"][0].status == "done"
     bot = store.load_bot()

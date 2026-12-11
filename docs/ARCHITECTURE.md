@@ -203,3 +203,150 @@ MainActivity (MediaProjection consent) ──▶ CaptureService (foreground)
 - **Compile proof.** `kotlinc` full tree vs android-34 `android.jar`
   + extracted AAR `classes.jar` + androidx stubs → exit 0 (same
   approach as Phase C; Gradle/Actions remains the real build).
+
+- **F2 navigation (BLUEPRINT_V03 §3).** Swipe = `GestureDetector` on the
+  page host (NOT ViewPager2 — blueprint explicitly rejects it: pages are
+  programmatic fragments and Statistics self-replaces on period change,
+  so pager hosting would force a risky refactor; no new dependency).
+  Guards: |dx| > 120dp, velocity > 200dp/s, |dx| > 2|dy|, left-edge 24dp
+  reserved for DrawerLayout, disabled with EditText focused / SeekBar or
+  HorizontalScrollView drag / `prefs.swipeNav` off (default ON, Settings
+  toggle). Drawer + swipe sync through `MainActivity.showPageAt` (checked
+  item, TopBar Lilita title, page dots). Navigation always allowed while
+  running (controls lock, not navigation). Per-page vertical scroll via
+  `NestedScrollView` wrap in `BasePageFragment.scrollWrap`.
+- **F2 drawer polish.** 280dp NavigationView, `nav_header.xml` (launcher
+  adaptive icon + SQCOCBot + version), selected item = `bg_nav_item_checked`
+  (sqSel fill + sqAccent stroke), themed scrim via sqBg2 background.
+- **F2 per-page design.** `UiCommon` section() opens a Card container;
+  controls land in the current Card; inputs use `Widget.SQCOCBot.Input`,
+  sliders `Widget.SQCOCBot.ProgressBar`, body text Nunito base style;
+  Dashboard/Statistics get StatTiles + ProgressRing. Phase C bindings
+  unchanged (audit_parity 0).
+- **F2 gradient fix.** `bg_btn_primary` / `bg_btn_stop` / `bg_radial_chip`
+  (+ pressed/hover variants) now render true 3-stop gradients via
+  `centerColor` (primary deep->accent->accent2; stop
+  #ff8f8f->#e5484d->#a3242a; radial center #8fd0ff -> edge #1f6fd1).
+- **F2 font rename.** `res/font/lilita_one.xml` + `nunito.xml` renamed to
+  `lilita_one_family.xml` / `nunito_family.xml` (basenames collided with
+  the TTF self-references — aapt2 link fails on the duplicate name);
+  styles reference `@font/lilita_one_family` / `@font/nunito_family`,
+  the TTFs keep `@font/lilita_one` / `@font/nunito`.
+
+## Phase F3 — Calibration wizard + template packs + OCR (BLUEPRINT_V03 §6-§7)
+
+Effectiveness prerequisite: without user-captured templates the shipped
+catalog proxies (80/97 mapped) essentially never match real CoC screens,
+so FULL* groups degrade to PARTIAL. F3 ships the capture→crop→label→
+test-match→save flow, the per-device pack format, and ML Kit OCR wiring
+(template-first, OCR-second, guess-last with logging).
+
+### Wizard flow (Emulator page, `ui/Pages3.kt` + `Calibration.kt`)
+
+1. Pick a template name from the 97 `TEMPLATE_NAMES` (spinner).
+2. Open the game screen, tap **Capture** — grabs
+   `CaptureService.latestFrameForUi()` (the live MediaProjection frame;
+   null with an explanatory message when capture is not running).
+3. Drag a rectangle over the preview (`CropOverlayView`): touch drag
+   draws a dimmed-outside selection; stored as normalized 0–1 coords
+   against the *frame* (not the view). While dragging,
+   `CropTouchState.active` blocks page swipe (BLUEPRINT §3 guard).
+4. Threshold slider (50–99%, default 80% = matcher default).
+5. **Test match**: `Calibration.testMatch` runs TemplateMatcher on the
+   current frame; shows found/not-found + score + bbox.
+6. **Save**: crops the Bitmap, writes `<name>.webp` (PNG fallback) into
+   the active device pack and merges the entry into `pack.json`
+   (`calibrated=true`, `source=calibration`, device profile fields).
+
+Logic layer is mock-frame testable: `core/calibration.py`
+(`normalize_rect`, `rect_to_pixels`, `crop_frame`, `calibrate`,
+`CalibrationPack`) mirrors `Calibration.kt` 1:1;
+`tests/test_calibration.py` proves the round-trip on synthetic frames.
+
+### Pack format + precedence
+
+```
+filesDir/templates/packs/<device-profile>/     (profile = model-WxH-DPIbucket)
+    pack.json   {version:1, profile, device{model,width,height,dpi,app_version},
+                 entries[{name,file,rect_norm[4],threshold,scale,created,
+                          calibrated:true,source:"calibration"}]}
+    <name>.webp|png
+```
+
+`TemplateLoader` (Kotlin + `core/template_loader.py`) precedence:
+**active calibrated pack > `templates/<name>.webp|png` override >
+mapping.json > basename under `images/`**. Pack crops are excluded from
+the basename index (they resolve only via the active pack). Calibrated
+entries carry their own threshold (`thresholdFor` / `threshold_for`),
+which flows into `StepContext.thresholds` (CaptureService →
+BotLoop → ctx) and wins over the global 0.8. Pack switching: Settings
+page spinner bound to `prefs.templatePack` ("" = shipped defaults);
+CaptureService activates it at loop start. Export/import (zip sharing)
+is NOT in F3 scope — packs are app-private files; sharing needs a
+file-picker flow (tracked for F6).
+
+### OCR decision + wiring (BLUEPRINT §6)
+
+**ML Kit Text Recognition v2** `com.google.mlkit:text-recognition:16.0.0`
+(bundled Latin model) — on-device, no network at runtime, no tessdata
+downloads, no native `.so` of our own (avoids 16KB page-size risk).
+Tesseract rejected (per-language tessdata, native alignment risk).
+Honest caveat: the artifact resolves through Google Play Services at
+install/build time in the Actions Gradle build; recognition itself
+needs no network and no Play Services model download (bundled model).
+If ML Kit is unavailable at runtime, `OcrReader` returns empty/null and
+steps fall back to template/guess with logging — never a crash.
+
+- Kotlin: `OcrReader.kt` (`readLines` with normalized bounds,
+  `readAmount/readDuration/readPercent/readCountPair`, pure parsers
+  mirroring `core/ocr.py` exactly). Blocking `Tasks.await` with a 10s
+  timeout on the loop thread.
+- Python: `core/ocr.py` — same parsers (unit-tested) + `OcrReader`
+  interface; default engine is pytesseract when importable + tesseract
+  binary present, otherwise interface-only returning `[]` (logged once,
+  documented reason: Termux CI has no tesseract; Android uses ML Kit).
+- Gating: `prefs.ocrOn` (default ON) + Settings toggle; OCR regions are
+  calibrated rects (`ctx.ocr_rects`) with full-screen fallback.
+
+### Per-group mechanism upgrades (template-first, OCR-second, guess-last)
+
+| # | Group | Mechanism now (F3) | Still missing calibration data |
+|---|---|---|---|
+| 1 | Home ready/travel/camera | screen-state templates (unchanged) | home_village/popup_close crops |
+| 2 | Collect (FULL*) | template taps + OCR resource-counter verify (`ocr_resources=`) | collector crops |
+| 3 | Magic Snacks | snack template taps (unchanged) | 13 snack crops |
+| 4 | Castle request | dialog template taps (unchanged) | request/cake crops |
+| 5 | Donations | chat scroll + donate taps (unchanged) | donate button crop |
+| 6 | Home upgrades | build-menu taps + OCR builders-free pair (0 free → no spend) + OCR timer | upgrade/confirm crops, builders rect |
+| 7 | Helper Hut | hut UI template taps (unchanged) | helper crops |
+| 8 | Hero equipment | blacksmith taps + OCR ore balance (logged) | gear crops, ore rect |
+| 9 | Home attacks | loot OCR vs `attacks.min_loot` (skip low loot) + heuristic deploy | loot rect, deploy points |
+| 10 | Ranked attacks | army-ready template + OCR daily counter (logged) | ranked crops, counter rect |
+| 11 | Attack record/replay/health | recorded gestures (unchanged) | — (equal replay impossible) |
+| 12 | Battle conditions/speed/end | visual timers/templates + OCR battle timer fills state when caller supplies none | timer rect |
+| 13 | BB attacks | BB deploy heuristics (unchanged) | BB crops |
+| 14 | BB upgrades+walls | BB menu taps + OCR wall level (when no profile read) | wall crops, level rect |
+| 15 | Capital raids | raid map templates + OCR district % (logged) | district rect |
+| 16 | Capital Gold upgrades | upgrade taps + OCR capital-gold balance (logged before spend) | gold rect |
+| 17 | Forge (FULL*) | forge UI template taps (unchanged) | forge crops |
+| 18 | Clan Games | board templates + OCR games % (logged) | games rect |
+| 19 | Multi-village | Supercell ID switcher taps (unchanged) | account crops |
+| 20 | Rewards (FULL*) | dialog/button templates (unchanged) | reward crops |
+| 21 | Watchdog (FULL local) | local checkpoint (unchanged) | — |
+| 22 | Connection guard (FULL*) | dialog templates (unchanged) | dialog crops |
+| 23 | Emulator scan/claims | N/A phone | — |
+| 24 | Stats book | own-action log + OCR result-loot read | result rect |
+| 25 | License/integrity | local stub by design | — |
+| 26 | Workers | TemplateMatcher+BotSteps state machine (unchanged) | per-screen crops |
+
+FULL* groups (2/17/20/22) verify their tap sequences against the
+calibrated-templates path: with a calibrated crop present the matcher
+hits at the pack threshold; without one they degrade to PARTIAL exactly
+as before (logged skip, no crash).
+
+### Compile proof
+
+`kotlinc` full tree vs android-35 `android.jar` + phase-f2 AAR cp +
+OpenCV stubs + ML Kit stubs (javac-compiled in
+`$PREFIX/tmp/opencode/phase-f3/mlkit-stubs-classes`) → exit 0.
+Gradle/Actions remains the real build (ML Kit AAR resolves there).

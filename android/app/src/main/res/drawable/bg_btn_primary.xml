@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F2 gradient fix (CHECKEREA F1 MEDIUM): true 3-stop vertical gradient
+     deep -> accent -> accent2 via centerColor (DESIGN_AUDIT §1.1). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="10dp"/>
+    <gradient android:startColor="?attr/sqDeep" android:centerColor="?attr/sqAccent"
+        android:endColor="?attr/sqAccent2" android:angle="270" android:type="linear"/>
+    <stroke android:width="3dp" android:color="?attr/sqShadow"/>
+</shape>

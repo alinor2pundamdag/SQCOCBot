@@ -38,6 +38,11 @@ class CapitalRaidsStep(FeatureStep):
                 break
             taps += n
             actions.append("start_raid_attack")
+            # F3 (OCR-second): district destroyed % read (was a pure
+            # guess); logged, deploy taps stay template-driven.
+            pct = ctx.ocr_percent("capital_district")
+            if pct is not None:
+                actions.append(f"ocr_district_pct={pct:g}")
             taps += ctx.tap_template("capital_deploy_point", 6)
             taps += ctx.tap_if_present("capital_spell_button")
             attacks += 1

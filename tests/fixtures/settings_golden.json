@@ -1,11 +1,129 @@
 {
+ "app": {
+  "derived": {
+   "villages": []
+  },
+  "prefs": {
+   "Farming": false,
+   "Ranked": false,
+   "anomalyK": 3,
+   "apprentice": false,
+   "bbBusy": false,
+   "bbColl": true,
+   "bbEvery": 240,
+   "bbFF": false,
+   "bbGems": false,
+   "bbOn": false,
+   "bbWalls": false,
+   "beOn": false,
+   "capAuto": false,
+   "cart": false,
+   "castleReq": false,
+   "clock": true,
+   "cpContrib": false,
+   "cpForgeClaim": false,
+   "cpForgeCraft": false,
+   "crashAuto": true,
+   "delayMaxMs": 900,
+   "delayMinMs": 300,
+   "donSiege": false,
+   "donSpells": false,
+   "donSuper": false,
+   "donTroops": false,
+   "donate": false,
+   "emClaim": false,
+   "emDl": false,
+   "emPrev": true,
+   "emTake": false,
+   "emTook": false,
+   "farmOn": false,
+   "gamesAuto": false,
+   "gemDon": false,
+   "jitterPx": 6,
+   "labAsst": false,
+   "lang": "en",
+   "maxLvl": false,
+   "motion": true,
+   "mvOn": false,
+   "notif": true,
+   "ocrOn": true,
+   "ranked": false,
+   "reload": false,
+   "removeU": true,
+   "request": false,
+   "restart": false,
+   "rwCollect": false,
+   "rwDaily": false,
+   "rwFree": false,
+   "rwGraves": false,
+   "snOn": false,
+   "statsOn": true,
+   "swipeMaxMs": 380,
+   "swipeMinMs": 120,
+   "swipeNav": true,
+   "templatePack": "",
+   "theme": "gold",
+   "upKeep": 0,
+   "wakeLock": true,
+   "wdBoot": false,
+   "wdRestart": true
+  }
+ },
  "bot": {
   "_note": "Copy to settings/bot.json to change the real bot turn. Read again at every step. Spending steps are off until turned on here.",
-  "watchdog": {
-   "restart_after_crash": true
+  "attacks": {
+   "on": false,
+   "per_turn": 1,
+   "strategy": "drag"
+  },
+  "builder_base": {
+   "clock": true,
+   "every_minutes": 240,
+   "max_battles": 6,
+   "on": false,
+   "plan": "the_night_witches",
+   "upgrades": false,
+   "visit": "star_bonus",
+   "walls": {
+    "on": false,
+    "pay": "elixir",
+    "to_level": 5
+   }
   },
   "collect": {
    "on": true
+  },
+  "donate": {
+   "gem_donations": false,
+   "max_taps": 120,
+   "on": false,
+   "order": "bottom_first",
+   "reserve": 0
+  },
+  "request": {
+   "on": false,
+   "settings": {
+    "army": {
+     "siege": {
+      "Flame Flinger": 1,
+      "Log Launcher": 1,
+      "Troop Launcher": 1
+     },
+     "spells": {
+      "Freeze": 1,
+      "Haste": 1,
+      "Ice Block": 1,
+      "Poison": 1
+     },
+     "troops": {
+      "Balloon": 2,
+      "Dragon": 1,
+      "Electro Dragon": 1
+     }
+    },
+    "enabled": true,
+    "remove": "unneeded"
+   }
   },
   "snacks": {
    "on": false,
@@ -16,63 +134,12 @@
     }
    }
   },
-  "request": {
-   "on": false,
-   "settings": {
-    "enabled": true,
-    "remove": "unneeded",
-    "army": {
-     "troops": {
-      "Dragon": 1,
-      "Balloon": 2,
-      "Electro Dragon": 1
-     },
-     "spells": {
-      "Freeze": 1,
-      "Haste": 1,
-      "Ice Block": 1,
-      "Poison": 1
-     },
-     "siege": {
-      "Log Launcher": 1,
-      "Flame Flinger": 1,
-      "Troop Launcher": 1
-     }
-    }
-   }
-  },
-  "donate": {
-   "on": false,
-   "reserve": 0,
-   "order": "bottom_first",
-   "max_taps": 120,
-   "gem_donations": false
-  },
   "upgrades": {
-   "on": false,
    "helper_hut": false,
+   "helper_settings": {},
+   "on": false,
    "settings": {
     "max_per_run": 3
-   },
-   "helper_settings": {}
-  },
-  "attacks": {
-   "on": false,
-   "per_turn": 1,
-   "strategy": "drag"
-  },
-  "builder_base": {
-   "on": false,
-   "visit": "star_bonus",
-   "plan": "the_night_witches",
-   "clock": true,
-   "every_minutes": 240,
-   "max_battles": 6,
-   "upgrades": false,
-   "walls": {
-    "on": false,
-    "pay": "elixir",
-    "to_level": 5
    }
   },
   "villages": {
@@ -83,98 +150,41 @@
    ],
    "rule": "turns",
    "turns": 1
-  }
- },
- "app": {
-  "prefs": {
-   "lang": "en",
-   "theme": "gold",
-   "motion": true,
-   "notif": true,
-   "crashAuto": true,
-   "wdRestart": true,
-   "wdBoot": false,
-   "emPrev": true,
-   "emClaim": false,
-   "emTake": false,
-   "emTook": false,
-   "emDl": false,
-   "reload": false,
-   "restart": false,
-   "farmOn": false,
-   "ranked": false,
-   "request": false,
-   "castleReq": false,
-   "donate": false,
-   "gemDon": false,
-   "bbOn": false,
-   "mvOn": false,
-   "rwCollect": false,
-   "rwDaily": false,
-   "rwFree": false,
-   "rwGraves": false,
-   "snOn": false,
-   "statsOn": true,
-   "bbFF": false,
-   "beOn": false,
-   "capAuto": false,
-   "cpForgeClaim": false,
-   "cpForgeCraft": false,
-   "cpContrib": false,
-   "gamesAuto": false,
-   "apprentice": false,
-   "labAsst": false,
-   "donTroops": false,
-   "donSpells": false,
-   "donSiege": false,
-   "donSuper": false,
-   "bbWalls": false,
-   "clock": true,
-   "bbGems": false,
-   "bbColl": true,
-   "cart": false,
-   "maxLvl": false,
-   "removeU": true,
-   "upKeep": 0,
-   "bbEvery": 240,
-   "bbBusy": false,
-   "Farming": false,
-   "Ranked": false
   },
-  "derived": {
-   "villages": []
+  "watchdog": {
+   "restart_after_crash": true
   }
  },
  "extras": {
   "shop_free_gift": false
  },
  "manager": {
+  "adb_path": "",
+  "auto_fix_root": true,
+  "frida_port_base": 0,
   "frida_ports": {
    "0": 41403,
    "1": 41413,
    "2": 41367,
    "3": 41433
   },
-  "auto_fix_root": true,
-  "frida_port_base": 0,
   "keep_performance": false,
   "memu_install_dir": "",
-  "adb_path": "",
-  "scan_fixed_drives": true,
-  "scan_depth": 3
- },
- "village": {
-  "name": "",
-  "row": 0,
-  "profile": 1,
-  "account": "<account>"
+  "scan_depth": 3,
+  "scan_fixed_drives": true
  },
  "merged_example": {
   "prefs": {
+   "bbEvery": 60,
    "farmOn": true,
    "gemDon": true,
-   "bbEvery": 60,
    "theme": "blue"
   }
+ },
+ "village": {
+  "account": "<account>",
+  "name": "",
+  "profile": 1,
+  "row": 0
  }
 }

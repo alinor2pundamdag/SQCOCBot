@@ -7,7 +7,10 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.sqcocbot.app.BotUiState
+import com.sqcocbot.app.Calibration
+import com.sqcocbot.app.CropOverlayView
 import com.sqcocbot.app.R
+import com.sqcocbot.app.TemplateLoader
 import org.json.JSONObject
 import java.io.File
 import java.util.Calendar
@@ -100,7 +103,7 @@ class CreateAttackFragment : BasePageFragment() {
                 orientation = LinearLayout.HORIZONTAL
             }
             row.addView(TextView(requireContext()).apply { text = f.nameWithoutExtension })
-            val useBtn = android.widget.Button(requireContext()).apply {
+            val useBtn = android.widget.Button(requireContext(), null, com.sqcocbot.app.R.style.Widget_SQCOCBot_Button_Ghost).apply {
                 text = getString(R.string.rd_use)
                 setOnClickListener {
                     writeValue("bot.attacks.strategy", "recorded")
@@ -108,7 +111,7 @@ class CreateAttackFragment : BasePageFragment() {
                 }
             }
             row.addView(useBtn)
-            val delBtn = android.widget.Button(requireContext()).apply {
+            val delBtn = android.widget.Button(requireContext(), null, com.sqcocbot.app.R.style.Widget_SQCOCBot_Button_Ghost).apply {
                 text = getString(R.string.rc_del)
                 setOnClickListener { f.delete() }
             }
@@ -148,7 +151,7 @@ class CreateAttackFragment : BasePageFragment() {
         }.also { used += R.string.rc_rec_stop }
 
         addRemainingInfos(PageTexts.createattack, used)
-        return root
+        return scrollWrap(root)
     }
 }
 
@@ -204,9 +207,9 @@ class StatisticsFragment : BasePageFragment() {
                 val frag = StatisticsFragment().apply {
                     arguments = android.os.Bundle().apply { putString("stats_period", next) }
                 }
-                parentFragmentManager.beginTransaction()
-                    .replace((view?.parent as? ViewGroup)?.id ?: 0, frag)
-                    .commit()
+                // Route through MainActivity.showStatistics -> showPageAt so
+                // checked item / title / dots stay in sync (no bare self-replace).
+                (requireActivity() as com.sqcocbot.app.MainActivity).showStatistics(frag)
             }
             override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
         }
@@ -228,6 +231,17 @@ class StatisticsFragment : BasePageFragment() {
         val summary = summarize(acc, period)
         section(R.string.sx_results)
         used += R.string.sx_results
+        // F2: StatTiles + win-rate ProgressRing for the selected period.
+        statTile(R.drawable.ic_i_sword, "${summary["attacks"] ?: 0}", R.string.sx_attacks)
+        statTile(R.drawable.ic_i_star, "${summary["stars"] ?: 0}", R.string.sx_stars)
+        statTile(R.drawable.ic_i_gem, "${summary["loot_gold"] ?: 0}", R.string.s_loot)
+        val ring = ProgressRing(requireContext()).apply {
+            layoutParams = android.view.ViewGroup.MarginLayoutParams(dp(72), dp(72)).apply {
+                setMargins(dp(8), dp(8), dp(8), dp(8))
+            }
+            progress = (summary["winrate"] ?: 0)
+        }
+        currentParent().addView(ring)
         info("${getString(R.string.sx_attacks)}: ${summary["attacks"] ?: 0}")
         used += R.string.sx_attacks
         info("${getString(R.string.sx_farm)}: ${summary["home_attack"] ?: 0}")
@@ -393,7 +407,7 @@ class StatisticsFragment : BasePageFragment() {
         infoRes(R.string.sx_reset_done).also { used += R.string.sx_reset_done }
 
         addRemainingInfos(PageTexts.statistics, used)
-        return root
+        return scrollWrap(root)
     }
 
     /**
@@ -667,7 +681,186 @@ class EmulatorFragment : BasePageFragment() {
         intInput(R.string.em_c_inst, "manager.scan_depth").also { used += R.string.em_c_inst }
 
         addRemainingInfos(PageTexts.emulator, used)
-        return root
+
+        // ---- F4 battery-whitelist step (BLUEPRINT_V03 §8) ---------------
+        // Same prompt as Onboarding; Honor/Xiaomi guidance lives in
+        // batt_desc (unrestricted battery + autostart allowed).
+        section(R.string.batt_title)
+        used += R.string.batt_title
+        infoRes(R.string.batt_desc).also { used += R.string.batt_desc }
+        val battOn = com.sqcocbot.app.Hardening.isBatteryWhitelisted(ctx)
+        info(getString(if (battOn) R.string.batt_allowed else R.string.batt_missing))
+        used += R.string.batt_allowed; used += R.string.batt_missing
+        button(R.string.batt_allow) {
+            com.sqcocbot.app.Hardening.batteryWhitelistIntent(ctx)
+        }.also { used += R.string.batt_allow }
+
+        // ---- F3 calibration wizard (BLUEPRINT_V03 §7) -------------------
+        // Flow: pick template name -> capture current MediaProjection
+        // frame -> drag rect over the preview -> threshold -> test-match
+        // -> save into the active device pack (filesDir/templates/packs/
+        // <profile>/). The frame comes from CaptureService.latestFrame
+        // via BotUiState's running service when available; the logic
+        // layer (Calibration.kt / core/calibration.py) is mock-tested.
+        section(R.string.cal_title)
+        used += R.string.cal_title
+        infoRes(R.string.cal_pick).also { used += R.string.cal_pick }
+        val nameSpinner = android.widget.Spinner(ctx).apply {
+            adapter = android.widget.ArrayAdapter(
+                ctx, android.R.layout.simple_spinner_item,
+                TemplateLoader.TEMPLATE_NAMES
+            ).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+        }
+        currentParent().addView(nameSpinner)
+        infoRes(R.string.cal_capture).also { used += R.string.cal_capture }
+        val cropView = CropOverlayView(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(220))
+        }
+        currentParent().addView(cropView)
+        infoRes(R.string.cal_crop_hint).also { used += R.string.cal_crop_hint }
+        infoRes(R.string.cal_threshold).also { used += R.string.cal_threshold }
+        val thrBar = android.widget.SeekBar(ctx).apply {
+            min = 50; max = 99; progress = 80
+        }
+        currentParent().addView(thrBar)
+        val resultText = TextView(ctx)
+        currentParent().addView(resultText)
+        button(R.string.cal_capture) {
+            val bmp = com.sqcocbot.app.CaptureService.latestFrameForUi()
+            if (bmp == null) {
+                resultText.text = getString(R.string.cal_no_frame)
+            } else {
+                cropView.setFrame(bmp)
+                resultText.text = ""
+            }
+        }.also { used += R.string.cal_capture }
+        button(R.string.cal_test) {
+            val frame = cropView.frame
+            val rect = cropView.rectNorm
+            if (frame == null || rect == null) {
+                resultText.text = getString(R.string.cal_no_frame)
+                return@button
+            }
+            val crop = Calibration.cropBitmap(frame, rect)
+            if (crop == null) {
+                resultText.text = getString(R.string.cal_not_found)
+                return@button
+            }
+            val thr = thrBar.progress / 100f
+            val r = Calibration.testMatch(frame, crop, thr)
+            resultText.text = if (r.found)
+                "${getString(R.string.cal_found)}: ${"%.2f".format(r.score)} @(${r.x},${r.y})"
+            else
+                "${getString(R.string.cal_not_found)}: ${"%.2f".format(r.score)}"
+        }.also { used += R.string.cal_test }
+        button(R.string.cal_save) {
+            val frame = cropView.frame
+            val rect = cropView.rectNorm
+            if (frame == null || rect == null) {
+                resultText.text = getString(R.string.cal_no_frame)
+                return@button
+            }
+            val crop = Calibration.cropBitmap(frame, rect)
+            if (crop == null) {
+                resultText.text = getString(R.string.cal_not_found)
+                return@button
+            }
+            val name = nameSpinner.selectedItem?.toString()
+                ?: TemplateLoader.TEMPLATE_NAMES.first()
+            val profile = Calibration.currentProfile(ctx)
+            val dir = Calibration.packDir(ctx, profile)
+            val thr = thrBar.progress / 100f
+            val m = ctx.resources.displayMetrics
+            val device = mapOf<String, Any?>(
+                "model" to (android.os.Build.MODEL ?: ""),
+                "width" to m.widthPixels, "height" to m.heightPixels,
+                "dpi" to m.densityDpi,
+                "app_version" to (try {
+                    ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: ""
+                } catch (_: Exception) { "" })
+            )
+            try {
+                Calibration.saveEntry(dir, profile, name, crop, rect, thr, 1f, device)
+                resultText.text = "${getString(R.string.cal_saved)}: $name"
+            } catch (t: Throwable) {
+                resultText.text = "${getString(R.string.cal_not_found)}: ${t.message}"
+            }
+        }.also { used += R.string.cal_save }
+        check(R.string.ocr_on, "prefs.ocrOn").also { used += R.string.ocr_on }
+        if (!com.sqcocbot.app.OcrReader.available()) {
+            infoRes(R.string.ocr_unavailable).also { used += R.string.ocr_unavailable }
+        }
+
+        // ---- F6 pack zip export/import (BLUEPRINT_V03 §7 step 7) -------
+        // Export: active pack -> zip in filesDir/pack-exports/ + share
+        // intent (FileProvider). Import: ACTION_OPEN_DOCUMENT zip ->
+        // Calibration.importPackZip validates the manifest fully before
+        // writing anything, then installs into templates/packs/<profile>/.
+        section(R.string.cal_export)
+        used += R.string.cal_export
+        button(R.string.cal_export) {
+            val profile = Calibration.currentProfile(ctx)
+            val dir = Calibration.packDir(ctx, profile)
+            if (Calibration.loadPack(dir).isEmpty()) {
+                resultText.text = getString(R.string.cal_pack_empty)
+                return@button
+            }
+            try {
+                val outDir = java.io.File(ctx.filesDir, "pack-exports").apply { mkdirs() }
+                val zip = Calibration.exportPackZip(dir, java.io.File(outDir, "$profile.zip"))
+                val uri = androidx.core.content.FileProvider.getUriForFile(
+                    ctx, "${ctx.packageName}.fileprovider", zip)
+                val share = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                    type = "application/zip"
+                    putExtra(android.content.Intent.EXTRA_STREAM, uri)
+                    addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                ctx.startActivity(android.content.Intent.createChooser(
+                    share, getString(R.string.cal_exported)))
+                resultText.text = "${getString(R.string.cal_exported)}: ${zip.name}"
+            } catch (t: Throwable) {
+                resultText.text = "${getString(R.string.cal_pack_bad)}: ${t.message}"
+            }
+        }.also { used += R.string.cal_export }
+        button(R.string.cal_import) {
+            val intent = android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT).apply {
+                type = "application/zip"
+                addCategory(android.content.Intent.CATEGORY_OPENABLE)
+            }
+            (ctx as? android.app.Activity)?.startActivityForResult(intent, REQ_IMPORT_PACK)
+        }.also { used += R.string.cal_import }
+        return scrollWrap(root)
+    }
+
+    /** F6: result of the pack-zip picker (ACTION_OPEN_DOCUMENT). */
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQ_IMPORT_PACK ||
+            resultCode != android.app.Activity.RESULT_OK) return
+        val ctx = requireContext()
+        val uri = data?.data ?: return
+        try {
+            val tmp = java.io.File(ctx.cacheDir, "import-pack.zip")
+            ctx.contentResolver.openInputStream(uri)?.use { input ->
+                tmp.outputStream().use { input.copyTo(it) }
+            } ?: throw IllegalArgumentException("cannot open picked file")
+            val packsRoot = java.io.File(ctx.filesDir, "templates/packs")
+            val profile = Calibration.importPackZip(tmp, packsRoot)
+            android.widget.Toast.makeText(
+                ctx, "${getString(R.string.cal_imported)}: $profile",
+                android.widget.Toast.LENGTH_SHORT).show()
+        } catch (t: Throwable) {
+            android.widget.Toast.makeText(
+                ctx, "${getString(R.string.cal_pack_bad)}: ${t.message}",
+                android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    companion object {
+        const val REQ_IMPORT_PACK = 4106
     }
 }
 
@@ -854,7 +1047,7 @@ class ActivityLogFragment : BasePageFragment() {
         }.also { used += R.string.lg2_resume }
 
         addRemainingInfos(PageTexts.activitylog, used)
-        return root
+        return scrollWrap(root)
     }
 
     private fun readLogLines(acc: String?): List<String> {
@@ -916,6 +1109,43 @@ class SettingsFragment : BasePageFragment() {
             listOf(R.string.th_gold, R.string.th_blue, R.string.th_red)
         ).also { used += R.string.theme }
         check(R.string.motion, "prefs.motion").also { used += R.string.motion }
+        check(R.string.swipe_nav, "prefs.swipeNav").also { used += R.string.swipe_nav }
+        // F3: OCR reads toggle + active calibrated template pack.
+        check(R.string.ocr_on, "prefs.ocrOn").also { used += R.string.ocr_on }
+        run {
+            val sctx = requireContext()
+            val profiles = listOf("") + try {
+                com.sqcocbot.app.TemplateLoader(
+                    packRoot = java.io.File(sctx.filesDir, "templates/packs")
+                ).listPackProfiles()
+            } catch (_: Throwable) { emptyList() }
+            val labels = profiles.map {
+                if (it.isEmpty()) getString(R.string.cal_pack_none) else it
+            }
+            infoRes(R.string.cal_pack).also { used += R.string.cal_pack }
+            val adapter = android.widget.ArrayAdapter(
+                sctx, android.R.layout.simple_spinner_item, labels
+            ).apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+            val sp = android.widget.Spinner(sctx).apply { this.adapter = adapter }
+            val current = readValue("prefs.templatePack")?.toString() ?: ""
+            val idx = profiles.indexOf(current)
+            if (idx >= 0) sp.setSelection(idx)
+            sp.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, pos: Int, id: Long) {
+                    writeValue("prefs.templatePack", profiles[pos])
+                }
+                override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
+            }
+            currentParent().addView(sp)
+        }
+        // F5 (BLUEPRINT_V03 §9): risk-reduction ranges (jitter/delays/anomaly).
+        intInput(R.string.hard_jitter, "prefs.jitterPx").also { used += R.string.hard_jitter }
+        intInput(R.string.hard_swipe_min, "prefs.swipeMinMs").also { used += R.string.hard_swipe_min }
+        intInput(R.string.hard_swipe_max, "prefs.swipeMaxMs").also { used += R.string.hard_swipe_max }
+        intInput(R.string.hard_delay_min, "prefs.delayMinMs").also { used += R.string.hard_delay_min }
+        intInput(R.string.hard_delay_max, "prefs.delayMaxMs").also { used += R.string.hard_delay_max }
+        intInput(R.string.hard_anomaly_k, "prefs.anomalyK").also { used += R.string.hard_anomaly_k }
+        check(R.string.hard_wakelock, "prefs.wakeLock").also { used += R.string.hard_wakelock }
         check(R.string.set_notif, "prefs.notif").also { used += R.string.set_notif }
         infoRes(R.string.reg_am).also { used += R.string.reg_am }
         infoRes(R.string.reg_eu).also { used += R.string.reg_eu }
@@ -1065,6 +1295,6 @@ class SettingsFragment : BasePageFragment() {
         infoRes(R.string.lock_toast_p).also { used += R.string.lock_toast_p }
 
         addRemainingInfos(PageTexts.settings, used)
-        return root
+        return scrollWrap(root)
     }
 }

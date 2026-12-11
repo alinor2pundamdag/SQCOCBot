@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F2 gradient fix: radial chip center #8fd0ff -> edge #1f6fd1 (DESIGN_AUDIT §1.1). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="21dp"/>
+    <gradient android:startColor="@color/sq_radial_top" android:centerColor="@color/sq_radial_top"
+        android:endColor="@color/sq_radial_bottom" android:angle="270" android:type="radial"
+        android:centerX="0.35" android:centerY="0.3" android:gradientRadius="90dp"/>
+    <stroke android:width="2dp" android:color="@color/sq_radial_border"/>
+</shape>

@@ -31,13 +31,20 @@
     <string name="acc_village">村庄</string>
     <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">始终开启</string>
+    <string name="anomaly_desc">The bot paused: it could not recognize the screen several times in a row. Check the game, then resume — it never taps blindly.</string>
     <string name="any_bh">任意建筑大师大本营</string>
     <string name="any_th">任意大本营</string>
     <string name="app_name">SQCOCBot</string>
+    <string name="app_version">v0.2.0</string>
     <string name="apprentice">学徒建筑工人</string>
     <string name="approved">已批准</string>
     <string name="arm_for">此进攻的部队</string>
     <string name="army">部队</string>
+    <string name="batt_allow">Allow unrestricted battery</string>
+    <string name="batt_allowed">Battery: unrestricted (allowed)</string>
+    <string name="batt_desc">Phone makers (Honor, Xiaomi, Oppo, Vivo) force-stop background apps. Allow unrestricted battery for SQCOCBot, and set autostart to allowed, or the bot will be killed mid-run.</string>
+    <string name="batt_missing">Battery: restricted — the bot may be force-stopped</string>
+    <string name="batt_title">Battery — keep the bot alive</string>
     <string name="bb_army">部队</string>
     <string name="bb_attack">进攻</string>
     <string name="bb_attack_d">与主村庄相同：通用或已创建</string>
@@ -230,6 +237,25 @@
     <string name="c_request">部落城堡请求</string>
     <string name="c_tab_dr">捐兵和请求</string>
     <string name="c_top">最早</string>
+    <string name="cal_capture">2. Open the game screen, then capture</string>
+    <string name="cal_crop_hint">3. Drag a rectangle over the target</string>
+    <string name="cal_export">Export calibration pack (zip)</string>
+    <string name="cal_exported">Pack exported</string>
+    <string name="cal_found">Found</string>
+    <string name="cal_import">Import calibration pack (zip)</string>
+    <string name="cal_imported">Pack imported</string>
+    <string name="cal_no_frame">No capture frame yet — start capture (MediaProjection) first, then capture.</string>
+    <string name="cal_not_found">Not found</string>
+    <string name="cal_pack">Active template pack</string>
+    <string name="cal_pack_bad">Invalid pack zip — nothing was imported.</string>
+    <string name="cal_pack_empty">No calibrated pack to export yet — calibrate a template first.</string>
+    <string name="cal_pack_none">Shipped defaults (no calibrated pack)</string>
+    <string name="cal_pick">1. Pick a template name</string>
+    <string name="cal_save">Save to calibration pack</string>
+    <string name="cal_saved">Saved to calibration pack</string>
+    <string name="cal_test">Test match</string>
+    <string name="cal_threshold">Match threshold</string>
+    <string name="cal_title">Calibrate templates</string>
     <string name="cap5">容量</string>
     <string name="cap_army">都城部队</string>
     <string name="cap_auto">自动突袭</string>
@@ -573,6 +599,7 @@
     <string name="em_used_by">由 {b} 使用</string>
     <string name="em_used_by_d">{b} 正在其中运行。</string>
     <string name="em_wait">等待中</string>
+    <string name="frame_missing_desc">Screen capture stopped (permission expires after reboot/stop). Tap Start to re-grant capture.</string>
     <string name="free">免费</string>
     <string name="full5">已满 {p}</string>
     <string name="g_auto">自动进行</string>
@@ -639,6 +666,13 @@
     <string name="gs_subnote">{h}{st}。改由 {s} 使用其当前配置出战。</string>
     <string name="gs_wait">排位赛会等待此项</string>
     <string name="gs_will">改用 {x}</string>
+    <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
+    <string name="hard_delay_max">Delay between steps max (ms)</string>
+    <string name="hard_delay_min">Delay between steps min (ms)</string>
+    <string name="hard_jitter">Tap jitter (px, 0 = off)</string>
+    <string name="hard_swipe_max">Swipe duration max (ms)</string>
+    <string name="hard_swipe_min">Swipe duration min (ms)</string>
+    <string name="hard_wakelock">Keep awake while running</string>
     <string name="helper">帮手小屋</string>
     <string name="home">主村庄 + 建筑大师基地</string>
     <string name="housing">部队规模</string>
@@ -840,6 +874,7 @@
     <string name="nav_dash">仪表盘</string>
     <string name="nav_emu">模拟器</string>
     <string name="nav_logs">活动日志</string>
+    <string name="nav_manager">Bot Manager</string>
     <string name="nav_rec">创建进攻</string>
     <string name="nav_rew">奖励</string>
     <string name="nav_rew2">附加功能</string>
@@ -855,6 +890,7 @@
     <string name="need_update_why">Clash of Clans 要求从 Play 商店更新，所以此村庄无法加载。</string>
     <string name="needs_bh">需要建筑大师大本营 {n} 级</string>
     <string name="needs_th">需要大本营 {n} 级</string>
+    <string name="needs_you">Needs you</string>
     <string name="no_clan">此村庄未加入部落。加入部落后才能使用。</string>
     <string name="no_clan_rq">此村庄未加入部落，所以无法请求部落城堡援兵。</string>
     <string name="no_helper">此村庄尚未建造帮手小屋。</string>
@@ -864,6 +900,8 @@
     <string name="o_cheap">最便宜</string>
     <string name="o_fast">最快</string>
     <string name="o_sugg">推荐</string>
+    <string name="ocr_on">On-device OCR reads</string>
+    <string name="ocr_unavailable">OCR unavailable on this device/build</string>
     <string name="open">打开</string>
     <string name="opt_in">需手动开启</string>
     <string name="p_bbelixir">建筑大师圣水</string>
@@ -1268,6 +1306,7 @@
     <string name="stx_session">本次运行时长</string>
     <string name="stx_today">今天</string>
     <string name="stx_week">7 天</string>
+    <string name="swipe_nav">Swipe between pages</string>
     <string name="sx_all">全部时间</string>
     <string name="sx_aph">每小时 {v} 次进攻</string>
     <string name="sx_attacks">进攻</string>
@@ -1407,6 +1446,9 @@
     <string name="th_red">红色暗黑</string>
     <string name="theme">主题</string>
     <string name="tk_on">开启</string>
+    <string name="tos_accept">I understand the ban risk</string>
+    <string name="tos_warn">Automating Clash of Clans violates Supercell\'s Terms of Service. Using this app can get your account banned — that risk is yours. No setting here can remove it. Only continue if you accept that risk.</string>
+    <string name="tos_warn_title">Before you start — account risk</string>
     <string name="tr_quick">快速训练</string>
     <string name="tr_quick_d">训练你在游戏快速训练中保存的部队</string>
     <string name="tr_slot">部队栏位</string>

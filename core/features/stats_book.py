@@ -81,6 +81,11 @@ class StatsBookStep(FeatureStep):
         stats = ctx.stats
         if stats is None:
             return StepResult(self.name, "not_found", detail="no stats book bound")
+        # F3 (OCR-second): result-screen loot/stars read into the book
+        # when present (was own-action log only).
+        loot = ctx.ocr_amount("result_loot")
+        if loot is not None:
+            ctx.record_stat("result_loot_read", amount=loot)
         s = stats.summary()
         return StepResult(self.name, "done",
                           actions=[f"events={s['events']}"],

@@ -41,6 +41,13 @@ class SettingsStore(private val dir: File) {
     fun prefsDefaults(): JSONObject = JSONObject().apply {
         put("lang", "en"); put("theme", "gold")
         put("motion", true); put("notif", true); put("crashAuto", true)
+        put("swipeNav", true)
+        // F3 (BLUEPRINT_V03 §6-§7): OCR reads + calibrated template packs.
+        put("ocrOn", true); put("templatePack", "")
+        // F5 (BLUEPRINT_V03 §9): risk-reduction — jitter/delays/anomaly.
+        put("jitterPx", 6); put("swipeMinMs", 120); put("swipeMaxMs", 380)
+        put("delayMinMs", 300); put("delayMaxMs", 900); put("anomalyK", 3)
+        put("wakeLock", true) // F4 §8: partial WakeLock while running
         put("wdRestart", true); put("wdBoot", false)
         put("emPrev", true); put("emClaim", false); put("emTake", false)
         put("emTook", false); put("emDl", false)

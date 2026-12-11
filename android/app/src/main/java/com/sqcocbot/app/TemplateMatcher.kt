@@ -31,6 +31,11 @@ object TemplateMatcher {
         return ok
     }
 
+    /**
+     * Threshold rule (F5 wording alignment, both sides): a match is
+     * FOUND iff best score >= threshold (inclusive — a score exactly
+     * at the threshold passes). Mirrors core/matcher.py.
+     */
     fun findTemplate(
         screen: Bitmap,
         template: Bitmap,

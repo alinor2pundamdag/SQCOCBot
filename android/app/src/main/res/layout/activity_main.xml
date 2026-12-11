@@ -1,83 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- F2: TopBar (page title + status + run buttons) + drawer polish
+     (280dp; scrim set in code from sqBg2 — DrawerLayout 1.2.0 has no
+     scrimColor XML attr) + swipe host (GestureDetector fed from
+     MainActivity.dispatchTouchEvent, BLUEPRINT §3) + page dots.
+     Start=primary, Stop=stop gradient. -->
 <androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?attr/sqBg">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:id="@+id/statusText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/stopped"
-            android:textSize="18sp" />
+        android:orientation="vertical">
 
         <LinearLayout
+            android:id="@+id/topBar"
+            style="@style/Widget.SQCOCBot.TopBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
-            <Button
-                android:id="@+id/startButton"
+            <TextView
+                android:id="@+id/pageTitle"
+                style="@style/TextAppearance.SQCOCBot.PageTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/start" />
+                android:text="@string/nav_dash" />
 
-            <Button
-                android:id="@+id/pauseButton"
+            <TextView
+                android:id="@+id/statusText"
+                style="@style/TextAppearance.SQCOCBot.H"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/pause" />
+                android:text="@string/stopped" />
 
-            <Button
-                android:id="@+id/stopButton"
+            <TextView
+                android:id="@+id/pageDots"
+                style="@style/TextAppearance.SQCOCBot.Tiny"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/stop" />
+                android:layout_marginTop="2dp"
+                android:text="●○○○○○○○○○○○○" />
 
-            <Button
-                android:id="@+id/endBattleButton"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/rt_end_now" />
-        </LinearLayout>
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
+                <Button
+                    android:id="@+id/startButton"
+                    style="@style/Widget.SQCOCBot.Button.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/start" />
 
-            <Button
-                android:id="@+id/updaterButton"
-                android:layout_width="wrap_content"
+                <Button
+                    android:id="@+id/pauseButton"
+                    style="@style/Widget.SQCOCBot.Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pause" />
+
+                <Button
+                    android:id="@+id/stopButton"
+                    style="@style/Widget.SQCOCBot.Button.Stop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stop" />
+
+                <Button
+                    android:id="@+id/endBattleButton"
+                    style="@style/Widget.SQCOCBot.Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rt_end_now" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/set_upd" />
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/reportButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/set_bug" />
+                <Button
+                    android:id="@+id/updaterButton"
+                    style="@style/Widget.SQCOCBot.Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/set_upd" />
 
-            <Button
-                android:id="@+id/managerButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/nav_vill" />
+                <Button
+                    android:id="@+id/reportButton"
+                    style="@style/Widget.SQCOCBot.Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/set_bug" />
 
-            <Button
-                android:id="@+id/setupButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/em_s4" />
+                <Button
+                    android:id="@+id/managerButton"
+                    style="@style/Widget.SQCOCBot.Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nav_vill" />
+
+                <Button
+                    android:id="@+id/setupButton"
+                    style="@style/Widget.SQCOCBot.Button.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/em_s4" />
+            </LinearLayout>
         </LinearLayout>
 
         <FrameLayout
@@ -90,8 +126,13 @@
 
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navView"
-        android:layout_width="wrap_content"
+        android:layout_width="280dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
+        android:background="?attr/sqBg2"
+        app:headerLayout="@layout/nav_header"
+        app:itemBackground="@drawable/bg_nav_item_selector"
+        app:itemIconTint="?attr/sqAccent"
+        app:itemTextColor="?attr/sqText"
         app:menu="@menu/nav_menu" />
 </androidx.drawerlayout.widget.DrawerLayout>

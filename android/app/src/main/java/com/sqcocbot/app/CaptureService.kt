@@ -64,6 +64,11 @@ class CaptureService : Service() {
     var botLoop: BotLoop? = null
         private set
 
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -144,7 +149,13 @@ class CaptureService : Service() {
      */
     private fun startLoopThread() {
         if (loopThread?.isAlive == true) return
-        val device = AndroidDevice(
+        // F5: jitter/duration prefs read once at start (mid-run edits to
+        // delay/anomaly ranges still apply per step via BotLoop prefs).
+        val startPrefs = BotUiState.store(this).loadApp().optJSONObject("prefs")
+        val jitterPx = startPrefs?.optInt("jitterPx", 6) ?: 6
+        val swipeMin = startPrefs?.optInt("swipeMinMs", 120) ?: 120
+        val swipeMax = startPrefs?.optInt("swipeMaxMs", 380) ?: 380
+        val rawDevice = AndroidDevice(
             frame = { latestFrame },
             tapper = { x, y ->
                 val svc = BotAccessibilityService.get()
@@ -159,15 +170,39 @@ class CaptureService : Service() {
                     Log.w(TAG, "swipe dropped: accessibility service not connected")
                     false
                 } else svc.swipe(x1, y1, x2, y2, ms)
+            },
+            swiperVia = { x1, y1, mx, my, x2, y2, ms ->
+                val svc = BotAccessibilityService.get()
+                if (svc == null) {
+                    Log.w(TAG, "swipe dropped: accessibility service not connected")
+                    false
+                } else svc.swipeVia(x1, y1, mx, my, x2, y2, ms)
             }
         )
+        val device: Device = JitterDevice(rawDevice, jitterPx, swipeMin, swipeMax)
         val t = Thread({
+            // F4 §8: partial WakeLock while running (prefs.wakeLock,
+            // 4h timeout, released in finally — paired acquire/release).
+            val wakeEnabled = BotUiState.store(this).loadApp().optJSONObject("prefs")
+                ?.optBoolean("wakeLock", true) ?: true
+            val wakeLock = Hardening.acquireWakeLock(this, wakeEnabled)
             try {
                 val store = BotUiState.store(this)
                 val villages = BotUiState.villages(this)
                 val account = BotUiState.loadedAccount
-                val loader = TemplateLoader(assets)
+                // F3: active calibrated pack (prefs.templatePack) wins
+                // over shipped defaults; thresholds flow into BotLoop.
+                val packProfile = store.loadApp().optJSONObject("prefs")
+                    ?.optString("templatePack", "")?.ifEmpty { null }
+                val loader = TemplateLoader(
+                    assets, packRoot = File(filesDir, "templates/packs"))
+                loader.setActivePack(packProfile)
                 val templates = loader.loadAll(TemplateLoader.TEMPLATE_NAMES)
+                val packThresholds = TemplateLoader.TEMPLATE_NAMES.mapNotNull { n ->
+                    loader.packEntry(n)?.let { n to it.threshold }
+                }.toMap()
+                // F4 (F3 MEDIUM): calibrated OCR regions from the pack.
+                val packOcrRects = loader.ocrRects()
                 Log.i(TAG, "templates loaded=${templates.size} missing=${loader.missingNames.size}")
                 val checkpoint = account?.let {
                     Checkpoint(File(villages.dir(it), "checkpoint.json"))
@@ -183,7 +218,19 @@ class CaptureService : Service() {
                     account = account,
                     checkpoint = checkpoint,
                     control = BotUiState.control, // SAME instance as every control path
-                    stats = stats
+                    stats = stats,
+                    thresholds = packThresholds,
+                    ocrRects = packOcrRects,
+                    onAnomaly = { step, k ->
+                        appendActivityLog(account, null,
+                            "anomaly: $k unknown screens (last=$step) — paused, needs you")
+                        BotUiState.statusText = "Needs you: unknown screen ($step)"
+                    },
+                    onFrameMissing = {
+                        appendActivityLog(account, null,
+                            "capture frame missing — re-grant screen capture to resume")
+                        BotUiState.statusText = "Needs you: re-grant screen capture"
+                    }
                 )
                 botLoop = loop
                 loop.runLoop { result ->
@@ -194,6 +241,7 @@ class CaptureService : Service() {
                 Log.e(TAG, "bot loop crashed", t)
                 appendActivityLog(BotUiState.loadedAccount, null, "loop crash: ${t.message}")
             } finally {
+                Hardening.releaseWakeLock(wakeLock)
                 running = false
                 BotUiState.control.stop()
                 BotUiState.statusText = "Stopped"
@@ -239,11 +287,11 @@ class CaptureService : Service() {
         )
         val notif: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("SQCOCBot running")
-            .setSmallIcon(android.R.drawable.ic_media_play)
-            .addAction(android.R.drawable.ic_media_pause, "Pause", actionIntent(1, ACTION_PAUSE))
-            .addAction(android.R.drawable.ic_media_play, "Resume", actionIntent(2, ACTION_RESUME))
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", actionIntent(0, ACTION_STOP))
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "End battle", actionIntent(3, ACTION_END_BATTLE))
+            .setSmallIcon(R.drawable.ic_stat_logo)
+            .addAction(R.drawable.ic_c_pause, "Pause", actionIntent(1, ACTION_PAUSE))
+            .addAction(R.drawable.ic_c_play, "Resume", actionIntent(2, ACTION_RESUME))
+            .addAction(R.drawable.ic_c_stop, "Stop", actionIntent(0, ACTION_STOP))
+            .addAction(R.drawable.ic_i_bolt, "End battle", actionIntent(3, ACTION_END_BATTLE))
             .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
@@ -253,6 +301,7 @@ class CaptureService : Service() {
     }
 
     override fun onDestroy() {
+        if (instance === this) instance = null
         running = false
         BotUiState.control.stop()
         loopThread?.interrupt()
@@ -265,6 +314,14 @@ class CaptureService : Service() {
 
     companion object {
         private const val TAG = "CaptureService"
+
+        /** Running service instance (F3 wizard reads latestFrame). */
+        @Volatile
+        private var instance: CaptureService? = null
+
+        /** Latest captured frame for the calibration wizard, or null
+         *  when capture is not running. */
+        fun latestFrameForUi(): Bitmap? = instance?.latestFrame
         const val EXTRA_RESULT_CODE = "result_code"
         const val EXTRA_DATA = "data"
         const val ACTION_STOP = "com.sqcocbot.app.ACTION_STOP"

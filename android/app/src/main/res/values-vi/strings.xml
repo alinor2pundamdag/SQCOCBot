@@ -31,13 +31,20 @@
     <string name="acc_village">Làng</string>
     <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Luôn bật</string>
+    <string name="anomaly_desc">The bot paused: it could not recognize the screen several times in a row. Check the game, then resume — it never taps blindly.</string>
     <string name="any_bh">Mọi Sảnh Thợ Xây</string>
     <string name="any_th">Mọi Tòa Thị Chính</string>
     <string name="app_name">SQCOCBot</string>
+    <string name="app_version">v0.2.0</string>
     <string name="apprentice">Thợ Xây Học Việc</string>
     <string name="approved">Đã duyệt</string>
     <string name="arm_for">Quân cho trận đánh này</string>
     <string name="army">Quân Đội</string>
+    <string name="batt_allow">Allow unrestricted battery</string>
+    <string name="batt_allowed">Battery: unrestricted (allowed)</string>
+    <string name="batt_desc">Phone makers (Honor, Xiaomi, Oppo, Vivo) force-stop background apps. Allow unrestricted battery for SQCOCBot, and set autostart to allowed, or the bot will be killed mid-run.</string>
+    <string name="batt_missing">Battery: restricted — the bot may be force-stopped</string>
+    <string name="batt_title">Battery — keep the bot alive</string>
     <string name="bb_army">Quân Đội</string>
     <string name="bb_attack">Tấn công</string>
     <string name="bb_attack_d">Giống Làng Chính: chung hoặc đã tạo</string>
@@ -230,6 +237,25 @@
     <string name="c_request">Xin quân lâu đài</string>
     <string name="c_tab_dr">Tặng &amp; Xin quân</string>
     <string name="c_top">Cũ nhất</string>
+    <string name="cal_capture">2. Open the game screen, then capture</string>
+    <string name="cal_crop_hint">3. Drag a rectangle over the target</string>
+    <string name="cal_export">Export calibration pack (zip)</string>
+    <string name="cal_exported">Pack exported</string>
+    <string name="cal_found">Found</string>
+    <string name="cal_import">Import calibration pack (zip)</string>
+    <string name="cal_imported">Pack imported</string>
+    <string name="cal_no_frame">No capture frame yet — start capture (MediaProjection) first, then capture.</string>
+    <string name="cal_not_found">Not found</string>
+    <string name="cal_pack">Active template pack</string>
+    <string name="cal_pack_bad">Invalid pack zip — nothing was imported.</string>
+    <string name="cal_pack_empty">No calibrated pack to export yet — calibrate a template first.</string>
+    <string name="cal_pack_none">Shipped defaults (no calibrated pack)</string>
+    <string name="cal_pick">1. Pick a template name</string>
+    <string name="cal_save">Save to calibration pack</string>
+    <string name="cal_saved">Saved to calibration pack</string>
+    <string name="cal_test">Test match</string>
+    <string name="cal_threshold">Match threshold</string>
+    <string name="cal_title">Calibrate templates</string>
     <string name="cap5">Sức chứa</string>
     <string name="cap_army">Quân Thủ Đô</string>
     <string name="cap_auto">Tự động đột kích</string>
@@ -573,6 +599,7 @@
     <string name="em_used_by">{b} đang dùng</string>
     <string name="em_used_by_d">{b} đang chơi trong đó ngay lúc này.</string>
     <string name="em_wait">Đang chờ</string>
+    <string name="frame_missing_desc">Screen capture stopped (permission expires after reboot/stop). Tap Start to re-grant capture.</string>
     <string name="free">Miễn phí</string>
     <string name="full5">Đầy {p}</string>
     <string name="g_auto">Tự động chơi</string>
@@ -639,6 +666,13 @@
     <string name="gs_subnote">{h} hiện {st}. {s} chơi thay với trang bị hiện tại.</string>
     <string name="gs_wait">Xếp hạng sẽ chờ món này</string>
     <string name="gs_will">Dùng {x} thay thế</string>
+    <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
+    <string name="hard_delay_max">Delay between steps max (ms)</string>
+    <string name="hard_delay_min">Delay between steps min (ms)</string>
+    <string name="hard_jitter">Tap jitter (px, 0 = off)</string>
+    <string name="hard_swipe_max">Swipe duration max (ms)</string>
+    <string name="hard_swipe_min">Swipe duration min (ms)</string>
+    <string name="hard_wakelock">Keep awake while running</string>
     <string name="helper">Helper Hut</string>
     <string name="home">Làng Chính + Căn Cứ Thợ Xây</string>
     <string name="housing">Quy mô quân</string>
@@ -840,6 +874,7 @@
     <string name="nav_dash">Tổng quan</string>
     <string name="nav_emu">Giả lập</string>
     <string name="nav_logs">Nhật ký hoạt động</string>
+    <string name="nav_manager">Bot Manager</string>
     <string name="nav_rec">Tạo Tấn Công</string>
     <string name="nav_rew">Phần thưởng</string>
     <string name="nav_rew2">Tiện ích</string>
@@ -855,6 +890,7 @@
     <string name="need_update_why">Clash of Clans yêu cầu cập nhật từ Play Store, nên làng này không tải được.</string>
     <string name="needs_bh">Cần BH{n}</string>
     <string name="needs_th">Cần TH{n}</string>
+    <string name="needs_you">Needs you</string>
     <string name="no_clan">Làng này chưa ở trong hội nào. Hãy vào một hội để dùng tính năng này.</string>
     <string name="no_clan_rq">Làng này chưa ở trong hội nào, nên không thể xin quân lâu đài.</string>
     <string name="no_helper">Làng này chưa xây Helper Hut.</string>
@@ -864,6 +900,8 @@
     <string name="o_cheap">Rẻ nhất</string>
     <string name="o_fast">Nhanh nhất</string>
     <string name="o_sugg">Đề xuất</string>
+    <string name="ocr_on">On-device OCR reads</string>
+    <string name="ocr_unavailable">OCR unavailable on this device/build</string>
     <string name="open">Mở</string>
     <string name="opt_in">Tùy chọn bật</string>
     <string name="p_bbelixir">Dầu Thợ Xây</string>
@@ -1268,6 +1306,7 @@
     <string name="stx_session">Thời gian phiên</string>
     <string name="stx_today">Hôm nay</string>
     <string name="stx_week">7 ngày</string>
+    <string name="swipe_nav">Swipe between pages</string>
     <string name="sx_all">Mọi lúc</string>
     <string name="sx_aph">{v} trận mỗi giờ</string>
     <string name="sx_attacks">Trận đánh</string>
@@ -1407,6 +1446,9 @@
     <string name="th_red">Đỏ tối</string>
     <string name="theme">Giao diện</string>
     <string name="tk_on">Bật</string>
+    <string name="tos_accept">I understand the ban risk</string>
+    <string name="tos_warn">Automating Clash of Clans violates Supercell\'s Terms of Service. Using this app can get your account banned — that risk is yours. No setting here can remove it. Only continue if you accept that risk.</string>
+    <string name="tos_warn_title">Before you start — account risk</string>
     <string name="tr_quick">Huấn Luyện Nhanh</string>
     <string name="tr_quick_d">Huấn luyện đội quân bạn đã lưu trong Huấn Luyện Nhanh của game</string>
     <string name="tr_slot">Ô quân</string>

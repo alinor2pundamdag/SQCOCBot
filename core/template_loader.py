@@ -15,6 +15,13 @@ tools/gen_template_mapping.py) maps each logical name to a real asset
 copy under templates/ or to null with a documented reason. Names absent
 from the mapping fall back to the first basename match under images/,
 preferring an explicit templates/<name>.webp override.
+
+Phase F3 precedence (BLUEPRINT_V03 §7): active calibrated pack
+(templates/packs/<device-profile>/, see core/calibration.py) >
+templates/ override > mapping.json > basename under images/. The active
+profile is set via ``set_active_pack(profile)`` (Settings:
+prefs.templatePack) or by passing ``packs_root`` + ``active_profile``.
+Calibrated entries also carry their own threshold (``threshold_for``).
 """
 from __future__ import annotations
 
@@ -28,7 +35,8 @@ log = logging.getLogger(__name__)
 class TemplateLoader:
     """Load + cache template images by logical name from an assets root."""
 
-    def __init__(self, assets_root, decoder=None, mapping_path=None):
+    def __init__(self, assets_root, decoder=None, mapping_path=None,
+                 packs_root=None, active_profile=None):
         self.root = Path(assets_root)
         self._decoder = decoder or self._pil_decode
         self._cache: dict[str, object] = {}
@@ -37,6 +45,58 @@ class TemplateLoader:
         self._mapping_path = (Path(mapping_path) if mapping_path is not None
                               else self.root / "templates" / "mapping.json")
         self._mapping: dict[str, dict] | None = None
+        # F3: calibrated packs live under templates/packs/<profile>/.
+        self._packs_root = (Path(packs_root) if packs_root is not None
+                            else self.root / "templates" / "packs")
+        self._pack = None
+        self._pack_profile: str | None = None
+        if active_profile:
+            self.set_active_pack(active_profile)
+
+    # -- calibrated packs (F3) --------------------------------------------
+    def set_active_pack(self, profile: str | None) -> None:
+        """Activate a calibrated pack profile (None = shipped defaults)."""
+        self._pack_profile = profile or None
+        self._pack = None
+        if profile:
+            from .calibration import CalibrationPack
+            self._pack = CalibrationPack.load(self._packs_root / profile)
+            if self._pack is None:
+                log.warning("calibration pack not found: %s", profile)
+        self.clear()
+
+    @property
+    def active_pack(self):
+        return self._pack
+
+    def pack_entry(self, name: str) -> dict | None:
+        if self._pack is not None and name in self._pack.entries:
+            return self._pack.entries[name].to_dict()
+        return None
+
+    def ocr_rects(self) -> dict:
+        """F4: {template name: rect_norm} from the active pack (entries
+        carrying a rect). TurnLoop passes this into StepContext so
+        calibrated-region OCR is live in production (was always
+        full-screen). Mirror of TemplateLoader.kt::ocrRects()."""
+        if self._pack is None:
+            return {}
+        return {n: list(e.rect_norm) for n, e in self._pack.entries.items()
+                if e.rect_norm}
+
+    def threshold_for(self, name: str, default: float = 0.8) -> float:
+        """Per-template threshold: calibrated pack wins, else [default]."""
+        if self._pack is not None:
+            t = self._pack.threshold_for(name)
+            if t is not None:
+                return float(t)
+        return float(default)
+
+    def list_pack_profiles(self) -> list[str]:
+        if not self._packs_root.is_dir():
+            return []
+        return sorted(p.name for p in self._packs_root.iterdir()
+                      if p.is_dir() and (p / "pack.json").is_file())
 
     # -- decoding ---------------------------------------------------------
     @staticmethod
@@ -69,13 +129,30 @@ class TemplateLoader:
                 idx.setdefault(p.stem, p)
         templates = self.root / "templates"
         if templates.is_dir():  # explicit overrides win over images/
+            # F3: packs/<profile>/ crops are NOT basename overrides —
+            # they resolve only via the active pack (precedence 1).
+            packs = templates / "packs"
             for p in sorted(templates.rglob("*.webp")):
+                if packs in p.parents:
+                    continue
                 idx[p.stem] = p
             for p in sorted(templates.rglob("*.png")):
+                if packs in p.parents:
+                    continue
                 idx[p.stem] = p
         return idx
 
     def path_for(self, name: str) -> Path | None:
+        # F3 precedence 1: active calibrated pack (real screen crops).
+        if self._pack is not None:
+            p = self._pack.path_for(name)
+            if p is not None:
+                return p
+        # F3 precedence 2: explicit templates/<name>.webp|png override.
+        for ext in ("webp", "png"):
+            direct = self.root / "templates" / f"{name}.{ext}"
+            if direct.is_file():
+                return direct
         # Mapping first: a mapped asset wins; an explicit null (documented
         # reason) resolves to None without a basename fallback.
         entry = self.mapping_entry(name)

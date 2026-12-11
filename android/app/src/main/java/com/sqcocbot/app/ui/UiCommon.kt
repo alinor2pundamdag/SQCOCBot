@@ -64,29 +64,167 @@ abstract class BasePageFragment : Fragment() {
         return LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(16))
+            // F1/F2: page background = theme bg (sqBg attr, DESIGN_AUDIT §1.1).
+            setBackgroundColor(resolveAttr(R.attr.sqBg))
         }
+    }
+
+    /** F2: wrap the page root in a vertical NestedScrollView (QScrollArea
+     *  analog, BLUEPRINT §3). Horizontal scrolling stays off; vertical
+     *  scroll keeps working inside the swipe host. */
+    protected fun scrollWrap(content: LinearLayout): androidx.core.widget.NestedScrollView {
+        val ctx = requireContext()
+        return androidx.core.widget.NestedScrollView(ctx).apply {
+            isFillViewport = true
+            setBackgroundColor(resolveAttr(R.attr.sqBg))
+            addView(content, ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT))
+        }
+    }
+
+    protected fun resolveAttr(attr: Int): Int {
+        val tv = android.util.TypedValue()
+        requireContext().theme.resolveAttribute(attr, tv, true)
+        return tv.data
+    }
+
+    /** F2: open a Card container (bg_card, tone ok/warn/bad/accent) and
+     *  redirect subsequent controls into it until [closeCard]. */
+    private var cardStack: MutableList<LinearLayout> = mutableListOf()
+
+    protected fun openCard(tone: String = ""): LinearLayout {
+        val ctx = requireContext()
+        val bg = when (tone) {
+            "ok" -> R.drawable.bg_card_ok
+            "warn" -> R.drawable.bg_card_warn
+            "bad" -> R.drawable.bg_card_bad
+            "accent" -> R.drawable.bg_card_accent
+            else -> R.drawable.bg_card
+        }
+        val card = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(bg)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            layoutParams = ViewGroup.MarginLayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                setMargins(0, dp(6), 0, dp(6))
+            }
+        }
+        currentParent().addView(card)
+        cardStack.add(card)
+        return card
+    }
+
+    protected fun closeCard() {
+        if (cardStack.isNotEmpty()) cardStack.removeAt(cardStack.lastIndex)
+    }
+
+    /** F2: inset row container (bg_inset / warn / bad tones). */
+    protected fun openInset(tone: String = ""): LinearLayout {
+        val ctx = requireContext()
+        val bg = when (tone) {
+            "warn" -> R.drawable.bg_inset_warn
+            "bad" -> R.drawable.bg_inset_bad
+            else -> R.drawable.bg_inset
+        }
+        val box = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(bg)
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            layoutParams = ViewGroup.MarginLayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                setMargins(0, dp(4), 0, dp(4))
+            }
+        }
+        currentParent().addView(box)
+        cardStack.add(box)
+        return box
+    }
+
+    protected fun currentParent(): ViewGroup =
+        if (cardStack.isEmpty()) root else cardStack.last()
+
+    /** F2: StatTile row (icon + big Lilita number + caption) on Dashboard /
+     *  Statistics. [iconRes] is a generated ic_* vector. */
+    protected fun statTile(iconRes: Int, value: String, captionRes: Int) {
+        val ctx = requireContext()
+        val tile = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setBackgroundResource(R.drawable.bg_stat_tile)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            layoutParams = ViewGroup.MarginLayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                setMargins(0, dp(4), 0, dp(4))
+            }
+        }
+        val iv = android.widget.ImageView(ctx).apply {
+            setImageResource(iconRes)
+            setColorFilter(resolveAttr(R.attr.sqAccent))
+            layoutParams = LinearLayout.LayoutParams(dp(28), dp(28))
+        }
+        val col = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        val num = TextView(ctx).apply {
+            text = value
+            setTextAppearance(R.style.TextAppearance_SQCOCBot_NumSm)
+        }
+        val cap = TextView(ctx).apply {
+            text = getString(captionRes)
+            setTextAppearance(R.style.TextAppearance_SQCOCBot_Small)
+            setTextColor(resolveAttr(R.attr.sqMuted))
+        }
+        col.addView(num); col.addView(cap)
+        tile.addView(iv); tile.addView(col)
+        currentParent().addView(tile)
+    }
+
+    /** F2: status badge line (tone ok/warn/bad/info/accent). */
+    protected fun badge(text: String, tone: String = "info") {
+        val ctx = requireContext()
+        val bg = when (tone) {
+            "ok" -> R.drawable.bg_badge_ok
+            "warn" -> R.drawable.bg_badge_warn
+            "bad" -> R.drawable.bg_badge_bad
+            "accent" -> R.drawable.bg_badge_accent
+            else -> R.drawable.bg_badge_info
+        }
+        val tv = TextView(ctx).apply {
+            this.text = text
+            setBackgroundResource(bg)
+            setTextAppearance(R.style.TextAppearance_SQCOCBot_Tiny)
+            setPadding(dp(8), dp(2), dp(8), dp(2))
+        }
+        currentParent().addView(tv)
     }
 
     protected fun dp(v: Int): Int =
         (v * resources.displayMetrics.density).toInt()
 
     protected fun section(titleRes: Int): TextView {
+        // F2: each section opens a Card (DESIGN_AUDIT §1.3) so controls
+        // group visually; the heading stays Lilita One (h = 19sp).
+        closeCard()
+        openCard()
         val tv = TextView(requireContext()).apply {
             text = getString(titleRes)
-            textSize = 18f
-            setPadding(0, dp(12), 0, dp(4))
+            setTextAppearance(R.style.TextAppearance_SQCOCBot_H)
+            setPadding(0, dp(4), 0, dp(4))
         }
-        root.addView(tv)
+        currentParent().addView(tv)
         return tv
     }
 
     protected fun info(body: String): TextView {
         val tv = TextView(requireContext()).apply {
             text = body
-            textSize = 14f
+            // F2: body text = Nunito base style, theme text color (no grey).
+            setTextAppearance(R.style.TextAppearance_SQCOCBot_Body)
             setPadding(0, dp(2), 0, dp(2))
         }
-        root.addView(tv)
+        currentParent().addView(tv)
         return tv
     }
 
@@ -220,7 +358,7 @@ abstract class BasePageFragment : Fragment() {
 
     /** Toggle bound to a bool settings key. */
     protected fun toggle(labelRes: Int, key: String): Switch {
-        val sw = Switch(requireContext()).apply {
+        val sw = Switch(requireContext(), null, R.style.Widget_SQCOCBot_Toggle).apply {
             text = getString(labelRes)
             isChecked = (readValue(key) as? Boolean) ?: false
             setOnCheckedChangeListener { _, checked ->
@@ -232,14 +370,14 @@ abstract class BasePageFragment : Fragment() {
                 writeValue(key, checked)
             }
         }
-        root.addView(sw)
+        currentParent().addView(sw)
         return sw
     }
 
     /** Integer slider bound to an int settings key. */
     protected fun slider(labelRes: Int, key: String, min: Int, max: Int): SeekBar {
         infoRes(labelRes)
-        val bar = SeekBar(requireContext()).apply {
+        val bar = SeekBar(requireContext(), null, R.style.Widget_SQCOCBot_ProgressBar).apply {
             this.min = min
             progress = ((readValue(key) as? Number)?.toInt() ?: min).coerceIn(min, max)
             this.max = max
@@ -253,14 +391,14 @@ abstract class BasePageFragment : Fragment() {
                 }
             })
         }
-        root.addView(bar)
+        currentParent().addView(bar)
         return bar
     }
 
     /** Integer text input bound to an int settings key (saves on focus loss). */
     protected fun intInput(labelRes: Int, key: String): EditText {
         infoRes(labelRes)
-        val et = EditText(requireContext()).apply {
+        val et = EditText(requireContext(), null, R.style.Widget_SQCOCBot_Input).apply {
             inputType = android.text.InputType.TYPE_CLASS_NUMBER
             setText(((readValue(key) as? Number)?.toInt() ?: 0).toString())
             setOnFocusChangeListener { _, hasFocus ->
@@ -271,14 +409,14 @@ abstract class BasePageFragment : Fragment() {
                 }
             }
         }
-        root.addView(et)
+        currentParent().addView(et)
         return et
     }
 
     /** Text input bound to a string settings key. */
     protected fun textInput(labelRes: Int, key: String, hintRes: Int? = null): EditText {
         infoRes(labelRes)
-        val et = EditText(requireContext()).apply {
+        val et = EditText(requireContext(), null, R.style.Widget_SQCOCBot_Input).apply {
             setText(readValue(key)?.toString() ?: "")
             if (hintRes != null) hint = getString(hintRes)
             setOnFocusChangeListener { _, hasFocus ->
@@ -288,7 +426,7 @@ abstract class BasePageFragment : Fragment() {
                 }
             }
         }
-        root.addView(et)
+        currentParent().addView(et)
         return et
     }
 
@@ -316,11 +454,17 @@ abstract class BasePageFragment : Fragment() {
                     if (loading) return
                     if (guardLocked(parent ?: this@apply)) return
                     writeValue(key, options[pos])
+                // F1: prefs.theme change -> recreate host with new sq* theme.
+                if (key == "prefs.theme") {
+                    (requireContext() as? android.app.Activity)?.let {
+                        com.sqcocbot.app.ThemeManager.recreateIfChanged(it)
+                    }
+                }
                 }
                 override fun onNothingSelected(parent: AdapterView<*>?) = Unit
             }
         }
-        root.addView(sp)
+        currentParent().addView(sp)
         return sp
     }
 
@@ -338,16 +482,16 @@ abstract class BasePageFragment : Fragment() {
                 writeValue(key, checked)
             }
         }
-        root.addView(cb)
+        currentParent().addView(cb)
         return cb
     }
 
     protected fun button(labelRes: Int, onClick: () -> Unit): android.widget.Button {
-        val b = android.widget.Button(requireContext()).apply {
+        val b = android.widget.Button(requireContext(), null, R.style.Widget_SQCOCBot_Button_Primary).apply {
             text = getString(labelRes)
             setOnClickListener { onClick() }
         }
-        root.addView(b)
+        currentParent().addView(b)
         return b
     }
 

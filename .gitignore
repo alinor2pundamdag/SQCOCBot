@@ -5,6 +5,7 @@ __pycache__/
 build/
 app/build/
 local.properties
+keystore/
 *.jks
 *.keystore
 keystore.properties

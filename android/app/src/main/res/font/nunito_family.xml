@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F2: family file renamed nunito_family (basename collided with
+     nunito.ttf self-reference, same as lilita_one). Styles use
+     @font/nunito_family; the TTF keeps @font/nunito. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/nunito" />
+</font-family>

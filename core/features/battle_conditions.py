@@ -37,9 +37,17 @@ class BattleConditionsStep(FeatureStep):
             if n:
                 taps += n
                 actions.append("fast_forward")
+        # F3 (OCR-second): battle timer read fills troops/loot state
+        # when the caller did not supply counters (guess-last).
+        state = ctx.settings.get("_battle_state", {}) if isinstance(ctx.settings, dict) else {}
+        if not state:
+            secs = ctx.ocr_duration("battle_timer")
+            if secs is not None:
+                actions.append(f"ocr_battle_timer_s={secs}")
+                state = {"loot_gained": 0, "troops_left": 1, "stars": 0,
+                         "ranked": False, "_ocr_timer_s": secs}
         # End-battle button is only tapped when a condition holds; the
         # caller supplies live counters via settings._battle_state.
-        state = ctx.settings.get("_battle_state", {}) if isinstance(ctx.settings, dict) else {}
         if should_end_battle(ctx, loot_gained=int(state.get("loot_gained", 0)),
                              troops_left=int(state.get("troops_left", 1)),
                              stars=int(state.get("stars", 0)),

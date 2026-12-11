@@ -19,6 +19,13 @@ class CapitalGoldStep(FeatureStep):
     def run(self, ctx: StepContext) -> StepResult:
         actions: list[str] = []
         taps = 0
+        # F3 (OCR-second): capital gold balance read before spending;
+        # a zero/unreadable balance still falls through to the
+        # template taps (guess-last), but a positive read is logged.
+        gold = ctx.ocr_amount("capital_gold")
+        if gold is not None:
+            actions.append(f"ocr_capital_gold={gold}")
+            ctx.record_stat("capital_gold_read", amount=gold)
         if ctx.get("capital_gold.target", "hall_first") == "hall_first":
             n = ctx.tap_if_present("capital_hall_upgrade_button")
             if n:

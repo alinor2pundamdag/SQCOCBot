@@ -20,6 +20,12 @@ class HeroGearStep(FeatureStep):
         taps += ctx.tap_if_present("hero_gear_button")
         if taps:
             actions.append("open_hero_gear")
+        # F3 (OCR-second): ore balance read; logged for stats. The
+        # swap taps stay template-driven (guess-last when unreadable).
+        ore = ctx.ocr_amount("ore")
+        if ore is not None:
+            actions.append(f"ocr_ore={ore}")
+            ctx.record_stat("ore_read", amount=ore)
         max_per_run = int(ctx.get("upgrades.settings.max_per_run", 3) or 0)
         swapped = 0
         while swapped < max_per_run:

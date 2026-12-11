@@ -7,10 +7,13 @@ step can never act while its setting is off — tests assert zero taps then.
 """
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 
 from ..matcher import find_template, to_gray
 from ..settings_schema import get_path
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -36,6 +39,9 @@ class StepContext:
     village_profiles: object = None
     stats: object = None       # StatsBook | None
     checkpoint: object = None  # Checkpoint | None
+    ocr: object = None         # OcrReader | None (F3: OCR-second sensing)
+    thresholds: dict = field(default_factory=dict)  # name -> calibrated threshold
+    ocr_rects: dict = field(default_factory=dict)   # region name -> rect_norm
 
     def get(self, path: str, default=None):
         return get_path(self.settings, path, default)
@@ -52,7 +58,9 @@ class StepContext:
         screen = self.device.screenshot()
         if screen is None:
             return (False, -1, -1, -1.0, 0, 0)
-        found, x, y, score = find_template(screen, tpl, self.threshold)
+        # F3: calibrated per-template threshold wins over the global one.
+        thr = float(self.thresholds.get(name, self.threshold))
+        found, x, y, score = find_template(screen, tpl, thr)
         w = h = 0
         if found:
             try:
@@ -75,6 +83,43 @@ class StepContext:
 
     def tap_if_present(self, name: str) -> int:
         return self.tap_template(name, 1)
+
+    # -- F3 OCR-second sensing (template-first, OCR-second, guess-last) --
+    def ocr_enabled(self) -> bool:
+        return bool(self.pref("ocrOn", True)) and self.ocr is not None
+
+    def ocr_lines(self, region: str | None = None):
+        """OCR lines for the current frame, cropped to a calibrated
+        region rect when one exists (full-screen fallback otherwise).
+        Returns [] when OCR is gated off/unavailable (logged once by
+        the reader) — callers then fall through to their guess path."""
+        if not self.ocr_enabled():
+            return []
+        screen = self.device.screenshot()
+        if screen is None:
+            return []
+        rect = self.ocr_rects.get(region) if region else None
+        try:
+            return self.ocr.read_lines(screen, rect)
+        except Exception as exc:  # never crash a step on OCR
+            log.warning("ocr read failed (%s): %s", region, exc)
+            return []
+
+    def ocr_amount(self, region: str | None = None) -> int | None:
+        from ..ocr import first_amount
+        return first_amount(self.ocr_lines(region))
+
+    def ocr_duration(self, region: str | None = None) -> int | None:
+        from ..ocr import first_duration
+        return first_duration(self.ocr_lines(region))
+
+    def ocr_percent(self, region: str | None = None) -> float | None:
+        from ..ocr import first_percent
+        return first_percent(self.ocr_lines(region))
+
+    def ocr_count_pair(self, region: str | None = None):
+        from ..ocr import first_count_pair
+        return first_count_pair(self.ocr_lines(region))
 
     def record_stat(self, kind: str, **kw) -> None:
         if self.stats is not None:

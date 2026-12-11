@@ -20,6 +20,17 @@ class UpgradesStep(FeatureStep):
         taps += ctx.tap_if_present("build_menu_button")
         if taps:
             actions.append("open_build_menu")
+        # F3 (OCR-second): builders-free count + next timer from OCR
+        # replace the old blind guess. No free builder -> no spend.
+        pair = ctx.ocr_count_pair("builders")
+        if pair is not None:
+            actions.append(f"ocr_builders={pair[0]}/{pair[1]}")
+            if pair[0] <= 0:
+                return StepResult(self.name, "done", actions=actions, taps=taps,
+                                  detail="no free builder (ocr)")
+        timer = ctx.ocr_duration("upgrade_timer")
+        if timer is not None:
+            actions.append(f"ocr_timer_s={timer}")
         started = 0
         while started < max_per_run:
             n = ctx.tap_template("upgrade_button", 1)

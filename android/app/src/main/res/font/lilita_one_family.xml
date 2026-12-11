@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F2: family file renamed lilita_one_family (was lilita_one.xml, whose
+     basename collided with lilita_one.ttf self-reference). Styles use
+     @font/lilita_one_family; the TTF keeps @font/lilita_one. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:fontStyle="normal"
+        android:fontWeight="400"
+        android:font="@font/lilita_one" />
+</font-family>

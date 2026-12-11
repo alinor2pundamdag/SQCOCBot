@@ -1,6 +1,6 @@
 # Build SQCOCBot
 
-Current version: **0.2.0** (`versionCode 2` in
+Current version: **0.3.0** (`versionCode 3` in
 `android/app/build.gradle.kts`).
 
 ## Python core (Termux, no Android SDK needed)
@@ -22,11 +22,16 @@ automatically when installed.
 
 Push to GitHub (`main`); `.github/workflows/build.yml` runs on
 `ubuntu-latest`: JDK 17 → Android SDK (platform 35, build-tools 35.0.0)
-→ Gradle 8.9 → `./gradlew assembleDebug` → uploads `SQCOCBot-debug`
-APK artifact (Actions tab → latest run → Artifacts). v0.2.0 is the
-full-parity build (Phases A–D); verify locally first with
-`python3 -m pytest tests/ -q` (113 pass) and
-`python3 tools/audit_parity.py` (0 unmapped).
+→ Gradle 8.9 (exact patch pinned) → `./gradlew assembleDebug
+assembleRelease` → uploads `SQCOCBot-debug` and `SQCOCBot-release`
+APK artifacts (Actions tab → latest run → Artifacts). The release
+build is signed with the permanent release key decoded from the
+`KEYSTORE_BASE64` GitHub secret (alias/passwords via `KEY_ALIAS` /
+`KEY_PASSWORD` / `STORE_PASSWORD` secrets — never echoed). If those
+secrets are absent (e.g. fork PRs), the release build falls back to
+the debug key. Verify locally first with
+`python3 -m pytest tests/ -q` and `python3 tools/audit_parity.py`
+(0 unmapped).
 
 ## Android APK — local Termux (best effort)
 
@@ -51,16 +56,35 @@ AAR (`org.opencv:opencv:4.10.0`) may also fail on-device; if so, delete
 that dependency line in `app/build.gradle.kts` — `TemplateMatcher`
 falls back to pure-Kotlin NCC.
 
-## Keystore (release signing)
+## Keystore (release signing) — permanent, local only
 
-Generate your own keystore locally and never commit it:
+v0.3.0 is signed with a permanent release keystore generated once,
+locally (BLUEPRINT_V03 §10):
+
+- Keystore: `~/SQCOCBot/keystore/sqcocbot-release.jks` (RSA 4096,
+  alias `sqcocbot`, validity 10000 days ≈ 27 years).
+- Passwords: `~/SQCOCBot/keystore/keystore.properties` (chmod 600).
+- The whole `keystore/` directory is gitignored — **never commit it**
+  (verify with `git check-ignore keystore/sqcocbot-release.jks`).
+- `android/app/build.gradle.kts` reads `keystore/keystore.properties`
+  when present, else env vars (`KEYSTORE_PATH`, `KEY_ALIAS`,
+  `KEY_PASSWORD`, `STORE_PASSWORD` — set from GitHub Secrets in CI).
+  When neither is configured, release builds fall back to the debug
+  key so local dev builds keep working.
+- Release minify/shrink stay **off** on purpose: the bot resolves
+  template/step names by reflection and string keys at runtime —
+  R8 obfuscation would break them.
+
+> ⚠ **One-time signature break:** v0.1/v0.2 APKs are debug-signed;
+> v0.3.0 is release-signed (different signature). Existing installs
+> must **uninstall the old version first**, then install v0.3.0.
+>
+> 🔑 **Backup:** copy the keystore + passwords to a password
+> manager / USB. Losing them = losing the app's update identity
+> forever (new key ⇒ every user must uninstall + reinstall).
+
+Verify a release APK's signer:
 
 ```bash
-keytool -genkeypair -v -keystore ~/sqcocbot-release.jks \
-  -alias sqcocbot -keyalg RSA -keysize 2048 -validity 10000
+apksigner verify --print-certs app-release.apk   # must show the release cert, not Android Debug
 ```
-
-Keep the `.jks` and passwords out of git (add to `.gitignore` / store in
-CI secrets). Debug builds are signed with the standard debug key and are
-fine for testing. This project has no upstream signing material and
-reuses none.

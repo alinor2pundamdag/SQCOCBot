@@ -1,38 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- F1: overlay panel uses Card drawable; buttons primary/stop/ghost. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="#CC000000"
+    android:background="@drawable/bg_card"
     android:orientation="vertical"
     android:padding="8dp">
 
     <TextView
         android:id="@+id/overlayStatus"
+        style="@style/TextAppearance.SQCOCBot.Small"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/stopped"
-        android:textColor="#FFFFFF" />
+        android:text="@string/stopped" />
 
     <Button
         android:id="@+id/overlayToggle"
+        style="@style/Widget.SQCOCBot.Button.Primary"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/start" />
 
     <Button
         android:id="@+id/overlayPause"
+        style="@style/Widget.SQCOCBot.Button.Ghost"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/pause" />
 
     <Button
         android:id="@+id/overlayStop"
+        style="@style/Widget.SQCOCBot.Button.Stop"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/stop" />
 
     <Button
         android:id="@+id/overlayEndBattle"
+        style="@style/Widget.SQCOCBot.Button.Ghost"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/rt_end_now" />

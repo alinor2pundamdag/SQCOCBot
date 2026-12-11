@@ -47,6 +47,19 @@ class DashboardFragment : BasePageFragment() {
 
         section(R.string.d_today)
         used += R.string.d_today
+        // F2: StatTiles (icon + Lilita number + caption) for today.
+        statTile(R.drawable.ic_i_sword, "${statsCounts(account)["home_attack"] ?: 0}", R.string.s_attacks)
+        statTile(R.drawable.ic_i_star, "${statsCounts(account)["stars"] ?: 0}", R.string.s_stars)
+        statTile(R.drawable.ic_i_gem, "${statsCounts(account)["loot_gold"] ?: 0}", R.string.s_loot)
+        // F2: progress ring for today's attack target share.
+        val ring = ProgressRing(requireContext()).apply {
+            layoutParams = android.view.ViewGroup.MarginLayoutParams(dp(72), dp(72)).apply {
+                setMargins(dp(8), dp(8), dp(8), dp(8))
+            }
+            val atk = statsCounts(account)["home_attack"] ?: 0
+            progress = if (atk > 0) 100 else 0
+        }
+        currentParent().addView(ring)
         // Today's counts from stats.jsonl (kind counters).
         val counts = statsCounts(acc)
         info("${getString(R.string.s_attacks)}: ${counts["home_attack"] ?: 0}")
@@ -75,7 +88,7 @@ class DashboardFragment : BasePageFragment() {
         infoRes(R.string.dark).also { used += R.string.dark }
 
         addRemainingInfos(PageTexts.dashboard, used)
-        return root
+        return scrollWrap(root)
     }
 
     private fun statsCounts(acc: String?): Map<String, Int> {
@@ -166,7 +179,7 @@ class MultiVillageFragment : BasePageFragment() {
                 text = "${v.optString("name", acc)} (${getString(R.string.vd_profile)} ${v.optInt("profile", 1)})"
             }
             row.addView(label)
-            val loadBtn = android.widget.Button(requireContext()).apply {
+            val loadBtn = android.widget.Button(requireContext(), null, com.sqcocbot.app.R.style.Widget_SQCOCBot_Button_Ghost).apply {
                 text = getString(R.string.vd_load)
                 setOnClickListener {
                     BotUiState.loadedAccount = acc
@@ -231,7 +244,7 @@ class MultiVillageFragment : BasePageFragment() {
         }
 
         addRemainingInfos(PageTexts.multivillage, used)
-        return root
+        return scrollWrap(root)
     }
 }
 
@@ -377,7 +390,7 @@ class HomeAttackFragment : BasePageFragment() {
         infoRes(R.string.rec_record).also { used += R.string.rec_record }
 
         addRemainingInfos(PageTexts.homeattack, used)
-        return root
+        return scrollWrap(root)
     }
 }
 
@@ -513,6 +526,6 @@ class BuilderBaseFragment : BasePageFragment() {
         infoRes(R.string.bb_ck_builders).also { used += R.string.bb_ck_builders }
 
         addRemainingInfos(PageTexts.builderbase, used)
-        return root
+        return scrollWrap(root)
     }
 }

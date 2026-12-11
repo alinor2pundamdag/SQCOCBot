@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.sqcocbot.app.BotAccessibilityService
+import com.sqcocbot.app.Hardening
 import com.sqcocbot.app.R
 
 /**
@@ -30,6 +31,24 @@ class OnboardingFragment : BasePageFragment() {
         section(R.string.em_s4)
         infoRes(R.string.em_s4d)
         infoRes(R.string.em_checks)
+
+        // F5 (BLUEPRINT_V03 §9): plain-language ToS / ban-risk warning.
+        // Present since F4/F5 — automating CoC violates Supercell ToS;
+        // the risk is the user's and no setting removes it.
+        section(R.string.tos_warn_title)
+        infoRes(R.string.tos_warn)
+        infoRes(R.string.tos_accept)
+
+        // F4 (BLUEPRINT_V03 §8): battery-whitelist onboarding step.
+        // Honor/Xiaomi/Oppo/Vivo kill background apps aggressively;
+        // unrestricted battery + autostart allowed keeps the FGS alive.
+        section(R.string.batt_title)
+        infoRes(R.string.batt_desc)
+        val battOn = Hardening.isBatteryWhitelisted(ctx)
+        info(getString(if (battOn) R.string.batt_allowed else R.string.batt_missing))
+        button(R.string.batt_allow) {
+            Hardening.batteryWhitelistIntent(ctx)
+        }
 
         // Accessibility.
         val a11yOn = BotAccessibilityService.isEnabled(ctx)
@@ -85,6 +104,6 @@ class OnboardingFragment : BasePageFragment() {
         infoRes(R.string.em_claim_note)
 
         addRemainingInfos(PageTexts.emulator)
-        return root
+        return scrollWrap(root)
     }
 }

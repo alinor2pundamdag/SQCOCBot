@@ -138,7 +138,7 @@ class ClanFragment : BasePageFragment() {
         infoRes(R.string.cl_sub).also { used += R.string.cl_sub }
 
         addRemainingInfos(PageTexts.clan, used)
-        return root
+        return scrollWrap(root)
     }
 }
 
@@ -334,7 +334,7 @@ class CapitalFragment : BasePageFragment() {
         infoRes(R.string.cp_log_sum).also { used += R.string.cp_log_sum }
 
         addRemainingInfos(PageTexts.capital, used)
-        return root
+        return scrollWrap(root)
     }
 }
 
@@ -754,7 +754,7 @@ class UpgradesFragment : BasePageFragment() {
         ).also { used += R.string.gm_swap }
 
         addRemainingInfos(PageTexts.upgrades, used)
-        return root
+        return scrollWrap(root)
     }
 }
 
@@ -869,6 +869,6 @@ class RewardsFragment : BasePageFragment() {
         infoRes(R.string.sn_contract_d).also { used += R.string.sn_contract_d }
 
         addRemainingInfos(PageTexts.rewards, used)
-        return root
+        return scrollWrap(root)
     }
 }

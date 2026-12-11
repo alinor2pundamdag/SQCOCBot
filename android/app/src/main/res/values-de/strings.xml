@@ -31,13 +31,20 @@
     <string name="acc_village">Dorf</string>
     <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Immer an</string>
+    <string name="anomaly_desc">The bot paused: it could not recognize the screen several times in a row. Check the game, then resume — it never taps blindly.</string>
     <string name="any_bh">Jede Builder-Halle</string>
     <string name="any_th">Jede Rathaus</string>
     <string name="app_name">SQCOCBot</string>
+    <string name="app_version">v0.2.0</string>
     <string name="apprentice">Lehrling-Baumeister</string>
     <string name="approved">Genehmigt</string>
     <string name="arm_for">Armee für diesen Angriff</string>
     <string name="army">Armee</string>
+    <string name="batt_allow">Allow unrestricted battery</string>
+    <string name="batt_allowed">Battery: unrestricted (allowed)</string>
+    <string name="batt_desc">Phone makers (Honor, Xiaomi, Oppo, Vivo) force-stop background apps. Allow unrestricted battery for SQCOCBot, and set autostart to allowed, or the bot will be killed mid-run.</string>
+    <string name="batt_missing">Battery: restricted — the bot may be force-stopped</string>
+    <string name="batt_title">Battery — keep the bot alive</string>
     <string name="bb_army">Armee</string>
     <string name="bb_attack">Angriff</string>
     <string name="bb_attack_d">Gleich wie das Heimatdorf: allgemein oder erstellt</string>
@@ -230,6 +237,25 @@
     <string name="c_request">Burg-Anfrage</string>
     <string name="c_tab_dr">Spenden &amp; Anfordern</string>
     <string name="c_top">Älteste</string>
+    <string name="cal_capture">2. Open the game screen, then capture</string>
+    <string name="cal_crop_hint">3. Drag a rectangle over the target</string>
+    <string name="cal_export">Export calibration pack (zip)</string>
+    <string name="cal_exported">Pack exported</string>
+    <string name="cal_found">Found</string>
+    <string name="cal_import">Import calibration pack (zip)</string>
+    <string name="cal_imported">Pack imported</string>
+    <string name="cal_no_frame">No capture frame yet — start capture (MediaProjection) first, then capture.</string>
+    <string name="cal_not_found">Not found</string>
+    <string name="cal_pack">Active template pack</string>
+    <string name="cal_pack_bad">Invalid pack zip — nothing was imported.</string>
+    <string name="cal_pack_empty">No calibrated pack to export yet — calibrate a template first.</string>
+    <string name="cal_pack_none">Shipped defaults (no calibrated pack)</string>
+    <string name="cal_pick">1. Pick a template name</string>
+    <string name="cal_save">Save to calibration pack</string>
+    <string name="cal_saved">Saved to calibration pack</string>
+    <string name="cal_test">Test match</string>
+    <string name="cal_threshold">Match threshold</string>
+    <string name="cal_title">Calibrate templates</string>
     <string name="cap5">Kapazität</string>
     <string name="cap_army">Hauptstadl Armee</string>
     <string name="cap_auto">Automatischer Überfall</string>
@@ -573,6 +599,7 @@
     <string name="em_used_by">Verwendet von {b}</string>
     <string name="em_used_by_d">{b} spielt gerade darin.</string>
     <string name="em_wait">Warten</string>
+    <string name="frame_missing_desc">Screen capture stopped (permission expires after reboot/stop). Tap Start to re-grant capture.</string>
     <string name="free">Kostenlos</string>
     <string name="full5">{p} voll</string>
     <string name="g_auto">Automatisch spielen</string>
@@ -639,6 +666,13 @@
     <string name="gs_subnote">{h} ist {st}. {s} spielt stattdessen mit seiner aktuellen Ausrüstung.</string>
     <string name="gs_wait">Ranglisten wartet darauf</string>
     <string name="gs_will">Verwendet stattdessen {x}</string>
+    <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
+    <string name="hard_delay_max">Delay between steps max (ms)</string>
+    <string name="hard_delay_min">Delay between steps min (ms)</string>
+    <string name="hard_jitter">Tap jitter (px, 0 = off)</string>
+    <string name="hard_swipe_max">Swipe duration max (ms)</string>
+    <string name="hard_swipe_min">Swipe duration min (ms)</string>
+    <string name="hard_wakelock">Keep awake while running</string>
     <string name="helper">Helferhütte</string>
     <string name="home">Hauptbasis + Builder-Basis</string>
     <string name="housing">Armeegröße</string>
@@ -840,6 +874,7 @@
     <string name="nav_dash">Dashboard</string>
     <string name="nav_emu">Emulator</string>
     <string name="nav_logs">Aktivitätsprotokoll</string>
+    <string name="nav_manager">Bot Manager</string>
     <string name="nav_rec">Angriff erstellen</string>
     <string name="nav_rew">Belohnungen</string>
     <string name="nav_rew2">Extras</string>
@@ -855,6 +890,7 @@
     <string name="need_update_why">Clash of Clans verlangt ein Update aus dem Play Store, daher kann dieses Dorf nicht geladen werden.</string>
     <string name="needs_bh">Benötigt BH{n}</string>
     <string name="needs_th">Benötigt TH{n}</string>
+    <string name="needs_you">Needs you</string>
     <string name="no_clan">Dieses Dorf ist in keinem Clan. Trete einem Clan bei, um dies zu nutzen.</string>
     <string name="no_clan_rq">Dieses Dorf ist in keinem Clan, daher kann es keine Burgtruppen anfordern.</string>
     <string name="no_helper">Die Helferhütte ist in diesem Dorf noch nicht gebaut.</string>
@@ -864,6 +900,8 @@
     <string name="o_cheap">Günstigste</string>
     <string name="o_fast">Am schnellsten</string>
     <string name="o_sugg">Vorgeschlagen</string>
+    <string name="ocr_on">On-device OCR reads</string>
+    <string name="ocr_unavailable">OCR unavailable on this device/build</string>
     <string name="open">Öffnen</string>
     <string name="opt_in">Opt-in</string>
     <string name="p_bbelixir">Baumeister-Elixier</string>
@@ -1268,6 +1306,7 @@
     <string name="stx_session">Sitzungszeit</string>
     <string name="stx_today">Heute</string>
     <string name="stx_week">7 Tage</string>
+    <string name="swipe_nav">Swipe between pages</string>
     <string name="sx_all">Alle Zeiten</string>
     <string name="sx_aph">{v} Angriffe pro Stunde</string>
     <string name="sx_attacks">Angriffe</string>
@@ -1407,6 +1446,9 @@
     <string name="th_red">Rot Dunkel</string>
     <string name="theme">Thema</string>
     <string name="tk_on">Ein</string>
+    <string name="tos_accept">I understand the ban risk</string>
+    <string name="tos_warn">Automating Clash of Clans violates Supercell\'s Terms of Service. Using this app can get your account banned — that risk is yours. No setting here can remove it. Only continue if you accept that risk.</string>
+    <string name="tos_warn_title">Before you start — account risk</string>
     <string name="tr_quick">Schnelltrainieren</string>
     <string name="tr_quick_d">Trainiert eine Armee, die du im Spiel unter Schnelltrainieren gespeichert hast</string>
     <string name="tr_slot">Armeeslot</string>

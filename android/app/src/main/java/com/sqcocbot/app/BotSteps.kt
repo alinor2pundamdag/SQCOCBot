@@ -27,12 +27,19 @@ interface Device {
 class AndroidDevice(
     private val frame: () -> Bitmap?,
     private val tapper: (Float, Float) -> Boolean,
-    private val swiper: (Float, Float, Float, Float, Long) -> Boolean
-) : Device {
+    private val swiper: (Float, Float, Float, Float, Long) -> Boolean,
+    private val swiperVia: ((Int, Int, Int, Int, Int, Int, Int) -> Boolean)? = null
+) : Device, SwipeViaDevice {
     override fun screenshot(): Bitmap? = frame()
     override fun tap(x: Int, y: Int) { tapper(x.toFloat(), y.toFloat()) }
     override fun swipe(x1: Int, y1: Int, x2: Int, y2: Int, durationMs: Int) {
         swiper(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), durationMs.toLong())
+    }
+
+    override fun swipeVia(x1: Int, y1: Int, mx: Int, my: Int, x2: Int, y2: Int, durationMs: Int) {
+        val via = swiperVia
+        if (via != null) via(x1, y1, mx, my, x2, y2, durationMs)
+        else swiper(x1.toFloat(), y1.toFloat(), x2.toFloat(), y2.toFloat(), durationMs.toLong())
     }
     override fun waitFor(template: Bitmap, timeoutS: Float, threshold: Float): MatchResult {
         val polls = (timeoutS / 0.5f).toInt().coerceIn(1, 20)
@@ -60,7 +67,11 @@ class StepContext(
     val threshold: Float = 0.8f,
     val account: String? = null,
     val villageAccounts: List<String> = emptyList(),
-    val stats: StatsBook? = null
+    val stats: StatsBook? = null,
+    // F3: calibrated per-template thresholds + OCR-second sensing.
+    val thresholds: Map<String, Float> = emptyMap(),
+    val ocrRects: Map<String, NormRect> = emptyMap(),
+    val ocrEnabledFlag: Boolean = true
 ) {
     fun get(path: String, default: Any? = null): Any? {
         var cur: Any? = settings
@@ -77,7 +88,8 @@ class StepContext(
     fun find(name: String): List<Any> {
         val tpl = templates[name] ?: return listOf(false, -1, -1, 0, 0)
         val screen = device.screenshot() ?: return listOf(false, -1, -1, 0, 0)
-        val r = TemplateMatcher.findTemplate(screen, tpl, threshold)
+        // F3: calibrated per-template threshold wins over the global one.
+        val r = TemplateMatcher.findTemplate(screen, tpl, thresholds[name] ?: threshold)
         return if (r.found) listOf(true, r.x, r.y, tpl.width, tpl.height)
         else listOf(false, -1, -1, 0, 0)
     }
@@ -94,6 +106,32 @@ class StepContext(
     }
 
     fun tapIfPresent(name: String): Int = tapTemplate(name, 1)
+
+    // -- F3 OCR-second sensing (template-first, OCR-second, guess-last) --
+    fun ocrEnabled(): Boolean = ocrEnabledFlag && pref("ocrOn", true)
+
+    fun ocrLines(region: String? = null): List<OcrReader.OcrLine> {
+        if (!ocrEnabled()) return emptyList()
+        val screen = device.screenshot() ?: return emptyList()
+        return try {
+            OcrReader.readLines(screen, region?.let { ocrRects[it] })
+        } catch (t: Throwable) {
+            android.util.Log.w("BotSteps", "ocr read failed ($region): ${t.message}")
+            emptyList()
+        }
+    }
+
+    fun ocrAmount(region: String? = null): Int? =
+        OcrReader.firstAmount(ocrLines(region))
+
+    fun ocrDuration(region: String? = null): Int? =
+        OcrReader.firstDuration(ocrLines(region))
+
+    fun ocrPercent(region: String? = null): Float? =
+        OcrReader.firstPercent(ocrLines(region))
+
+    fun ocrCountPair(region: String? = null): Pair<Int, Int>? =
+        OcrReader.firstCountPair(ocrLines(region))
 }
 
 abstract class FeatureStep {
@@ -137,6 +175,11 @@ class CollectStep : FeatureStep() {
     override val gatePath = "collect.on"
     override fun run(ctx: StepContext): StepResult {
         val actions = mutableListOf<String>(); var taps = 0
+        // F3 verify: OCR resource counters (recorded; taps template-driven).
+        ctx.ocrAmount("resources")?.let { res ->
+            actions += "ocr_resources=$res"
+            ctx.stats?.record("resources_read", extra = JSONObject().put("amount", res))
+        }
         for (tpl in listOf("collector_gold", "collector_elixir", "collector_dark", "loot_cart")) {
             if (tpl !in ctx.templates) continue
             val n = ctx.tapTemplate(tpl, 10)
@@ -238,6 +281,13 @@ class UpgradesStep : FeatureStep() {
         val maxPerRun = (ctx.get("upgrades.settings.max_per_run", 3) as? Number)?.toInt() ?: 3
         val n0 = ctx.tapIfPresent("build_menu_button")
         if (n0 > 0) { taps += n0; actions += "open_build_menu" }
+        // F3 (OCR-second): builders-free count replaces the blind guess.
+        ctx.ocrCountPair("builders")?.let { pair ->
+            actions += "ocr_builders=${pair.first}/${pair.second}"
+            if (pair.first <= 0)
+                return StepResult(name, "done", actions, taps, "no free builder (ocr)")
+        }
+        ctx.ocrDuration("upgrade_timer")?.let { actions += "ocr_timer_s=$it" }
         var started = 0
         while (started < maxPerRun) {
             val n = ctx.tapTemplate("upgrade_button", 1)
@@ -279,6 +329,11 @@ class HeroGearStep : FeatureStep() {
         val actions = mutableListOf<String>(); var taps = 0
         val n0 = ctx.tapIfPresent("hero_gear_button")
         if (n0 > 0) { taps += n0; actions += "open_hero_gear" }
+        // F3 (OCR-second): ore balance read (logged; taps template-driven).
+        ctx.ocrAmount("ore")?.let { ore ->
+            actions += "ocr_ore=$ore"
+            ctx.stats?.record("ore_read", extra = JSONObject().put("amount", ore))
+        }
         val maxPerRun = (ctx.get("upgrades.settings.max_per_run", 3) as? Number)?.toInt() ?: 3
         var swapped = 0
         while (swapped < maxPerRun) {
@@ -306,6 +361,17 @@ class HomeAttacksStep : FeatureStep() {
         if (n0 > 0) { taps += n0; actions += "open_battle" }
         val n1 = ctx.tapIfPresent("find_match_button")
         if (n1 > 0) { taps += n1; actions += "find_match" }
+        // F3 (OCR-second): search-screen loot vs attacks.min_loot.
+        ctx.ocrAmount("loot")?.let { loot ->
+            actions += "ocr_loot=$loot"
+            ctx.stats?.record("loot_read", extra = JSONObject().put("amount", loot))
+            val target = (ctx.get("attacks.min_loot", 0) as? Number)?.toInt() ?: 0
+            if (target > 0 && loot < target) {
+                actions += "skip_low_loot"
+                return StepResult(name, "done", actions, taps,
+                    "loot=$loot below min_loot=$target")
+            }
+        }
         var attacks = 0
         while (attacks < perTurn) {
             val n = ctx.tapIfPresent("attack_button")
@@ -336,6 +402,8 @@ class RankedStep : FeatureStep() {
         val actions = mutableListOf<String>(); var taps = 0
         if ("army_ready_marker" in ctx.templates && ctx.find("army_ready_marker")[0] != true)
             return StepResult(name, "skipped", detail = "army not ready")
+        // F3 (OCR-second): daily-attack counter read.
+        ctx.ocrCountPair("ranked_counter")?.let { actions += "ocr_ranked=${it.first}/${it.second}" }
         val n0 = ctx.tapIfPresent("ranked_button")
         if (n0 > 0) { taps += n0; actions += "open_ranked" }
         val n1 = ctx.tapIfPresent("ranked_attack_button")
@@ -400,6 +468,8 @@ class BbUpgradesStep : FeatureStep() {
             }
         }
         if (ctx.get("builder_base.walls.on", false) == true) {
+            // F3 (OCR-second): wall level text when no profile read exists.
+            ctx.ocrAmount("bb_wall_level")?.let { actions += "ocr_wall_level=$it" }
             val toLevel = (ctx.get("builder_base.walls.to_level", 5) as? Number)?.toInt() ?: 5
             val pay = ctx.get("builder_base.walls.pay", "elixir") as? String ?: "elixir"
             val n = ctx.tapIfPresent("bb_wall_button")
@@ -437,6 +507,8 @@ class CapitalRaidsStep : FeatureStep() {
             val n = ctx.tapIfPresent("capital_attack_button")
             if (n == 0) break
             taps += n; actions += "start_raid_attack"
+            // F3 (OCR-second): district destroyed % (was a pure guess).
+            ctx.ocrPercent("capital_district")?.let { actions += "ocr_district_pct=$it" }
             taps += ctx.tapTemplate("capital_deploy_point", 6)
             taps += ctx.tapIfPresent("capital_spell_button")
             attacks++
@@ -457,6 +529,11 @@ class CapitalGoldStep : FeatureStep() {
             ctx.get("capital_gold.upgrades", false) == true
     override fun run(ctx: StepContext): StepResult {
         val actions = mutableListOf<String>(); var taps = 0
+        // F3 (OCR-second): capital gold balance read before spending.
+        ctx.ocrAmount("capital_gold")?.let { gold ->
+            actions += "ocr_capital_gold=$gold"
+            ctx.stats?.record("capital_gold_read", extra = JSONObject().put("amount", gold))
+        }
         if (ctx.get("capital_gold.target", "hall_first") == "hall_first") {
             val n = ctx.tapIfPresent("capital_hall_upgrade_button")
             if (n > 0) { taps += n; actions += "capital_hall_first" }
@@ -522,6 +599,8 @@ class ClanGamesStep : FeatureStep() {
             return StepResult(name, "skipped", detail = "clan games not live")
         val n0 = ctx.tapIfPresent("clan_games_button")
         if (n0 > 0) { taps += n0; actions += "open_clan_games" }
+        // F3 (OCR-second): games progress % read.
+        ctx.ocrPercent("clan_games")?.let { actions += "ocr_games_pct=$it" }
         var played = 0
         while (played < 20) {
             val n = ctx.tapIfPresent("clan_games_challenge_button")
@@ -610,7 +689,15 @@ class BattleConditionsStep : FeatureStep() {
             val n = ctx.tapIfPresent("fast_forward_button")
             if (n > 0) { taps += n; actions += "fast_forward" }
         }
-        val state = ctx.settings.optJSONObject("_battle_state") ?: JSONObject()
+        var state = ctx.settings.optJSONObject("_battle_state") ?: JSONObject()
+        if (state.length() == 0) {
+            // F3 (OCR-second): battle timer read when no counters supplied.
+            ctx.ocrDuration("battle_timer")?.let { secs ->
+                actions += "ocr_battle_timer_s=$secs"
+                state = JSONObject().put("loot_gained", 0).put("troops_left", 1)
+                    .put("stars", 0).put("ranked", false)
+            }
+        }
         if (shouldEndBattle(ctx, state.optInt("loot_gained", 0), state.optInt("troops_left", 1),
                 state.optInt("stars", 0), state.optBoolean("ranked", false))) {
             val n = ctx.tapIfPresent("end_battle_button")
@@ -836,6 +923,10 @@ class StatsBookStep : FeatureStep() {
     override fun run(ctx: StepContext): StepResult {
         val stats = ctx.stats
             ?: return StepResult(name, "not_found", detail = "no stats book bound")
+        // F3 (OCR-second): result-screen loot read into the book.
+        ctx.ocrAmount("result_loot")?.let { loot ->
+            ctx.stats?.record("result_loot_read", extra = JSONObject().put("amount", loot))
+        }
         val s = stats.summary()
         return StepResult(name, "done", actions = listOf("events=${s["events"]}"),
             detail = s["counts"].toString())

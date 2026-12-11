@@ -31,13 +31,20 @@
     <string name="acc_village">Desa</string>
     <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Selalu aktif</string>
+    <string name="anomaly_desc">The bot paused: it could not recognize the screen several times in a row. Check the game, then resume — it never taps blindly.</string>
     <string name="any_bh">Builder Hall apa pun</string>
     <string name="any_th">Balai Kota apa pun</string>
     <string name="app_name">SQCOCBot</string>
+    <string name="app_version">v0.2.0</string>
     <string name="apprentice">Apprentice Builder</string>
     <string name="approved">Disetujui</string>
     <string name="arm_for">Pasukan untuk serangan ini</string>
     <string name="army">Pasukan</string>
+    <string name="batt_allow">Allow unrestricted battery</string>
+    <string name="batt_allowed">Battery: unrestricted (allowed)</string>
+    <string name="batt_desc">Phone makers (Honor, Xiaomi, Oppo, Vivo) force-stop background apps. Allow unrestricted battery for SQCOCBot, and set autostart to allowed, or the bot will be killed mid-run.</string>
+    <string name="batt_missing">Battery: restricted — the bot may be force-stopped</string>
+    <string name="batt_title">Battery — keep the bot alive</string>
     <string name="bb_army">Pasukan</string>
     <string name="bb_attack">Serang</string>
     <string name="bb_attack_d">Sama seperti Desa Utama: umum atau buatan</string>
@@ -230,6 +237,25 @@
     <string name="c_request">Permintaan kastil</string>
     <string name="c_tab_dr">Donasi &amp; Permintaan</string>
     <string name="c_top">Terlama</string>
+    <string name="cal_capture">2. Open the game screen, then capture</string>
+    <string name="cal_crop_hint">3. Drag a rectangle over the target</string>
+    <string name="cal_export">Export calibration pack (zip)</string>
+    <string name="cal_exported">Pack exported</string>
+    <string name="cal_found">Found</string>
+    <string name="cal_import">Import calibration pack (zip)</string>
+    <string name="cal_imported">Pack imported</string>
+    <string name="cal_no_frame">No capture frame yet — start capture (MediaProjection) first, then capture.</string>
+    <string name="cal_not_found">Not found</string>
+    <string name="cal_pack">Active template pack</string>
+    <string name="cal_pack_bad">Invalid pack zip — nothing was imported.</string>
+    <string name="cal_pack_empty">No calibrated pack to export yet — calibrate a template first.</string>
+    <string name="cal_pack_none">Shipped defaults (no calibrated pack)</string>
+    <string name="cal_pick">1. Pick a template name</string>
+    <string name="cal_save">Save to calibration pack</string>
+    <string name="cal_saved">Saved to calibration pack</string>
+    <string name="cal_test">Test match</string>
+    <string name="cal_threshold">Match threshold</string>
+    <string name="cal_title">Calibrate templates</string>
     <string name="cap5">Kapasitas</string>
     <string name="cap_army">Pasukan Ibu Kota</string>
     <string name="cap_auto">Serbu otomatis</string>
@@ -573,6 +599,7 @@
     <string name="em_used_by">Dipakai oleh {b}</string>
     <string name="em_used_by_d">{b} sedang bermain di sana sekarang.</string>
     <string name="em_wait">Menunggu</string>
+    <string name="frame_missing_desc">Screen capture stopped (permission expires after reboot/stop). Tap Start to re-grant capture.</string>
     <string name="free">Gratis</string>
     <string name="full5">{p} penuh</string>
     <string name="g_auto">Main otomatis</string>
@@ -639,6 +666,13 @@
     <string name="gs_subnote">{h} sedang {st}. {s} main sebagai gantinya dengan susunan saat ini.</string>
     <string name="gs_wait">Ranked menunggu ini</string>
     <string name="gs_will">Memakai {x} sebagai gantinya</string>
+    <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
+    <string name="hard_delay_max">Delay between steps max (ms)</string>
+    <string name="hard_delay_min">Delay between steps min (ms)</string>
+    <string name="hard_jitter">Tap jitter (px, 0 = off)</string>
+    <string name="hard_swipe_max">Swipe duration max (ms)</string>
+    <string name="hard_swipe_min">Swipe duration min (ms)</string>
+    <string name="hard_wakelock">Keep awake while running</string>
     <string name="helper">Helper Hut</string>
     <string name="home">Utama + Markas Tukang</string>
     <string name="housing">Ukuran pasukan</string>
@@ -840,6 +874,7 @@
     <string name="nav_dash">Dasbor</string>
     <string name="nav_emu">Emulator</string>
     <string name="nav_logs">Log Aktivitas</string>
+    <string name="nav_manager">Bot Manager</string>
     <string name="nav_rec">Buat Serangan</string>
     <string name="nav_rew">Hadiah</string>
     <string name="nav_rew2">Ekstra</string>
@@ -855,6 +890,7 @@
     <string name="need_update_why">Clash of Clans meminta pembaruan dari Play Store, jadi desa ini tidak bisa dimuat.</string>
     <string name="needs_bh">Butuh BH{n}</string>
     <string name="needs_th">Butuh TH{n}</string>
+    <string name="needs_you">Needs you</string>
     <string name="no_clan">Desa ini tidak dalam klan. Gabung klan untuk memakai ini.</string>
     <string name="no_clan_rq">Desa ini tidak dalam klan, jadi tidak bisa meminta pasukan kastil.</string>
     <string name="no_helper">Helper Hut belum dibangun di desa ini.</string>
@@ -864,6 +900,8 @@
     <string name="o_cheap">Termurah</string>
     <string name="o_fast">Tercepat</string>
     <string name="o_sugg">Disarankan</string>
+    <string name="ocr_on">On-device OCR reads</string>
+    <string name="ocr_unavailable">OCR unavailable on this device/build</string>
     <string name="open">Buka</string>
     <string name="opt_in">Pilihan</string>
     <string name="p_bbelixir">Elixir Tukang</string>
@@ -1268,6 +1306,7 @@
     <string name="stx_session">Waktu sesi</string>
     <string name="stx_today">Hari ini</string>
     <string name="stx_week">7 hari</string>
+    <string name="swipe_nav">Swipe between pages</string>
     <string name="sx_all">Sepanjang waktu</string>
     <string name="sx_aph">{v} serangan per jam</string>
     <string name="sx_attacks">Serangan</string>
@@ -1407,6 +1446,9 @@
     <string name="th_red">Merah Gelap</string>
     <string name="theme">Tema</string>
     <string name="tk_on">Aktif</string>
+    <string name="tos_accept">I understand the ban risk</string>
+    <string name="tos_warn">Automating Clash of Clans violates Supercell\'s Terms of Service. Using this app can get your account banned — that risk is yours. No setting here can remove it. Only continue if you accept that risk.</string>
+    <string name="tos_warn_title">Before you start — account risk</string>
     <string name="tr_quick">Quick Train</string>
     <string name="tr_quick_d">Melatih pasukan yang Anda simpan di Quick Train dalam game</string>
     <string name="tr_slot">Slot pasukan</string>

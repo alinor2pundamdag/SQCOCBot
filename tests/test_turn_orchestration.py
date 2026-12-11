@@ -15,7 +15,7 @@ def test_settings_reread_mid_run(tmp_path):
     store = SettingsStore(tmp_path / "s")
     img, tpl = make_screen(["collector_gold"])
     dev = clearing_device(img, ["collector_gold"])
-    loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store)
+    loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store, sleeper=lambda _s: None)
     r1 = loop.run_turn()
     assert [r for r in r1 if r.step == "collect"][0].status == "done"
     # mid-run edit: turn collect off, next turn must skip it
@@ -38,7 +38,7 @@ def test_checkpoint_blocks_blind_spend_repeat(tmp_path):
     img, tpl = make_screen(["home_village"])
     dev = clearing_device(img, ["home_village"])
     loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store,
-                    village_profiles=vp, account="acc_a", checkpoint=cp)
+                    village_profiles=vp, account="acc_a", checkpoint=cp, sleeper=lambda _s: None)
     res = loop.run_turn()
     donate = [r for r in res if r.step == "donate"][0]
     assert donate.status == "skipped" and "watchdog" in donate.detail
@@ -55,7 +55,7 @@ def test_control_pause_at_boundary(tmp_path):
     dev = clearing_device(img, ["collector_gold"])
     control = BotControl()
     loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store,
-                    control=control)
+                    control=control, sleeper=lambda _s: None)
     # Pause requested mid-turn (after the first tap) takes effect at the
     # next step boundary: collect finishes, later steps do not run.
     orig_tap = dev.on_tap

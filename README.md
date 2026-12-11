@@ -1,8 +1,26 @@
 # SQCOCBot
 
-**v0.2.0** — On-device Android automation bot (template matching +
+**v0.3.0** — On-device Android automation bot (template matching +
 AccessibilityService gestures) with a Python reference core for
 Termux development/testing.
+
+v0.3.0 adds the BLUEPRINT_V03 layer on top of the v0.2.0 full-parity
+rebuild: design system (3 themes, bundled fonts, drawer + swipe
+navigation), calibration wizard with per-device template packs
+(zip export/import), on-device OCR reads, anti-forced-stop +
+risk-reduction hardening, and **permanent release signing**.
+
+> ⚠ **One-time signature break (v0.2.0 → v0.3.0):** v0.1/v0.2 APKs
+> were debug-signed; v0.3.0 is signed with the permanent release key.
+> Android refuses in-place updates across different signatures —
+> **uninstall the old version first**, then install v0.3.0. This is
+> unavoidable and happens only once.
+>
+> 🔑 **Keystore backup (critical):** the release keystore lives in
+> `keystore/` (gitignored, never committed). Copy the keystore file
+> AND `keystore.properties` passwords to a password manager / USB.
+> Losing them means you can never update this app identity again —
+> every future install would need an uninstall + fresh install.
 
 Full-parity rebuild (Phases A–D, see `docs/FULL_PARITY_PLAN.md`):
 settings schema + per-village profiles, 26 feature groups / 13 RealSteps
@@ -21,9 +39,9 @@ resolves 80/97 step templates (17 documented nulls in
   `assets/settings/` canonical defaults, `assets/templates/` mapping
 - `tools/migrate_assets.py` — allowlist asset migration from local source setup
 - `tools/audit_parity.py` — parity audit (0 unmapped)
-- `tests/` — pytest suite (113 tests, synthetic fixtures, mock device)
+- `tests/` — pytest suite (synthetic fixtures, mock device)
 - `docs/` — ARCHITECTURE.md, BUILD.md, FULL_PARITY_PLAN.md, SETTINGS_DEFAULTS.md
-- `.github/workflows/build.yml` — APK build on GitHub Actions
+- `.github/workflows/build.yml` — APK build on GitHub Actions (debug + release-signed)
 
 Quick start (Python): `pip install numpy Pillow pytest && python3 -m pytest tests/ -q`
 

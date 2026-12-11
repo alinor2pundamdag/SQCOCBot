@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F2 gradient fix: hover 3-stop #ffa3a3 -> #ef5a5f -> #b52b31. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="10dp"/>
+    <gradient android:startColor="@color/sq_stop_hover_top" android:centerColor="@color/sq_stop_hover_mid"
+        android:endColor="@color/sq_stop_hover_bottom" android:angle="270" android:type="linear"/>
+    <stroke android:width="3dp" android:color="@color/sq_stop_border"/>
+</shape>

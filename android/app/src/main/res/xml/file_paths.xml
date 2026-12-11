@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F6: share exported calibration-pack zips (filesDir/pack-exports/). -->
+<paths>
+    <files-path name="pack_exports" path="pack-exports/" />
+</paths>

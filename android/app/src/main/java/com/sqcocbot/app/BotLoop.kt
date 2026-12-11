@@ -1,8 +1,10 @@
 package com.sqcocbot.app
 
 import android.graphics.Bitmap
+import android.util.Log
 import org.json.JSONObject
 import java.io.File
+import kotlin.random.Random
 
 /**
  * Kotlin mirror of core/turn.py + core/checkpoint.py + core/control.py.
@@ -48,6 +50,8 @@ class Checkpoint(private val path: File) {
 }
 
 enum class ControlState { STOPPED, RUNNING, PAUSED }
+
+private const val TAG = "BotLoop"
 
 /**
  * Pause/stop honored at step boundaries (mirror of core/control.py).
@@ -118,8 +122,22 @@ class BotLoop(
     val checkpoint: Checkpoint? = null,
     val control: BotControl = BotControl(),
     val watchdog: Watchdog = Watchdog(),
-    val stats: StatsBook? = null
+    val stats: StatsBook? = null,
+    // F3: calibrated per-template thresholds from the active pack.
+    val thresholds: Map<String, Float> = emptyMap(),
+    // F4 (F3 MEDIUM): calibrated OCR regions from the active pack
+    // (TemplateLoader.ocrRects()); empty = full-screen OCR fallback.
+    val ocrRects: Map<String, NormRect> = emptyMap(),
+    // F5: seeded RNG + injectable sleeper (tests never actually wait).
+    val rng: Random = Random.Default,
+    val sleeper: (Long) -> Unit = { ms -> try { Thread.sleep(ms) } catch (_: InterruptedException) {} },
+    // F5 stop-on-anomaly notify path ("Needs you" pop-up); null = log only.
+    val onAnomaly: ((String, Int) -> Unit)? = null,
+    // F4: MediaProjection frame-null prompt (consent re-request); the
+    // loop pauses instead of spinning when frames stop arriving.
+    val onFrameMissing: (() -> Unit)? = null
 ) {
+    private val anomaly = AnomalyTracker()
     val results = mutableListOf<StepResult>()
     var effectiveSettings: JSONObject = JSONObject()
         private set
@@ -135,9 +153,67 @@ class BotLoop(
         return effectiveSettings
     }
 
-    private fun ctx(): StepContext =
-        StepContext(device, effectiveSettings, templates, threshold, account,
-            villageAccounts = villages.listAccounts(), stats = stats)
+    private fun ctx(): StepContext {
+        // F4 (F3 MEDIUM): ocrRects + ocrEnabledFlag were never populated
+        // in production (calibrated-region OCR dead, always full-screen).
+        // ocrEnabledFlag mirrors prefs.ocrOn; StepContext.ocrEnabled()
+        // ANDs it with the live pref, so mid-run edits still apply.
+        val prefs = effectiveSettings.optJSONObject("_prefs")
+        val ocrOn = prefs?.optBoolean("ocrOn", true) ?: true
+        return StepContext(device, effectiveSettings, templates, threshold, account,
+            villageAccounts = villages.listAccounts(), stats = stats,
+            thresholds = thresholds, ocrRects = ocrRects, ocrEnabledFlag = ocrOn)
+    }
+
+    private fun prefInt(name: String, default: Int): Int =
+        effectiveSettings.optJSONObject("_prefs")?.optInt(name, default) ?: default
+
+    /**
+     * F4 crash guard: a step exception is logged + checkpointed and
+     * reported as failed — it never kills the loop thread silently.
+     * (Mirror of core/turn.py TurnLoop._execute_guarded.)
+     */
+    private fun executeGuarded(step: FeatureStep, c: StepContext): StepResult =
+        try {
+            step.execute(c)
+        } catch (t: Throwable) {
+            Log.e(TAG, "step ${step.name} crashed", t)
+            try {
+                val d = checkpoint?.data
+                if (d != null) {
+                    d.put("last_step", step.name).put("last_status", "crashed")
+                        .put("error", t.message ?: t.javaClass.simpleName)
+                    checkpoint.save()
+                }
+            } catch (_: Throwable) { /* checkpoint best-effort */ }
+            StepResult(step.name, "failed", detail = "crash guard: ${t.message}")
+        }
+
+    /** F5: randomized inter-step delay from prefs range (seeded RNG). */
+    private fun interStepDelay(stepName: String) {
+        val lo = prefInt("delayMinMs", 300); val hi = prefInt("delayMaxMs", 900)
+        val ms = Hardening.delayMs(rng, lo, hi).toLong()
+        if (ms > 0) {
+            Log.d(TAG, "inter-step delay ${ms}ms after $stepName")
+            sleeper(ms)
+        }
+    }
+
+    /**
+     * F5 stop-on-anomaly: K consecutive not_found scans -> pause +
+     * notify ("Needs you"), never blind-tap further steps.
+     * Returns true when the turn should stop here.
+     */
+    private fun checkAnomaly(r: StepResult): Boolean {
+        anomaly.k = prefInt("anomalyK", 3)
+        if (!anomaly.observe(r.status)) return false
+        Log.w(TAG, "anomaly: ${anomaly.k} consecutive unknown screens (last=${r.step}) — pausing")
+        control.requestPause()
+        try { onAnomaly?.invoke(r.step, anomaly.k) } catch (t: Throwable) {
+            Log.w(TAG, "onAnomaly callback failed: ${t.message}")
+        }
+        return true
+    }
 
     fun nextAccount(current: String?): String? {
         val accounts = villages.listAccounts()
@@ -155,7 +231,7 @@ class BotLoop(
         val out = mutableListOf<StepResult>()
         loadSettings()
         for (wrap in listOf<FeatureStep>(ConnectionGuardStep(), RewardsStep())) {
-            val r = wrap.execute(ctx())
+            val r = executeGuarded(wrap, ctx())
             out += r; results += r
         }
         for (step in BotSteps.allSteps()) {
@@ -170,9 +246,11 @@ class BotLoop(
             val c = ctx()
             val willRun = step.name in BotSteps.SPENDING && step.gate(c)
             if (willRun) checkpoint?.markStarted(step.name)
-            val r = step.execute(c)
+            val r = executeGuarded(step, c)
             if (willRun) checkpoint?.markDone(step.name)
             out += r; results += r
+            if (checkAnomaly(r)) break // F5: pause + notify, no blind taps
+            interStepDelay(step.name)  // F5: randomized delay (prefs range)
         }
         return out
     }
@@ -210,16 +288,26 @@ class BotLoop(
             while (control.state == ControlState.PAUSED || control.isPauseRequested()) {
                 if (control.consumeEndBattle()) return out
                 if (control.isStopRequested()) return out
-                try { Thread.sleep(200) } catch (e: InterruptedException) { return out }
+                try { sleeper(200) } catch (e: Exception) { return out }
             }
             if (control.state != ControlState.RUNNING) break
+            // F4: MediaProjection consent lost (frame null) -> prompt the
+            // user to re-grant and park, never spin on empty frames.
+            if (device.screenshot() == null) {
+                Log.w(TAG, "no capture frame (consent lost?) — prompting re-grant, pausing")
+                try { onFrameMissing?.invoke() } catch (t: Throwable) {
+                    Log.w(TAG, "onFrameMissing callback failed: ${t.message}")
+                }
+                control.requestPause()
+                continue // loop top parks until Resume/Stop
+            }
             val before = results.size
             out += runTurn()
             for (i in before until results.size) onStep?.invoke(results[i])
             turns++
             if (control.consumeEndBattle()) break
             if (control.state != ControlState.RUNNING) continue // loop top parks/stops
-            try { Thread.sleep(sleepMs) } catch (e: InterruptedException) { break }
+            try { sleeper(sleepMs) } catch (e: Exception) { break }
         }
         return out
     }

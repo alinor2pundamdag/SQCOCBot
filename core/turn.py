@@ -8,11 +8,18 @@ next account. Control (pause/stop) is honored at step boundaries.
 """
 from __future__ import annotations
 
+import logging
+import random
+import time as _time
+
 from . import steps as steps_mod
 from .checkpoint import Checkpoint
 from .control import BotControl, ControlState
+from .device import AnomalyTracker, delay_ms as _delay_ms
 from .features import ConnectionGuardStep, RewardsStep, Watchdog
 from .features._base import StepResult
+
+log = logging.getLogger(__name__)
 
 
 class TurnLoop:
@@ -21,7 +28,10 @@ class TurnLoop:
                  village_profiles=None, account: str | None = None,
                  stats=None, checkpoint: Checkpoint | None = None,
                  control: BotControl | None = None,
-                 watchdog: Watchdog | None = None):
+                 watchdog: Watchdog | None = None,
+                 ocr=None, thresholds: dict | None = None,
+                 ocr_rects: dict | None = None, rng: random.Random | None = None,
+                 sleeper=None, on_anomaly=None):
         self.device = device
         self.templates = templates or {}
         self.threshold = threshold
@@ -32,6 +42,15 @@ class TurnLoop:
         self.checkpoint = checkpoint
         self.control = control or BotControl()
         self.watchdog = watchdog or Watchdog()
+        self.ocr = ocr
+        self.thresholds = thresholds or {}
+        self.ocr_rects = ocr_rects or {}
+        # F5: seeded RNG (injectable for tests), sleeper (injectable so
+        # tests never actually wait), anomaly callback (notify path).
+        self.rng = rng or random.Random()
+        self._sleeper = sleeper or _time.sleep
+        self.on_anomaly = on_anomaly
+        self.anomaly = AnomalyTracker()
         self.results: list[StepResult] = []
         self._steps = steps_mod.build_steps()
 
@@ -39,7 +58,8 @@ class TurnLoop:
         return steps_mod.make_context(
             self.device, settings, self.templates, self.threshold,
             account=self.account, village_profiles=self.village_profiles,
-            stats=self.stats, checkpoint=self.checkpoint)
+            stats=self.stats, checkpoint=self.checkpoint, ocr=self.ocr,
+            thresholds=self.thresholds, ocr_rects=self.ocr_rects)
 
     def run_turn(self) -> list[StepResult]:
         self.control.start()
@@ -51,7 +71,7 @@ class TurnLoop:
         if self.checkpoint is not None:
             settings["_checkpoint"] = self.checkpoint.data
         for wrap in (ConnectionGuardStep(), RewardsStep()):
-            r = wrap.execute(self._ctx(settings))
+            r = self._execute_guarded(wrap, self._ctx(settings))
             out.append(r)
             self.results.append(r)
         for step in self._steps:
@@ -76,12 +96,50 @@ class TurnLoop:
             will_run = step.name in steps_mod.SPENDING_STEPS and step.gate(ctx)
             if self.checkpoint is not None and will_run:
                 self.checkpoint.mark_started(step.name)
-            r = step.execute(ctx)
+            r = self._execute_guarded(step, ctx)
             if self.checkpoint is not None and will_run:
                 self.checkpoint.mark_done(step.name)
             out.append(r)
             self.results.append(r)
+            # F5 stop-on-anomaly: K consecutive not_found scans -> pause
+            # + notify ("Needs you"), never blind-tap further steps.
+            prefs = settings.get("_prefs", {}) if isinstance(settings, dict) else {}
+            self.anomaly.k = int(prefs.get("anomalyK", 3) or 0)
+            if self.anomaly.observe(r.status):
+                log.warning("anomaly: %d consecutive unknown screens "
+                            "(last=%s) — pausing", self.anomaly.k, r.step)
+                self.control.request_pause()
+                if self.on_anomaly is not None:
+                    try:
+                        self.on_anomaly(r.step, self.anomaly.k)
+                    except Exception as exc:  # notify must never crash loop
+                        log.warning("on_anomaly callback failed: %s", exc)
+                break
+            # F5 randomized inter-step delay (prefs range, seeded RNG).
+            d = _delay_ms(self.rng, int(prefs.get("delayMinMs", 300) or 0),
+                          int(prefs.get("delayMaxMs", 900) or 0))
+            if d > 0:
+                log.debug("inter-step delay %dms after %s", d, r.step)
+                self._sleeper(d / 1000.0)
         return out
+
+    def _execute_guarded(self, step, ctx) -> StepResult:
+        """F4 crash guard: a step exception is logged + checkpointed and
+        reported as failed — it never kills the loop thread silently."""
+        try:
+            return step.execute(ctx)
+        except Exception as exc:
+            log.exception("step %s crashed: %s", step.name, exc)
+            if self.checkpoint is not None:
+                try:
+                    self.checkpoint.data["last_step"] = step.name
+                    self.checkpoint.data["last_status"] = "crashed"
+                    self.checkpoint.data["error"] = str(exc)
+                    self.checkpoint.save()
+                except Exception:
+                    pass
+            return StepResult(step.name, "failed",
+                              detail=f"crash guard: {exc}")
 
     def run_turns(self, turns: int = 1) -> list[StepResult]:
         out: list[StepResult] = []
@@ -99,7 +157,6 @@ class TurnLoop:
         shared control) so resume() from any control path continues the
         SAME loop instance. on_step(result) fires per step result.
         """
-        import time as _time
         out: list[StepResult] = []
         turns = 0
         while turns < max_turns:
@@ -113,7 +170,7 @@ class TurnLoop:
                     return out
                 if self.control.is_stop_requested():
                     return out
-                _time.sleep(0.01)
+                self._sleeper(0.01)
             if self.control.state is not ControlState.RUNNING:
                 break
             before = len(self.results)
@@ -127,5 +184,5 @@ class TurnLoop:
             if self.control.state is not ControlState.RUNNING:
                 continue  # loop top parks (pause) or exits (stop)
             if sleep_s > 0:
-                _time.sleep(sleep_s)
+                self._sleeper(sleep_s)
         return out

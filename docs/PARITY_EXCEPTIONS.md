@@ -87,3 +87,20 @@ Termux has no androidx AARs, so the full Gradle build runs in GitHub
 Actions (Phase E). Locally, `kotlinc` against `android.jar` + stubs
 proves the non-androidx files; UI files are syntax-checked the same
 way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).
+
+## Phase F3 exceptions / notes
+
+- **Calibration wizard strings are EN-only** (`cal_*`, `ocr_on`,
+  `ocr_unavailable` in `tools/gen_strings.py` EXTRA_ENGLISH): new F3 UI,
+  not checklist §2 parity keys. Other 16 langs fall back to English
+  (documented in gen_strings output). Audit stays 0 because these are
+  extra keys, not missing checklist keys.
+- **New prefs keys** `prefs.ocrOn` (default ON) and `prefs.templatePack`
+  (default "" = shipped defaults) are F3 additions beyond the checklist
+  §1 set; both are bound in the Settings UI (audit 0).
+- **Python OCR is interface-only on hosts without tesseract**
+  (`core/ocr.py`): returns [] with a one-time log. Android uses ML Kit
+  (bundled model, no runtime network). Parser parity is unit-tested.
+- **Pack export/import (zip) not in F3**: packs are app-private files
+  (`filesDir/templates/packs/<profile>/`); cross-device sharing needs a
+  file-picker flow — tracked for F6.

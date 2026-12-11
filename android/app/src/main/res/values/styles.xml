@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Component styles (DESIGN_AUDIT §1.2 type ladder + §1.3 radii/padding).
+     Type scale sp ~= pt x 1.33 at 1600x900 canvas:
+       tiny/badge 8pt->11sp w900 ls1px | small 9pt->12sp w700 | base 10pt->13sp w600
+       nav 10.5pt->14sp w700 | numsm 13pt->17sp Lilita | h 14pt->19sp Lilita
+       AppName 17pt->23sp Lilita | h2 18pt->24sp Lilita | PageTitle 21pt->28sp Lilita
+       hxl 24pt->32sp Lilita. Headings = Lilita One, body = Nunito. -->
+<resources>
+    <style name="TextAppearance.SQCOCBot.Body" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.Small" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.Tiny" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">?attr/sqMuted</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.Nav" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.NavGroup" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">?attr/sqMuted</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.NumSm" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.H" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.AppName" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">23sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.H2" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.PageTitle" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="TextAppearance.SQCOCBot.Hxl" parent="android:TextAppearance">
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+
+    <style name="Widget.SQCOCBot.Card">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">12dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Card.Ok">
+        <item name="android:background">@drawable/bg_card_ok</item>
+        <item name="android:padding">12dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Card.Warn">
+        <item name="android:background">@drawable/bg_card_warn</item>
+        <item name="android:padding">12dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Card.Bad">
+        <item name="android:background">@drawable/bg_card_bad</item>
+        <item name="android:padding">12dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Card.Accent">
+        <item name="android:background">@drawable/bg_card_accent</item>
+        <item name="android:padding">12dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Inset">
+        <item name="android:background">@drawable/bg_inset</item>
+        <item name="android:padding">8dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Badge">
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Badge.Ok" parent="Widget.SQCOCBot.Badge">
+        <item name="android:background">@drawable/bg_badge_ok</item>
+        <item name="android:textColor">@color/sq_ok_text</item>
+    </style>
+    <style name="Widget.SQCOCBot.Badge.Warn" parent="Widget.SQCOCBot.Badge">
+        <item name="android:background">@drawable/bg_badge_warn</item>
+        <item name="android:textColor">@color/sq_warn_text</item>
+    </style>
+    <style name="Widget.SQCOCBot.Badge.Bad" parent="Widget.SQCOCBot.Badge">
+        <item name="android:background">@drawable/bg_badge_bad</item>
+        <item name="android:textColor">@color/sq_bad_text</item>
+    </style>
+    <style name="Widget.SQCOCBot.Badge.Info" parent="Widget.SQCOCBot.Badge">
+        <item name="android:background">@drawable/bg_badge_info</item>
+        <item name="android:textColor">@color/sq_info</item>
+    </style>
+    <style name="Widget.SQCOCBot.Badge.Accent" parent="Widget.SQCOCBot.Badge">
+        <item name="android:background">@drawable/bg_badge_accent</item>
+        <item name="android:textColor">?attr/sqAccent2</item>
+    </style>
+    <style name="Widget.SQCOCBot.Chip">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Chip.Bad" parent="Widget.SQCOCBot.Chip">
+        <item name="android:background">@drawable/bg_chip_bad</item>
+        <item name="android:textColor">@color/sq_bad_text</item>
+    </style>
+    <style name="Widget.SQCOCBot.Button.Primary" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/bg_btn_primary_selector</item>
+        <item name="android:textColor">?attr/sqText</item>
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Button.Big" parent="Widget.SQCOCBot.Button.Primary">
+        <item name="android:background">@drawable/bg_btn_big</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingBottom">9dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Button.Stop" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/bg_btn_stop_selector</item>
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:fontFamily">@font/lilita_one_family</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Button.Ghost" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/bg_btn_ghost</item>
+        <item name="android:textColor">?attr/sqMuted</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.SegFrame">
+        <item name="android:background">@drawable/bg_seg_frame</item>
+        <item name="android:padding">4dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.SegButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/bg_seg_btn_selector</item>
+        <item name="android:textColor">?attr/sqText</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Toggle" parent="android:Widget.Material.CompoundButton.Switch">
+        <item name="android:track">@drawable/bg_toggle_track</item>
+        <item name="android:thumb">@drawable/bg_toggle_thumb</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/sqText</item>
+    </style>
+    <style name="Widget.SQCOCBot.Toast">
+        <item name="android:background">@drawable/bg_toast</item>
+        <item name="android:textColor">?attr/sqText</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:paddingLeft">18dp</item>
+        <item name="android:paddingRight">18dp</item>
+        <item name="android:paddingTop">11dp</item>
+        <item name="android:paddingBottom">11dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.Input" parent="android:Widget.Material.EditText">
+        <item name="android:background">@drawable/bg_input_selector</item>
+        <item name="android:textColor">?attr/sqText</item>
+        <item name="android:textColorHint">?attr/sqMuted</item>
+        <item name="android:fontFamily">@font/nunito_family</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.StatTile">
+        <item name="android:background">@drawable/bg_stat_tile</item>
+        <item name="android:padding">12dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.ProgressBar" parent="android:Widget.Material.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/bg_progress_bar</item>
+        <item name="android:minHeight">11dp</item>
+        <item name="android:maxHeight">11dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.TopBar">
+        <item name="android:background">@drawable/bg_topbar</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingBottom">9dp</item>
+    </style>
+    <style name="Widget.SQCOCBot.DrawerItem" parent="android:Widget.Material.ListView">
+        <item name="android:background">@drawable/bg_nav_item_selector</item>
+    </style>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F1 component drawable (DESIGN_AUDIT §1.3 radii). Theme colors via ?attr/sq*. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="8dp"/>
+    <solid android:color="?attr/sqHover"/>
+</shape>

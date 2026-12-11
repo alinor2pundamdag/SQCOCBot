@@ -28,6 +28,11 @@ class ClanGamesStep(FeatureStep):
         taps += ctx.tap_if_present("clan_games_button")
         if taps:
             actions.append("open_clan_games")
+        # F3 (OCR-second): games progress (points / tier %) replaces
+        # the blind "play until the button vanishes" guess when read.
+        pct = ctx.ocr_percent("clan_games")
+        if pct is not None:
+            actions.append(f"ocr_games_pct={pct:g}")
         played = 0
         while played < 20:  # safety bound per turn
             n = ctx.tap_if_present("clan_games_challenge_button")

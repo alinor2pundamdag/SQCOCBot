@@ -28,6 +28,19 @@ class HomeAttacksStep(FeatureStep):
         taps += ctx.tap_if_present("find_match_button")
         if taps:
             actions.append("find_match")
+        # F3 (OCR-second): loot on the search screen. When a minimum
+        # loot target is configured and OCR reads below it, skip this
+        # base (next) instead of deploying blind. Unreadable -> deploy
+        # as before (guess-last, logged).
+        loot = ctx.ocr_amount("loot")
+        if loot is not None:
+            actions.append(f"ocr_loot={loot}")
+            ctx.record_stat("loot_read", amount=loot)
+            target = int(ctx.get("attacks.min_loot", 0) or 0)
+            if target and loot < target:
+                actions.append("skip_low_loot")
+                return StepResult(self.name, "done", actions=actions, taps=taps,
+                                  detail=f"loot={loot} below min_loot={target}")
         attacks = 0
         while attacks < per_turn:
             n = ctx.tap_if_present("attack_button")

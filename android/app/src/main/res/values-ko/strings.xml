@@ -31,13 +31,20 @@
     <string name="acc_village">마을</string>
     <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">항상 켜짐</string>
+    <string name="anomaly_desc">The bot paused: it could not recognize the screen several times in a row. Check the game, then resume — it never taps blindly.</string>
     <string name="any_bh">모든 장인 회관</string>
     <string name="any_th">모든 마을 회관</string>
     <string name="app_name">SQCOCBot</string>
+    <string name="app_version">v0.2.0</string>
     <string name="apprentice">견습 장인</string>
     <string name="approved">승인됨</string>
     <string name="arm_for">이 공격의 군대</string>
     <string name="army">군대</string>
+    <string name="batt_allow">Allow unrestricted battery</string>
+    <string name="batt_allowed">Battery: unrestricted (allowed)</string>
+    <string name="batt_desc">Phone makers (Honor, Xiaomi, Oppo, Vivo) force-stop background apps. Allow unrestricted battery for SQCOCBot, and set autostart to allowed, or the bot will be killed mid-run.</string>
+    <string name="batt_missing">Battery: restricted — the bot may be force-stopped</string>
+    <string name="batt_title">Battery — keep the bot alive</string>
     <string name="bb_army">군대</string>
     <string name="bb_attack">공격</string>
     <string name="bb_attack_d">본 마을과 같아요: 일반 또는 만든 공격</string>
@@ -230,6 +237,25 @@
     <string name="c_request">클랜 성 요청</string>
     <string name="c_tab_dr">지원 및 요청</string>
     <string name="c_top">오래된순</string>
+    <string name="cal_capture">2. Open the game screen, then capture</string>
+    <string name="cal_crop_hint">3. Drag a rectangle over the target</string>
+    <string name="cal_export">Export calibration pack (zip)</string>
+    <string name="cal_exported">Pack exported</string>
+    <string name="cal_found">Found</string>
+    <string name="cal_import">Import calibration pack (zip)</string>
+    <string name="cal_imported">Pack imported</string>
+    <string name="cal_no_frame">No capture frame yet — start capture (MediaProjection) first, then capture.</string>
+    <string name="cal_not_found">Not found</string>
+    <string name="cal_pack">Active template pack</string>
+    <string name="cal_pack_bad">Invalid pack zip — nothing was imported.</string>
+    <string name="cal_pack_empty">No calibrated pack to export yet — calibrate a template first.</string>
+    <string name="cal_pack_none">Shipped defaults (no calibrated pack)</string>
+    <string name="cal_pick">1. Pick a template name</string>
+    <string name="cal_save">Save to calibration pack</string>
+    <string name="cal_saved">Saved to calibration pack</string>
+    <string name="cal_test">Test match</string>
+    <string name="cal_threshold">Match threshold</string>
+    <string name="cal_title">Calibrate templates</string>
     <string name="cap5">용량</string>
     <string name="cap_army">수도 군대</string>
     <string name="cap_auto">자동으로 습격</string>
@@ -573,6 +599,7 @@
     <string name="em_used_by">{b} 사용 중</string>
     <string name="em_used_by_d">지금 {b}이(가) 여기서 플레이하고 있어요.</string>
     <string name="em_wait">대기 중</string>
+    <string name="frame_missing_desc">Screen capture stopped (permission expires after reboot/stop). Tap Start to re-grant capture.</string>
     <string name="free">무료</string>
     <string name="full5">{p} 참</string>
     <string name="g_auto">자동으로 플레이</string>
@@ -639,6 +666,13 @@
     <string name="gs_subnote">{h}: {st}. 대신 {s}이(가) 현재 구성으로 플레이해요.</string>
     <string name="gs_wait">랭크전은 이걸 기다려요</string>
     <string name="gs_will">대신 {x} 사용</string>
+    <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
+    <string name="hard_delay_max">Delay between steps max (ms)</string>
+    <string name="hard_delay_min">Delay between steps min (ms)</string>
+    <string name="hard_jitter">Tap jitter (px, 0 = off)</string>
+    <string name="hard_swipe_max">Swipe duration max (ms)</string>
+    <string name="hard_swipe_min">Swipe duration min (ms)</string>
+    <string name="hard_wakelock">Keep awake while running</string>
     <string name="helper">도우미 오두막</string>
     <string name="home">본 마을 + 장인 기지</string>
     <string name="housing">군대 규모</string>
@@ -840,6 +874,7 @@
     <string name="nav_dash">대시보드</string>
     <string name="nav_emu">에뮬레이터</string>
     <string name="nav_logs">활동 기록</string>
+    <string name="nav_manager">Bot Manager</string>
     <string name="nav_rec">공격 만들기</string>
     <string name="nav_rew">보상</string>
     <string name="nav_rew2">부가 기능</string>
@@ -855,6 +890,7 @@
     <string name="need_update_why">Clash of Clans가 Play 스토어 업데이트를 요구해서 이 마을을 불러올 수 없어요.</string>
     <string name="needs_bh">BH{n} 필요</string>
     <string name="needs_th">TH{n} 필요</string>
+    <string name="needs_you">Needs you</string>
     <string name="no_clan">이 마을은 클랜에 속해 있지 않아요. 이 기능을 쓰려면 클랜에 가입하세요.</string>
     <string name="no_clan_rq">이 마을은 클랜에 속해 있지 않아서 클랜 성 유닛을 요청할 수 없어요.</string>
     <string name="no_helper">이 마을에는 아직 도우미 오두막이 지어지지 않았어요.</string>
@@ -864,6 +900,8 @@
     <string name="o_cheap">가장 저렴한 순</string>
     <string name="o_fast">가장 빠른 순</string>
     <string name="o_sugg">추천순</string>
+    <string name="ocr_on">On-device OCR reads</string>
+    <string name="ocr_unavailable">OCR unavailable on this device/build</string>
     <string name="open">열기</string>
     <string name="opt_in">선택 사항</string>
     <string name="p_bbelixir">장인 엘릭서</string>
@@ -1268,6 +1306,7 @@
     <string name="stx_session">세션 시간</string>
     <string name="stx_today">오늘</string>
     <string name="stx_week">7일</string>
+    <string name="swipe_nav">Swipe between pages</string>
     <string name="sx_all">전체 기간</string>
     <string name="sx_aph">시간당 공격 {v}회</string>
     <string name="sx_attacks">공격</string>
@@ -1407,6 +1446,9 @@
     <string name="th_red">레드 다크</string>
     <string name="theme">테마</string>
     <string name="tk_on">켜짐</string>
+    <string name="tos_accept">I understand the ban risk</string>
+    <string name="tos_warn">Automating Clash of Clans violates Supercell\'s Terms of Service. Using this app can get your account banned — that risk is yours. No setting here can remove it. Only continue if you accept that risk.</string>
+    <string name="tos_warn_title">Before you start — account risk</string>
     <string name="tr_quick">빠른 훈련</string>
     <string name="tr_quick_d">게임의 빠른 훈련에 저장한 군대를 훈련해요</string>
     <string name="tr_slot">군대 슬롯</string>

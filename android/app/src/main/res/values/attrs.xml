@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="sqBg" format="color"/>
+    <attr name="sqBg2" format="color"/>
+    <attr name="sqPanel" format="color"/>
+    <attr name="sqPanel2" format="color"/>
+    <attr name="sqBorder" format="color"/>
+    <attr name="sqAccent" format="color"/>
+    <attr name="sqAccent2" format="color"/>
+    <attr name="sqDeep" format="color"/>
+    <attr name="sqShadow" format="color"/>
+    <attr name="sqText" format="color"/>
+    <attr name="sqMuted" format="color"/>
+    <attr name="sqHover" format="color"/>
+    <attr name="sqSel" format="color"/>
+    <attr name="sqExtra" format="color"/>
+    <attr name="sqOk" format="color"/>
+    <attr name="sqOkText" format="color"/>
+    <attr name="sqWarn" format="color"/>
+    <attr name="sqWarnText" format="color"/>
+    <attr name="sqBad" format="color"/>
+    <attr name="sqBadText" format="color"/>
+    <attr name="sqInfo" format="color"/>
+    <attr name="sqResGold" format="color"/>
+    <attr name="sqResElixir" format="color"/>
+    <attr name="sqResDark" format="color"/>
+    <attr name="sqResBbGold" format="color"/>
+    <attr name="sqResBbElixir" format="color"/>
+    <attr name="sqResPlus" format="color"/>
+    <!-- Custom-view attrs (ProgressRing / ResourceBar) -->
+    <declare-styleable name="ProgressRing">
+        <attr name="ringProgress" format="integer"/>
+        <attr name="ringColor" format="color"/>
+    </declare-styleable>
+    <declare-styleable name="ResourceBar">
+        <attr name="resColor" format="color"/>
+        <attr name="resProgress" format="integer"/>
+    </declare-styleable>
+</resources>

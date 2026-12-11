@@ -72,12 +72,26 @@ BOT_FIELDS = [
     Field("villages.turns", "int", 1, min_value=0),
 ]
 
-# --- app-settings.json prefs.* : 53 keys (checklist §1, lines 90-142) ---
+# --- app-settings.json prefs.* : 53 checklist keys + prefs.swipeNav (F2, BLUEPRINT §3) ---
 _B = lambda p, d=False: Field(p, "bool", d)  # noqa: E731
 PREF_FIELDS = [
     Field("lang", "str", "en", enum=LANGS),
     Field("theme", "str", "gold", enum=THEMES),
     _B("motion", True), _B("notif", True), _B("crashAuto", True),
+    _B("swipeNav", True),
+    # F3 (BLUEPRINT_V03 §6-§7): OCR reads + calibrated template packs.
+    _B("ocrOn", True),
+    Field("templatePack", "str", ""),  # "" = shipped defaults; else pack profile dir
+    # F5 (BLUEPRINT_V03 §9): risk-reduction — jitter/delays/anomaly.
+    # jitterPx 0 = off. Ranges are inclusive ms; min>max is clamped to
+    # min==max at read time (never crash on a hand-edited file).
+    Field("jitterPx", "int", 6, min_value=0),
+    Field("swipeMinMs", "int", 120, min_value=0),
+    Field("swipeMaxMs", "int", 380, min_value=0),
+    Field("delayMinMs", "int", 300, min_value=0),
+    Field("delayMaxMs", "int", 900, min_value=0),
+    Field("anomalyK", "int", 3, min_value=0),  # 0 = stop-on-anomaly off
+    _B("wakeLock", True),  # F4 §8: partial WakeLock while running
     _B("wdRestart", True), _B("wdBoot", False),
     _B("emPrev", True), _B("emClaim"), _B("emTake"), _B("emTook"), _B("emDl"),
     _B("reload"), _B("restart"),

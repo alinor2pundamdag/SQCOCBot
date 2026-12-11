@@ -31,13 +31,20 @@
     <string name="acc_village">Dorp</string>
     <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Altijd aan</string>
+    <string name="anomaly_desc">The bot paused: it could not recognize the screen several times in a row. Check the game, then resume — it never taps blindly.</string>
     <string name="any_bh">Elke Bouwmeestershal</string>
     <string name="any_th">Elk Stadhuis</string>
     <string name="app_name">SQCOCBot</string>
+    <string name="app_version">v0.2.0</string>
     <string name="apprentice">Leerling-bouwvakker</string>
     <string name="approved">Goedgekeurd</string>
     <string name="arm_for">Leger voor deze aanval</string>
     <string name="army">Leger</string>
+    <string name="batt_allow">Allow unrestricted battery</string>
+    <string name="batt_allowed">Battery: unrestricted (allowed)</string>
+    <string name="batt_desc">Phone makers (Honor, Xiaomi, Oppo, Vivo) force-stop background apps. Allow unrestricted battery for SQCOCBot, and set autostart to allowed, or the bot will be killed mid-run.</string>
+    <string name="batt_missing">Battery: restricted — the bot may be force-stopped</string>
+    <string name="batt_title">Battery — keep the bot alive</string>
     <string name="bb_army">Leger</string>
     <string name="bb_attack">Aanvallen</string>
     <string name="bb_attack_d">Net als in het Thuisdorp: algemeen of zelf gemaakt</string>
@@ -230,6 +237,25 @@
     <string name="c_request">Burchtaanvraag</string>
     <string name="c_tab_dr">Doneren &amp; aanvragen</string>
     <string name="c_top">Oudste</string>
+    <string name="cal_capture">2. Open the game screen, then capture</string>
+    <string name="cal_crop_hint">3. Drag a rectangle over the target</string>
+    <string name="cal_export">Export calibration pack (zip)</string>
+    <string name="cal_exported">Pack exported</string>
+    <string name="cal_found">Found</string>
+    <string name="cal_import">Import calibration pack (zip)</string>
+    <string name="cal_imported">Pack imported</string>
+    <string name="cal_no_frame">No capture frame yet — start capture (MediaProjection) first, then capture.</string>
+    <string name="cal_not_found">Not found</string>
+    <string name="cal_pack">Active template pack</string>
+    <string name="cal_pack_bad">Invalid pack zip — nothing was imported.</string>
+    <string name="cal_pack_empty">No calibrated pack to export yet — calibrate a template first.</string>
+    <string name="cal_pack_none">Shipped defaults (no calibrated pack)</string>
+    <string name="cal_pick">1. Pick a template name</string>
+    <string name="cal_save">Save to calibration pack</string>
+    <string name="cal_saved">Saved to calibration pack</string>
+    <string name="cal_test">Test match</string>
+    <string name="cal_threshold">Match threshold</string>
+    <string name="cal_title">Calibrate templates</string>
     <string name="cap5">Capaciteit</string>
     <string name="cap_army">Hoofdstadleger</string>
     <string name="cap_auto">Automatisch raiden</string>
@@ -573,6 +599,7 @@
     <string name="em_used_by">In gebruik door {b}</string>
     <string name="em_used_by_d">{b} speelt er nu in.</string>
     <string name="em_wait">Wacht</string>
+    <string name="frame_missing_desc">Screen capture stopped (permission expires after reboot/stop). Tap Start to re-grant capture.</string>
     <string name="free">Gratis</string>
     <string name="full5">{p} vol</string>
     <string name="g_auto">Automatisch spelen</string>
@@ -639,6 +666,13 @@
     <string name="gs_subnote">{h} is {st}. {s} speelt in plaats daarvan met de huidige uitrusting.</string>
     <string name="gs_wait">Ranked wacht hierop</string>
     <string name="gs_will">Gebruikt {x} in plaats daarvan</string>
+    <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
+    <string name="hard_delay_max">Delay between steps max (ms)</string>
+    <string name="hard_delay_min">Delay between steps min (ms)</string>
+    <string name="hard_jitter">Tap jitter (px, 0 = off)</string>
+    <string name="hard_swipe_max">Swipe duration max (ms)</string>
+    <string name="hard_swipe_min">Swipe duration min (ms)</string>
+    <string name="hard_wakelock">Keep awake while running</string>
     <string name="helper">Helpershut</string>
     <string name="home">Thuis + Bouwmeesterbasis</string>
     <string name="housing">Legergrootte</string>
@@ -840,6 +874,7 @@
     <string name="nav_dash">Dashboard</string>
     <string name="nav_emu">Emulator</string>
     <string name="nav_logs">Activiteitenlog</string>
+    <string name="nav_manager">Bot Manager</string>
     <string name="nav_rec">Aanval maken</string>
     <string name="nav_rew">Beloningen</string>
     <string name="nav_rew2">Extra\'s</string>
@@ -855,6 +890,7 @@
     <string name="need_update_why">Clash of Clans vraagt om een update uit de Play Store, dus dit dorp kan niet laden.</string>
     <string name="needs_bh">Vereist BH{n}</string>
     <string name="needs_th">Vereist TH{n}</string>
+    <string name="needs_you">Needs you</string>
     <string name="no_clan">Dit dorp zit niet in een clan. Word lid van een clan om dit te gebruiken.</string>
     <string name="no_clan_rq">Dit dorp zit niet in een clan en kan dus geen burchttroepen aanvragen.</string>
     <string name="no_helper">De Helpershut is in dit dorp nog niet gebouwd.</string>
@@ -864,6 +900,8 @@
     <string name="o_cheap">Goedkoopste</string>
     <string name="o_fast">Snelste</string>
     <string name="o_sugg">Aanbevolen</string>
+    <string name="ocr_on">On-device OCR reads</string>
+    <string name="ocr_unavailable">OCR unavailable on this device/build</string>
     <string name="open">Openen</string>
     <string name="opt_in">Zelf aanzetten</string>
     <string name="p_bbelixir">Bouwmeesterelixer</string>
@@ -1268,6 +1306,7 @@
     <string name="stx_session">Sessieduur</string>
     <string name="stx_today">Vandaag</string>
     <string name="stx_week">7 dagen</string>
+    <string name="swipe_nav">Swipe between pages</string>
     <string name="sx_all">Altijd</string>
     <string name="sx_aph">{v} aanvallen per uur</string>
     <string name="sx_attacks">Aanvallen</string>
@@ -1407,6 +1446,9 @@
     <string name="th_red">Rood donker</string>
     <string name="theme">Thema</string>
     <string name="tk_on">Aan</string>
+    <string name="tos_accept">I understand the ban risk</string>
+    <string name="tos_warn">Automating Clash of Clans violates Supercell\'s Terms of Service. Using this app can get your account banned — that risk is yours. No setting here can remove it. Only continue if you accept that risk.</string>
+    <string name="tos_warn_title">Before you start — account risk</string>
     <string name="tr_quick">Snel trainen</string>
     <string name="tr_quick_d">Traint een leger dat je in Snel trainen van het spel hebt opgeslagen</string>
     <string name="tr_slot">Legerplek</string>

@@ -68,7 +68,7 @@ class BotManagerFragment : BasePageFragment() {
 
         refresh()
         startPolling()
-        return root
+        return scrollWrap(root)
     }
 
     override fun onDestroyView() {

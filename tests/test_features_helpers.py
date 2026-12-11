@@ -156,7 +156,7 @@ def test_multi_village_turn_loop(tmp_path):
     img, tpl = make_screen(["collector_gold"])
     dev = clearing_device(img, ["collector_gold"])
     loop = TurnLoop(dev, templates=tpl, threshold=0.9, settings_store=store,
-                    village_profiles=vp, account="acc_a")
+                    village_profiles=vp, account="acc_a", sleeper=lambda _s: None)
     res_a = loop.run_turn()
     collect_a = [r for r in res_a if r.step == "collect"][0]
     assert collect_a.status == "done" and collect_a.taps == 1

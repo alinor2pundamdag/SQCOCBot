@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- F2 gradient fix: true 3-stop #ff8f8f -> #e5484d -> #a3242a (all themes). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="10dp"/>
+    <gradient android:startColor="@color/sq_stop_top" android:centerColor="@color/sq_stop_mid"
+        android:endColor="@color/sq_stop_bottom" android:angle="270" android:type="linear"/>
+    <stroke android:width="3dp" android:color="@color/sq_stop_border"/>
+</shape>

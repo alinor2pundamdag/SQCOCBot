@@ -31,13 +31,20 @@
     <string name="acc_village">Village</string>
     <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Toujours activé</string>
+    <string name="anomaly_desc">The bot paused: it could not recognize the screen several times in a row. Check the game, then resume — it never taps blindly.</string>
     <string name="any_bh">N\'importe quelle Salle des Bâtisseurs</string>
     <string name="any_th">N\'importe quelle Mairie</string>
     <string name="app_name">SQCOCBot</string>
+    <string name="app_version">v0.2.0</string>
     <string name="apprentice">Apprenti Bâtisseur</string>
     <string name="approved">Approuvé</string>
     <string name="arm_for">Armée pour cette attaque</string>
     <string name="army">Armée</string>
+    <string name="batt_allow">Allow unrestricted battery</string>
+    <string name="batt_allowed">Battery: unrestricted (allowed)</string>
+    <string name="batt_desc">Phone makers (Honor, Xiaomi, Oppo, Vivo) force-stop background apps. Allow unrestricted battery for SQCOCBot, and set autostart to allowed, or the bot will be killed mid-run.</string>
+    <string name="batt_missing">Battery: restricted — the bot may be force-stopped</string>
+    <string name="batt_title">Battery — keep the bot alive</string>
     <string name="bb_army">Armée</string>
     <string name="bb_attack">Attaque</string>
     <string name="bb_attack_d">Même que le village principal : général ou créé</string>
@@ -230,6 +237,25 @@
     <string name="c_request">Demande de Château</string>
     <string name="c_tab_dr">Donner &amp; Demander</string>
     <string name="c_top">Le plus ancien</string>
+    <string name="cal_capture">2. Open the game screen, then capture</string>
+    <string name="cal_crop_hint">3. Drag a rectangle over the target</string>
+    <string name="cal_export">Export calibration pack (zip)</string>
+    <string name="cal_exported">Pack exported</string>
+    <string name="cal_found">Found</string>
+    <string name="cal_import">Import calibration pack (zip)</string>
+    <string name="cal_imported">Pack imported</string>
+    <string name="cal_no_frame">No capture frame yet — start capture (MediaProjection) first, then capture.</string>
+    <string name="cal_not_found">Not found</string>
+    <string name="cal_pack">Active template pack</string>
+    <string name="cal_pack_bad">Invalid pack zip — nothing was imported.</string>
+    <string name="cal_pack_empty">No calibrated pack to export yet — calibrate a template first.</string>
+    <string name="cal_pack_none">Shipped defaults (no calibrated pack)</string>
+    <string name="cal_pick">1. Pick a template name</string>
+    <string name="cal_save">Save to calibration pack</string>
+    <string name="cal_saved">Saved to calibration pack</string>
+    <string name="cal_test">Test match</string>
+    <string name="cal_threshold">Match threshold</string>
+    <string name="cal_title">Calibrate templates</string>
     <string name="cap5">Capacité</string>
     <string name="cap_army">Armée de la Capitale</string>
     <string name="cap_auto">Raid automatiquement</string>
@@ -573,6 +599,7 @@
     <string name="em_used_by">Utilisé par {b}</string>
     <string name="em_used_by_d">{b} y joue en ce moment.</string>
     <string name="em_wait">En attente</string>
+    <string name="frame_missing_desc">Screen capture stopped (permission expires after reboot/stop). Tap Start to re-grant capture.</string>
     <string name="free">Gratuit</string>
     <string name="full5">{p} rempli</string>
     <string name="g_auto">Jouer automatiquement</string>
@@ -639,6 +666,13 @@
     <string name="gs_subnote">{h} est {st}. {s} joue à la place avec son équipement actuel.</string>
     <string name="gs_wait">Classé attend ceci</string>
     <string name="gs_will">Utilise {x} à la place</string>
+    <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
+    <string name="hard_delay_max">Delay between steps max (ms)</string>
+    <string name="hard_delay_min">Delay between steps min (ms)</string>
+    <string name="hard_jitter">Tap jitter (px, 0 = off)</string>
+    <string name="hard_swipe_max">Swipe duration max (ms)</string>
+    <string name="hard_swipe_min">Swipe duration min (ms)</string>
+    <string name="hard_wakelock">Keep awake while running</string>
     <string name="helper">Hutte des aides</string>
     <string name="home">Accueil + Base du Bâtisseur</string>
     <string name="housing">Taille de l\'Armée</string>
@@ -840,6 +874,7 @@
     <string name="nav_dash">Tableau de bord</string>
     <string name="nav_emu">Émulateur</string>
     <string name="nav_logs">Journal d\'activité</string>
+    <string name="nav_manager">Bot Manager</string>
     <string name="nav_rec">Créer une attaque</string>
     <string name="nav_rew">Récompenses</string>
     <string name="nav_rew2">Suppléments</string>
@@ -855,6 +890,7 @@
     <string name="need_update_why">Clash of Clans demande une mise à jour depuis le Play Store, donc ce village ne peut pas se charger.</string>
     <string name="needs_bh">Nécessite BH{n}</string>
     <string name="needs_th">Nécessite TH{n}</string>
+    <string name="needs_you">Needs you</string>
     <string name="no_clan">Ce village n\'est pas dans un clan. Rejoignez un clan pour utiliser ceci.</string>
     <string name="no_clan_rq">Ce village n\'est pas dans un clan, il ne peut donc pas demander de troupes de château.</string>
     <string name="no_helper">La Cabane d\'Aide n\'est pas encore construite dans ce village.</string>
@@ -864,6 +900,8 @@
     <string name="o_cheap">Le moins cher</string>
     <string name="o_fast">Le plus rapide</string>
     <string name="o_sugg">Suggéré</string>
+    <string name="ocr_on">On-device OCR reads</string>
+    <string name="ocr_unavailable">OCR unavailable on this device/build</string>
     <string name="open">Ouvrir</string>
     <string name="opt_in">Opt-in</string>
     <string name="p_bbelixir">Élixir du constructeur</string>
@@ -1268,6 +1306,7 @@
     <string name="stx_session">Durée de la session</string>
     <string name="stx_today">Aujourd\'hui</string>
     <string name="stx_week">7 jours</string>
+    <string name="swipe_nav">Swipe between pages</string>
     <string name="sx_all">De tous les temps</string>
     <string name="sx_aph">{v} attaques par heure</string>
     <string name="sx_attacks">Attaques</string>
@@ -1407,6 +1446,9 @@
     <string name="th_red">Rouge Foncé</string>
     <string name="theme">Thème</string>
     <string name="tk_on">Allumé</string>
+    <string name="tos_accept">I understand the ban risk</string>
+    <string name="tos_warn">Automating Clash of Clans violates Supercell\'s Terms of Service. Using this app can get your account banned — that risk is yours. No setting here can remove it. Only continue if you accept that risk.</string>
+    <string name="tos_warn_title">Before you start — account risk</string>
     <string name="tr_quick">Train Express</string>
     <string name="tr_quick_d">Entraîne une armée que vous avez sauvegardée dans l’Entraînement Rapide du jeu</string>
     <string name="tr_slot">Emplacement de l\'Armée</string>
