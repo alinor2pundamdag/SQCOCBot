@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- G4 S3: headless restart promotion (no consent grant). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- F4 §8: partial WakeLock while the loop runs (4h timeout) -->
@@ -11,7 +13,30 @@
     <!-- F4 §8: battery-whitelist onboarding prompt -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- G2 gate (CHECKEREA MEDIUM): Android 11+ (API 30) package
+         visibility. Without <queries>, every PackageManager probe of
+         another app (getLaunchIntentForPackage / getPackageInfo /
+         resolveActivity) returns null/throws even when installed —
+         the OEM guide intent chain silently degraded on Honor.
+         Packages: OEM launch/autostart managers (OemGuard intent
+         chain), CoC (installed-check in Onboarding/Emulator/Report),
+         Shizuku app (S0 honest "not installed" vs "not started").
+         Intent query: battery-optimization settings screen used by
+         the OEM guide fallback chain. -->
+    <queries>
+        <package android:name="com.hihonor.systemmanager" />
+        <package android:name="com.huawei.systemmanager" />
+        <package android:name="com.miui.securitycenter" />
+        <package android:name="com.miui.powerkeeper" />
+        <package android:name="com.supercell.clashofclans" />
+        <package android:name="moe.shizuku.manager" />
+        <intent>
+            <action android:name="android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS" />
+        </intent>
+    </queries>
+
     <application
+        android:name=".BotApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -47,11 +72,14 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- Screen capture (MediaProjection) + bot loop host -->
+        <!-- Screen capture (MediaProjection) + bot loop host.
+             G4 S3: specialUse type for the headless (no-consent)
+             restart path — the device experiment in ARCHITECTURE.md
+             validates it on Honor 200 Pro (A14+). -->
         <service
             android:name=".CaptureService"
             android:exported="false"
-            android:foregroundServiceType="mediaProjection" />
+            android:foregroundServiceType="mediaProjection|specialUse" />
 
         <!-- F6: share exported calibration-pack zips via FileProvider -->
         <provider
@@ -72,5 +100,21 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- G3 Shizuku S0 (BLUEPRINT_V031 §3): the Shizuku backend
+             delivers its binder THROUGH this provider (the api 13.x
+             IShizukuService is a binder FROM the Shizuku app, but
+             ShizukuProvider is the callback host the Shizuku app
+             binds back to — without it pingBinder() never connects
+             to Shizuku; only Sui auto-inits). Required by the
+             provider artifact's documented manifest snippet.
+             multiprocess=false: single-process app. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
     </application>
 </manifest>

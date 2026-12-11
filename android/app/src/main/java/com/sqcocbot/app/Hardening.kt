@@ -105,12 +105,90 @@ object Hardening {
         }
     }
 
-    /** True when the app is already exempt from battery optimizations. */
-    fun isBatteryWhitelisted(context: Context): Boolean = try {
+    /**
+     * F4 §8 / G2 task 2: battery-optimization (DoZE) state — one of the
+     * FOUR honest OEM checks. This is the ONLY check this function makes
+     * (PowerManager.isIgnoringBatteryOptimizations): it does NOT cover
+     * the OEM App Launch manager (Honor/MagicOS kills apps regardless —
+     * REA #2). Callers must present it as "DoZE only" (never a single
+     * "whitelisted" claim); use [Hardening.oemStatus] for the full
+     * per-check state.
+     */
+    @Deprecated(
+        "DoZE-only check — false reassurance when shown as 'whitelisted'. " +
+            "Use oemStatus() for the honest per-check view (G2 task 2).",
+        ReplaceWith("oemStatus(context).doze")
+    )
+    fun isBatteryWhitelisted(context: Context): Boolean = dozeCheck(context) == CHECK_OK_G2
+
+    /** DoZE check returning the honest 3-state string (ok/missing). */
+    fun dozeCheck(context: Context): String = try {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-        pm.isIgnoringBatteryOptimizations(context.packageName)
+        if (pm.isIgnoringBatteryOptimizations(context.packageName)) CHECK_OK_G2
+        else CHECK_MISSING_G2
     } catch (t: Throwable) {
-        false
+        CHECK_UNKNOWN_G2
+    }
+
+    /**
+     * G2 task 1b: app-launch check (Honor/Huawei/Xiaomi managers).
+     * No public API exposes the per-app launch state, so the result is
+     * always unknown — but the check is honest about it: the UI shows
+     * "cannot detect — follow the manual guide" instead of a fake ✓.
+     * (Manager presence only decides WHICH guide text to show.)
+     */
+    fun launchCheck(context: Context): String = CHECK_UNKNOWN_G2
+
+    /**
+     * G2 task 1d: best-effort autostart-manager check (Xiaomi/Huawei/
+     * Honor variants). No public API exposes the autostart state, so
+     * the result is always unknown — the UI says so honestly instead
+     * of faking a ✓ (manager presence decides the guide text).
+     */
+    fun autostartCheck(context: Context): String = CHECK_UNKNOWN_G2
+
+    /**
+     * G2 task 2: honest multi-check OEM status (DoZE / app launch /
+     * a11y live / autostart). No single "whitelisted" claim — every
+     * check reports ok / missing / unknown with its own fix link.
+     */
+    fun oemStatus(context: Context): OemStatus = oemStatusRaw(
+        doze = dozeCheck(context),
+        launch = launchCheck(context),
+        a11y = if (BotAccessibilityService.isEnabled(context)) CHECK_OK_G2
+        else CHECK_MISSING_G2,
+        autostart = autostartCheck(context),
+    )
+
+    /**
+     * G2 task 1b: open the best available OEM guide screen. Walks
+     * [oemIntents] (Honor launch manager, Xiaomi autostart, Huawei
+     * launch manager, battery-optimization settings) and starts the
+     * first that resolves; when none resolve returns false and the
+     * caller shows the manual guide text (never a fake success).
+     */
+    fun oemGuideIntent(context: Context): Boolean {
+        val launched = firstResolvable(oemIntents()) { spec ->
+            val intent = when (spec.kind) {
+                "pkg" -> context.packageManager
+                    .getLaunchIntentForPackage(spec.target)
+                "cmp" -> Intent().setClassName(
+                    spec.target.substringBefore('/'),
+                    spec.target.substringAfter('/')
+                )
+                else -> Intent(spec.target)
+            } ?: return@firstResolvable false
+            if (context.packageManager.resolveActivity(intent, 0) == null)
+                return@firstResolvable false
+            try {
+                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                true
+            } catch (t: Throwable) {
+                Log.w(TAG, "oem guide ${spec.name} failed: ${t.message}")
+                false
+            }
+        }
+        return launched != null
     }
 }
 

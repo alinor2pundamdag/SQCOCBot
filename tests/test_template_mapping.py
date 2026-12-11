@@ -168,12 +168,28 @@ def _code_only(src: str) -> str:
 
 def test_capture_service_end_battle_action_does_not_stop_self():
     src = _code_only(_kt("CaptureService.kt"))
-    body = src.split("ACTION_END_BATTLE ->")[1].split("}")[0]
+    body = src.split("ACTION_END_BATTLE -> {")[1].split("}")[0]
     assert "endBattleNow" in body
-    assert "stopSelf" not in body and "stopService" not in body
+    assert "stopService" not in body
+    # G1 #4: request-only when the loop is alive (endBattleNow below);
+    # the only stop path is the shared dead-service guard helper.
+    assert "if (d.stopSelf) return regrantAndStop()" in body
+    assert "stopSelf()" not in body.replace("d.stopSelf", "")
     # Loop thread stops the service itself after runLoop returns
     # (the finally block that follows runLoop, not the image-close one).
-    loop_finally = src.split("runLoop")[1].split("finally")[1].split("}")[0]
+    tail = src.split("runLoop")[1]
+    fi = tail.index("finally")
+    depth = 0
+    end = fi
+    for idx in range(fi, len(tail)):
+        if tail[idx] == "{":
+            depth += 1
+        elif tail[idx] == "}":
+            depth -= 1
+            if depth == 0:
+                end = idx
+                break
+    loop_finally = tail[fi:end + 1]
     assert "stopSelf()" in loop_finally
 
 
@@ -181,12 +197,13 @@ def test_no_mid_deploy_kill_path_in_control_paths():
     # No control path may stopService/stopSelf immediately: Stop and
     # End-battle are request-only; the loop thread stopSelf()s in
     # finally after runLoop returns. The only remaining stopSelf()s in
-    # CaptureService are the loop finally + the no-consent guard.
+    # CaptureService are the loop finally + the shared regrantAndStop
+    # helper (null-intent / dead-service guard).
     ui = _code_only(_kt("BotUiState.kt"))
     assert "stopService" not in ui and "stopSelf" not in ui
     svc = _code_only(_kt("CaptureService.kt"))
     assert "stopService" not in svc  # service stops itself, never via intent
-    assert svc.count("stopSelf()") == 2  # loop finally + no-consent guard
+    assert svc.count("stopSelf()") == 2  # loop finally + regrantAndStop
     overlay = _code_only(_kt("OverlayController.kt"))
     assert "stopService" not in overlay  # toggle routes via BotUiState.stop
 

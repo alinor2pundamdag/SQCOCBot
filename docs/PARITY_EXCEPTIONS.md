@@ -104,3 +104,21 @@ way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).
 - **Pack export/import (zip) not in F3**: packs are app-private files
   (`filesDir/templates/packs/<profile>/`); cross-device sharing needs a
   file-picker flow — tracked for F6.
+
+## Phase G3 exceptions / notes
+
+- **Shizuku prefs not yet in the schema**: `prefs.shizukuEnabled`
+  (default OFF), `prefs.captureMethod` (auto/screencap/projection,
+  default auto) and `prefs.inputMethod` (G4: auto/input/
+  accessibility, default auto) are READ from the raw app store in
+  G3/G4 (`optString`/`optBoolean` with defaults, so a missing key is
+  fine) but are NOT yet in `PREF_FIELDS`/Settings UI — that binding
+  lands in G5 (BLUEPRINT_V031 §7). Keeping them out of the schema
+  now avoids audit-unmapped keys before the UI exists; the core
+  decision logic (`core/shizuku.py`, `core/screencap.py`,
+  `core/shell_input.py`, `core/watchdog_restart.py`, Kotlin mirrors)
+  is fully tested independent of the schema.
+- **Shizuku is optional** (progressive enhancement): with the Shizuku
+  app absent/dead, `ShizukuBridge` reports a non-ready status and the
+  capture path falls back to MediaProjection exactly as in v0.3.0 —
+  no crash, no new permission prompts.

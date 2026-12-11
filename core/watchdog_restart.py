@@ -1,0 +1,159 @@
+"""G4 Shizuku S3 headless-restart watchdog decisions (BLUEPRINT_V031 §3).
+
+Pure logic mirrored 1:1 in Kotlin (WatchdogRestart.kt). The shell
+side (Shizuku UserService, shell uid) survives OEM app-kills, so it
+can restart the bot after MagicOS kills the app process — the
+watchdog outlives the bot (REA §B.2 #3).
+
+Backoff: exponential 1→2→4→…→60 s cap; the attempt counter RESETS
+after a healthy run (the service reports itself healthy once it has
+been up for HEALTHY_AFTER_MS), so transient kills do not exhaust
+the retry budget. After MAX_RETRIES failed starts the watchdog
+disarms and notifies (never an infinite restart loop — the user is
+told, not silently pestered).
+
+Headless mode = no MediaProjection extras → the service runs S1
+screencap + S2 shell input, zero consent. The FGS-type decision for
+the headless promotion on A14+ is a device experiment (documented
+in ARCHITECTURE.md); the code path picks specialUse when the type
+is available and mediaProjection only when a consent grant is alive.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import List, Optional
+
+# Backoff ladder (ms): 1s, 2s, 4s, 8s, 16s, 32s, then the 60s cap.
+BACKOFF_BASE_MS = 1000
+BACKOFF_CAP_MS = 60000
+
+# Max restart attempts before disarm+notify (bounded, never infinite).
+MAX_RETRIES = 5
+
+# The service counts as healthy (reset the attempt counter) after it
+# has been up this long — a kill after a healthy run restarts from 1s.
+HEALTHY_AFTER_MS = 90_000
+
+# Shell-side poll interval for `pidof` (REA: ~10 s).
+POLL_INTERVAL_MS = 10_000
+
+# Headless intent action (blueprint §3 S3).
+ACTION_HEADLESS = "HEADLESS"
+
+# State machine kinds.
+WD_ARMED = "armed"            # loop running, watchdog watching
+WD_TRIGGERED = "triggered"    # service gone, restart due
+WD_RESTARTING = "restarting"  # backoff attempt n in flight
+WD_FAILED = "failed"          # max retries hit -> notify + disarm
+WD_DISARMED = "disarmed"      # user/stop disarmed the watchdog
+
+
+def backoff_ms(attempt: int, base_ms: int = BACKOFF_BASE_MS,
+               cap_ms: int = BACKOFF_CAP_MS) -> int:
+    """Exponential backoff for attempt n (0-based): base * 2^n capped.
+    Negative/oversized attempts clamp into [base, cap]."""
+    n = max(0, int(attempt))
+    delay = base_ms * (2 ** min(n, 30))
+    return min(delay, cap_ms)
+
+
+def backoff_sequence(count: int, base_ms: int = BACKOFF_BASE_MS,
+                     cap_ms: int = BACKOFF_CAP_MS) -> List[int]:
+    """The first [count] backoff delays (test helper + doc)."""
+    return [backoff_ms(i, base_ms, cap_ms) for i in range(max(0, int(count)))]
+
+
+@dataclass
+class WdState:
+    """Watchdog state (armed/triggered/restarting/failed/disarmed)."""
+    state: str = WD_DISARMED
+    attempt: int = 0            # consecutive failed restarts
+    next_delay_ms: int = 0      # backoff delay for the next attempt
+    notified: bool = False      # failed-notify already posted (once)
+
+
+@dataclass
+class WdTick:
+    """One poll tick decision (pure — the Kotlin loop injects the
+    pid check + the sleep)."""
+    action: str          # "wait" | "restart" | "notify_fail" | "disarm" | "none"
+    delay_ms: int = 0    # backoff delay before THIS restart (0 = now)
+    attempt: int = 0     # attempt index (1-based) used for the delay
+    reason: str = ""     # statusText copy ("" = keep)
+
+
+def watchdog_tick(alive: bool, armed: bool, state: WdState) -> WdTick:
+    """Pure watchdog poll decision (the loop sleeps [delay] between
+    polls, so every dead tick fires exactly one restart attempt).
+
+    alive=True  -> reset (healthy run; next kill backs off from 1s).
+    alive=False -> one restart attempt per dead tick, backoff delay
+                   growing 1s→2s→4s…60s cap; after MAX_RETRIES
+                   attempts -> failed (notify once + disarm).
+    armed=False -> nothing to do (disarmed).
+    """
+    if not armed:
+        return WdTick("none", 0, state.attempt, "")
+    if alive:
+        # Healthy: reset the attempt counter (backoff starts fresh).
+        state.state = WD_ARMED
+        state.attempt = 0
+        state.next_delay_ms = 0
+        state.notified = False
+        return WdTick("wait", 0, 0, "")
+    # Dead: restart attempts are counted per dead tick; the delay
+    # grows with the attempt index (capped). At the cap -> failed.
+    if state.attempt >= MAX_RETRIES:
+        state.state = WD_FAILED
+        if not state.notified:
+            state.notified = True
+            return WdTick("notify_fail", 0, state.attempt,
+                          "Needs you: watchdog gave up restarting")
+        state.state = WD_DISARMED
+        return WdTick("disarm", 0, state.attempt, "")
+    state.attempt += 1
+    state.state = WD_RESTARTING
+    state.next_delay_ms = backoff_ms(state.attempt - 1)
+    return WdTick("restart", state.next_delay_ms, state.attempt, "")
+
+
+def healthy_reset_decision(up_ms: int, threshold_ms: int = HEALTHY_AFTER_MS,
+                           attempt: int = 0) -> bool:
+    """True when the service has been up long enough to reset the
+    backoff attempt counter (a kill after a healthy run backs off
+    from 1s, not from the last failed ladder)."""
+    return int(up_ms) >= int(threshold_ms) and attempt > 0
+
+
+def fgs_type_decision(consent_grant_alive: bool) -> str:
+    """FGS type for the (re)start promotion (BLUEPRINT §6 device
+    experiment — the doc records the exact test commands).
+
+    mediaProjection type ONLY when a consent grant is alive (the
+    legal start path). Headless restart has no grant: use
+    specialUse (no time cap; Play needs a justification form, but
+    the app is sideloaded/F-Droid). dataSync has the 6h/24h cap,
+    shortest allowed is a phone call — both worse than specialUse.
+    """
+    return "mediaProjection" if consent_grant_alive else "specialUse"
+
+
+def headless_intent_components(pkg: str = "com.sqcocbot.app",
+                               service: str = ".CaptureService") -> List[str]:
+    """Shell command that recreates the service headlessly
+    (blueprint §3 S3): `am start-foreground-service -n pkg/.Service
+    --es action HEADLESS`. Returned as the argv list (the UserService
+    runs it with ProcessBuilder)."""
+    return ["am", "start-foreground-service", "-n",
+            f"{pkg}/{service}", "--es", "action", ACTION_HEADLESS]
+
+
+def headless_fallback_components(pkg: str = "com.sqcocbot.app",
+                                 service: str = ".CaptureService") -> List[str]:
+    """Fallback when start-foreground-service is refused on the
+    device (FGS-start restriction): plain `am start-service`. The
+    service then promotes itself via startForeground (background-
+    start applies to the CALL, not to promotion of a started
+    service — device-experiment item)."""
+    return ["am", "start-service", "-n",
+            f"{pkg}/{service}", "--es", "action", ACTION_HEADLESS]

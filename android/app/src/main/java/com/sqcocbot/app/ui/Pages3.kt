@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.sqcocbot.app.ActivityLogWriter
 import com.sqcocbot.app.BotUiState
 import com.sqcocbot.app.Calibration
 import com.sqcocbot.app.CropOverlayView
@@ -682,18 +683,14 @@ class EmulatorFragment : BasePageFragment() {
 
         addRemainingInfos(PageTexts.emulator, used)
 
-        // ---- F4 battery-whitelist step (BLUEPRINT_V03 §8) ---------------
-        // Same prompt as Onboarding; Honor/Xiaomi guidance lives in
-        // batt_desc (unrestricted battery + autostart allowed).
-        section(R.string.batt_title)
-        used += R.string.batt_title
-        infoRes(R.string.batt_desc).also { used += R.string.batt_desc }
-        val battOn = com.sqcocbot.app.Hardening.isBatteryWhitelisted(ctx)
-        info(getString(if (battOn) R.string.batt_allowed else R.string.batt_missing))
-        used += R.string.batt_allowed; used += R.string.batt_missing
-        button(R.string.batt_allow) {
-            com.sqcocbot.app.Hardening.batteryWhitelistIntent(ctx)
-        }.also { used += R.string.batt_allow }
+        // ---- G2 OEM keep-alive card (BLUEPRINT_V031 §2c) -----------
+        // Same honest multi-check flow as Onboarding (DoZE + App
+        // Launch + a11y + autostart); the manual guide is the fallback
+        // when no OEM intent resolves.
+        section(R.string.oem_title)
+        used += R.string.oem_title
+        infoRes(R.string.oem_desc).also { used += R.string.oem_desc }
+        com.sqcocbot.app.ui.OemSteps.render(ctx, currentParent() as android.widget.LinearLayout)
 
         // ---- F3 calibration wizard (BLUEPRINT_V03 §7) -------------------
         // Flow: pick template name -> capture current MediaProjection
@@ -1009,7 +1006,9 @@ class ActivityLogFragment : BasePageFragment() {
             // Destructive: same lock as settings (guard + confirm).
             guardDestructive(R.string.lg_clear) {
                 if (acc != null) {
-                    File(villages.dir(acc), "activity.log").writeText("")
+                    // G3 (G2 LOW): locked writer — the botloop/crash
+                    // threads may be appending while the UI clears.
+                    ActivityLogWriter.clear(villages.dir(acc), "activity.log")
                 }
             }
         }.also { used += R.string.lg_clear }
@@ -1156,6 +1155,36 @@ class SettingsFragment : BasePageFragment() {
         infoRes(R.string.remap_ok).also { used += R.string.remap_ok }
 
         textInput(R.string._note, "bot._note").also { used += R.string._note }
+
+        // ---- G2 OEM status card (BLUEPRINT_V031 §2c, REA #2) --------
+        // Per-check state (DoZE / App Launch / a11y live / autostart)
+        // with fix links + a refresh button + last-check timestamp.
+        // Honest: no single "whitelisted" claim when only DoZE passes.
+        section(R.string.oem_title)
+        used += R.string.oem_title
+        val oemCard = currentParent() as android.widget.LinearLayout
+        val oemTime = TextView(requireContext()).apply {
+            text = getString(R.string.oem_checked, "")
+            setTextAppearance(R.style.TextAppearance_SQCOCBot_Body)
+            setPadding(0, dp(2), 0, dp(2))
+        }
+        oemCard.addView(oemTime)
+        val oemBody = android.widget.LinearLayout(requireContext()).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+        }
+        oemCard.addView(oemBody)
+        fun renderOem() {
+            oemBody.removeAllViews()
+            com.sqcocbot.app.ui.OemSteps.render(requireContext(), oemBody)
+            oemTime.text = getString(
+                R.string.oem_checked,
+                java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault())
+                    .format(java.util.Date())
+            )
+        }
+        renderOem()
+        button(R.string.oem_refresh) { renderOem() }
+        closeCard()
 
         section(R.string.set_lic)
         used += R.string.set_lic

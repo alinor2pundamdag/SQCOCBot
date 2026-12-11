@@ -435,12 +435,13 @@ def test_kotlin_wakelock_and_battery_wiring():
 
 def test_battery_and_tos_in_onboarding_and_emulator():
     onb = kt("ui/Onboarding.kt")
-    assert "tos_warn" in onb and "batt_title" in onb
-    assert "batteryWhitelistIntent" in onb
+    assert "tos_warn" in onb and "oem_title" in onb
+    assert "OemSteps.render" in onb  # G2: multi-step OEM flow (REA #2)
     pages3 = kt("ui/Pages3.kt")
-    assert "batt_title" in pages3 and "batteryWhitelistIntent" in pages3
+    assert "oem_title" in pages3 and "OemSteps.render" in pages3
     gen = (ROOT / "tools/gen_strings.py").read_text()
     assert "violates Supercell" in gen  # plain-language ToS warning present
+    assert "oem_launch_guide" in gen  # G2 OEM guide strings present
 
 
 # ---------------------------------------------------------------- F4 frame-null
@@ -473,7 +474,8 @@ def test_hardening_prefs_defaults():
 
 def test_no_depth_comments_in_new_kotlin():
     """Kotlin block comments nest: no stray comment-open tokens in KDoc."""
-    for name in ("Hardening.kt", "BotLoop.kt", "CaptureService.kt"):
+    for name in ("Hardening.kt", "BotLoop.kt", "CaptureService.kt",
+                 "CrashHandler.kt", "BotApp.kt", "BootReceiver.kt"):
         src = kt(name)
         # crude guard: every /* must be balanced by */ before next /*
         depth = 0

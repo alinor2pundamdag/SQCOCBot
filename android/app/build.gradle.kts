@@ -94,4 +94,14 @@ dependencies {
     // model — on-device, no network at runtime, no tessdata, no own .so.
     // Honest caveat: resolves via Google Play Services at install time.
     implementation("com.google.mlkit:text-recognition:16.0.0")
+    // G3 Shizuku S0/S1 (BLUEPRINT_V031 §3): optional reliability layer —
+    // the app stays 100% functional without the Shizuku app installed.
+    // api: rikka.shizuku.Shizuku binder helpers + UserServiceArgs (13.1.5,
+    // Maven Central; newProcess was REMOVED in 13.x — shell commands go
+    // through a UserService, see ShizukuScreencapService.kt).
+    // provider: rikka.shizuku.ShizukuProvider, the manifest-declared
+    // callback host the Shizuku app binds back to (required for the
+    // Shizuku backend; also auto-inits Sui since v12.1.0).
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
 }

@@ -3,6 +3,7 @@ package com.sqcocbot.app
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.util.Log
 
 /**
@@ -13,6 +14,12 @@ import android.util.Log
  * notification prompting the user to re-grant capture (MainActivity
  * Start flow) instead of silently failing — the loop itself never
  * starts without consent.
+ *
+ * G1 #7: the wasRunning flag now carries a timestamp + app version.
+ * A flag older than 1h or written by a different app version is
+ * STALE: it is cleared (no phantom "bot was running" after a
+ * force-stop from Settings) and the re-arm stays notify-only — never
+ * an auto-start without consent.
  */
 class BootReceiver : BroadcastReceiver() {
 
@@ -22,11 +29,26 @@ class BootReceiver : BroadcastReceiver() {
             val store = BotUiState.store(context)
             val prefs = store.loadApp().optJSONObject("prefs") ?: return
             val wdBoot = prefs.optBoolean("wdBoot", false)
-            val wasRunning = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .getBoolean(KEY_WAS_RUNNING, false)
-            if (!wdBoot || !wasRunning) {
+            val sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val wasRunning = sp.getBoolean(KEY_WAS_RUNNING, false)
+            val atMs = sp.getLong(KEY_WAS_AT, 0L).takeIf { it > 0L }
+            val ver = sp.getString(KEY_WAS_VERSION, null)
+            val curVer = try {
+                context.packageManager.getPackageInfo(context.packageName, 0).versionName
+            } catch (t: Throwable) {
+                null
+            }
+            val versionChanged = curVer != null && ver != null && ver != curVer
+            val ageMs = atMs?.let { System.currentTimeMillis() - it }
+            val d = bootDecision(wasRunning, ageMs, versionChanged, wdBoot)
+            if (!d.reArm) {
                 Log.i(TAG, "boot: wdBoot=$wdBoot wasRunning=$wasRunning — not re-arming")
                 return
+            }
+            if (d.clearFlag) {
+                // G1 #7: stale/phantom flag — clear it so a later boot
+                // does not re-prompt from a dead state.
+                sp.edit().putBoolean(KEY_WAS_RUNNING, false).apply()
             }
             // Re-arm: prompt for fresh MediaProjection consent. The bot
             // loop starts only after MainActivity obtains it (Start flow).
@@ -43,15 +65,20 @@ class BootReceiver : BroadcastReceiver() {
                     CHANNEL_ID, "SQCOCBot", android.app.NotificationManager.IMPORTANCE_DEFAULT
                 )
             )
+            val text = if (d.stale) {
+                "Bot was running a while ago — tap to re-grant capture and resume"
+            } else {
+                "Bot was running before reboot — tap to re-grant capture and resume"
+            }
             val notif = androidx.core.app.NotificationCompat.Builder(context, CHANNEL_ID)
                 .setContentTitle("SQCOCBot")
-                .setContentText("Bot was running before reboot — tap to re-grant capture and resume")
+                .setContentText(text)
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentIntent(pi)
                 .setAutoCancel(true)
                 .build()
             nm.notify(NOTIF_ID, notif)
-            Log.i(TAG, "boot: wdBoot on + wasRunning — posted re-arm notification")
+            Log.i(TAG, "boot: wdBoot on + wasRunning (stale=${d.stale}) — posted re-arm notification")
         } catch (t: Throwable) {
             Log.w(TAG, "boot receiver failed: ${t.message}")
         }
@@ -61,13 +88,28 @@ class BootReceiver : BroadcastReceiver() {
         private const val TAG = "BootReceiver"
         private const val PREFS = "sqcocbot_boot"
         private const val KEY_WAS_RUNNING = "was_running"
+        private const val KEY_WAS_AT = "was_running_at"
+        private const val KEY_WAS_VERSION = "was_running_version"
         private const val CHANNEL_ID = "sqcocbot_boot"
         private const val NOTIF_ID = 2
 
-        /** Persist running state so the boot receiver can re-arm. */
+        /** Persist running state + timestamp + version so the boot
+         *  receiver can re-arm (and detect a stale/phantom flag). */
         fun recordRunning(context: Context, running: Boolean) {
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putBoolean(KEY_WAS_RUNNING, running).apply()
+            val sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val editor = sp.edit().putBoolean(KEY_WAS_RUNNING, running)
+            if (running) {
+                editor.putLong(KEY_WAS_AT, System.currentTimeMillis())
+                val ver = try {
+                    context.packageManager.getPackageInfo(context.packageName, 0).versionName
+                } catch (t: Throwable) {
+                    null
+                }
+                editor.putString(KEY_WAS_VERSION, ver)
+            } else {
+                editor.remove(KEY_WAS_AT).remove(KEY_WAS_VERSION)
+            }
+            editor.apply()
         }
     }
 }

@@ -350,3 +350,113 @@ as before (logged skip, no crash).
 OpenCV stubs + ML Kit stubs (javac-compiled in
 `$PREFIX/tmp/opencode/phase-f3/mlkit-stubs-classes`) → exit 0.
 Gradle/Actions remains the real build (ML Kit AAR resolves there).
+
+## Phase G4 — Shizuku S2 shell input + S3 headless watchdog (BLUEPRINT_V031 §3)
+
+### S2 — ShellInput (core/shell_input.py + ShellInput.kt)
+
+`input tap X Y` / `input swipe x1 y1 x2 y2 ms` run through the
+Shizuku UserService (shell uid 2000, INJECT_EVENTS), so taps keep
+landing even when MagicOS turned the AccessibilityService off after
+a kill (REA §B.2 #2 — the a11y-off-after-kill path, the key win).
+The app stays 100% functional without Shizuku: `inputMethod` pref
+(auto / input / accessibility) gates the path; auto uses shell when
+Shizuku is ready and falls back to accessibility otherwise; explicit
+`input` still falls back to a11y when Shizuku dies mid-run; explicit
+`accessibility` never uses shell.
+
+- **Command generation:** `tapCommand` / `swipeCommand` build exact
+  argv lists; coordinates are clamped to the display (shell `input`
+  rejects negatives) before the command is built.
+- **Jitter/delay (F4/F5 parity):** tap center offset ±jitterPx,
+  swipe duration randomized in [swipeMinMs, swipeMaxMs] when the
+  caller passes null — the SAME Hardening logic as the a11y path, so
+  the fingerprint story is identical (the shell sees plain pixels).
+- **Screen-off guard:** taps/swipes are dropped while the screen is
+  off (injected taps would hit the Keyguard) — same rule as S1.
+- **Animations:** while shell input is active the three scales
+  (`window/transition/animator_animation_scale`) are set to 0; the
+  PREVIOUS values are captured first (`settings get global`) and
+  restored on disable/stop (never a hard 1.0 clobber). `null`/
+  garbage reads fall back to the platform default 1.0.
+
+### S3 — Headless watchdog (core/watchdog_restart.py + WatchdogRestart.kt)
+
+The shell side (UserService, shell uid) survives OEM app-kills, so
+it can restart the bot after MagicOS kills the app process — the
+watchdog outlives the bot (REA §B.2 #3).
+
+- **Backoff:** exponential 1→2→4→8→16→32→60 s cap; the attempt
+  counter resets after a healthy run (service up ≥ 90 s), so
+  transient kills do not exhaust the budget.
+- **Bounded:** after MAX_RETRIES (5) failed starts the watchdog
+  notifies once ("watchdog gave up") and disarms — never an infinite
+  restart loop. State machine: armed → triggered → restarting →
+  failed (notify + disarm).
+- **Headless start:** `am start-foreground-service -n
+  com.sqcocbot.app/.CaptureService --es action HEADLESS` (fallback
+  `am start-service`). Headless = no MediaProjection extras → the
+  service runs S1 screencap + S2 shell input with zero consent. The
+  headless path requires Shizuku ready (screencap needs it); without
+  it the service posts the re-grant prompt (G1 #1 rule intact —
+  never promote FGS without a grant).
+
+### FGS-type decision for headless promotion (A14+ device experiment)
+
+Headless restart has NO MediaProjection grant, so the FGS type for
+the promotion must not require one. Decision (fgsTypeDecisionG4):
+**specialUse** when no grant is alive (no time cap; the app is
+sideloaded/F-Droid, so the Play justification form is irrelevant);
+**mediaProjection** only on the legal start path where a grant
+already exists. `dataSync` has the 6 h/24 h cap (worse); the
+`shortest`/phone-call types are wrong semantically.
+
+**Device experiment (Honor 200 Pro, MagicOS 8/9, Android 14/15) —
+run before S3 ships enabled:**
+
+1. **Which FGS type starts headlessly on A14+?** Test matrix:
+   - `mediaProjection` type WITHOUT a grant (expect: SecurityException
+     or silent demotion — the very thing we avoid).
+   - `specialUse` type, no grant (expected winner).
+   - `dataSync` type (6 h cap — measure how long it survives).
+   - plain `am start-service` + self-promote via `startForeground`.
+   Exact commands (adb shell, Shizuku NOT required for the probe):
+   ```
+   adb shell am start-foreground-service -n com.sqcocbot.app/.CaptureService \
+       --es action HEADLESS --ez headless true
+   adb shell am start-service -n com.sqcocbot.app/.CaptureService \
+       --es action HEADLESS --ez headless true
+   adb logcat -d | grep -iE "ForegroundServiceStartNotAllowed|SecurityException|sqcocbot"
+   adb shell dumpsys activity services com.sqcocbot.app | grep -iE "isForeground|fgsType"
+   ```
+   Record: which type the service survives as foreground, and the
+   exact exception (if any) per type.
+2. **SELinux read of the shell-written screencap file** (S1 data
+   path): can `untrusted_app` read `/data/local/tmp/sqcocbot_screencap.*`?
+   ```
+   adb shell run-as com.sqcocbot.app ls -la /data/local/tmp/ | grep sqcocbot
+   adb shell run-as com.sqcocbot.app cat /data/local/tmp/sqcocbot_screencap.raw > /dev/null; echo $?
+   ```
+   (0 = readable; the capture fallback chain covers a blocked read.)
+3. **screencap latency** at native resolution (1080p vs 1.5K), raw
+   vs PNG — decide the default format:
+   ```
+   adb shell "time screencap /data/local/tmp/x.raw"
+   adb shell "time screencap -p /data/local/tmp/x.png"
+   ```
+4. **MagicOS killing the Shizuku daemon itself** (expected: no — it
+   is a shell process, not an app): kill the bot, wait 2 min, check
+   `adb shell pidof com.sqcocbot.app` is empty while the UserService
+   still restarts it.
+5. **Exact sticky-crash exception** via logcat (confirms REA #1):
+   ```
+   adb logcat -d | grep -iE "ForegroundServiceStartNotAllowedException|SecurityException" | grep sqcocbot
+   ```
+
+### Compile proof (G4)
+
+`kotlinc` full tree vs android-34 `android.jar` + real Shizuku
+13.1.5 api/provider jars + phase-f2 AAR cp + OpenCV/ML Kit stubs +
+patched R.java (+6 g4_* string ids) → exit 0 (151 classes, new
+ShellInput / ShellWatchdog / WatchdogRestartKt / extended
+ShizukuScreencapService). Gradle/Actions remains the real build.

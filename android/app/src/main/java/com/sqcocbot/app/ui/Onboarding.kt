@@ -8,7 +8,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.sqcocbot.app.BotAccessibilityService
-import com.sqcocbot.app.Hardening
 import com.sqcocbot.app.R
 
 /**
@@ -39,16 +38,14 @@ class OnboardingFragment : BasePageFragment() {
         infoRes(R.string.tos_warn)
         infoRes(R.string.tos_accept)
 
-        // F4 (BLUEPRINT_V03 §8): battery-whitelist onboarding step.
-        // Honor/Xiaomi/Oppo/Vivo kill background apps aggressively;
-        // unrestricted battery + autostart allowed keeps the FGS alive.
-        section(R.string.batt_title)
-        infoRes(R.string.batt_desc)
-        val battOn = Hardening.isBatteryWhitelisted(ctx)
-        info(getString(if (battOn) R.string.batt_allowed else R.string.batt_missing))
-        button(R.string.batt_allow) {
-            Hardening.batteryWhitelistIntent(ctx)
-        }
+        // G2 (BLUEPRINT_V031 §2c, REA #2 HIGH): multi-step OEM
+        // keep-alive flow — DoZE + Honor App Launch + a11y monitor +
+        // autostart, each with an honest state (ok/missing/unknown)
+        // and a fix link. Replaces the old single "whitelisted" claim
+        // (DoZE-only false reassurance while MagicOS still kills).
+        section(R.string.oem_title)
+        infoRes(R.string.oem_desc)
+        OemSteps.render(ctx, currentParent() as android.widget.LinearLayout)
 
         // Accessibility.
         val a11yOn = BotAccessibilityService.isEnabled(ctx)

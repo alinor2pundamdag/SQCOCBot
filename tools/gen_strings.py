@@ -99,6 +99,19 @@ EXTRA_ENGLISH = {
     "batt_allow": "Allow unrestricted battery",
     "batt_allowed": "Battery: unrestricted (allowed)",
     "batt_missing": "Battery: restricted — the bot may be force-stopped",
+    # G2 OEM keep-alive flow (BLUEPRINT_V031 §2c, REA #2 HIGH).
+    "oem_title": "Keep the bot alive (OEM checks)",
+    "oem_desc": "This phone's background-kill settings, checked one by one. Every line says what was actually detected — no single \"whitelisted\" claim.",
+    "oem_launch_guide": "Open app-launch settings (guide)",
+    "oem_manual_guide": "Manual: Settings → Apps → SQCOCBot → App launch → Manage automatically OFF, then allow Auto-launch, Secondary launch and Run in background. Also lock SQCOCBot in the recent-apps list.",
+    "oem_a11y_dead": "Accessibility service is OFF — bot taps are dead until it is re-enabled.",
+    "oem_a11y_fix": "Open accessibility settings",
+    "oem_a11y_ok": "Accessibility service is on — taps work.",
+    "oem_all_ok": "All background-kill checks pass. The bot should survive OEM cleanup.",
+    "oem_partial": "Only part is allowed — the phone may still kill the bot mid-run. Fix the missing checks above.",
+    "oem_unavailable": "This phone does not expose the app-launch setting to apps — use the manual guide to be sure.",
+    "oem_refresh": "Re-check now",
+    "oem_checked": "Last check: %s",
     "needs_you": "Needs you",
     "hard_jitter": "Tap jitter (px, 0 = off)",
     "hard_swipe_min": "Swipe duration min (ms)",
@@ -122,6 +135,12 @@ EXTRA_ENGLISH = {
     "rw_graves_d": "Clears them for their free loot (no builder, no cost)",
     "uq_autopick_wait": "Auto pick · waits for a free slot",
     "uq_fill_next": "Auto picks · used when nothing on your list can start",
+    "g4_wd_title": "Restart watchdog (Shizuku)",
+    "g4_wd_desc": "When Shizuku is connected, the bot restarts itself after the phone kills it. Stops after 5 failed tries and tells you — no infinite loop.",
+    "g4_wd_failed": "The bot could not restart after being killed — Shizuku may be off. Open Shizuku, tap Start, then start the bot again.",
+    "g4_input_title": "Input method",
+    "g4_input_desc": "Auto: shell input when Shizuku is ready (keeps tapping even when the phone turns accessibility off), otherwise accessibility. Input: always shell when possible. Accessibility: never use shell input.",
+    "g4_anim_note": "While shell input runs, the three animation scales are set to 0 and restored to your previous values when it stops.",
 }
 
 

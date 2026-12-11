@@ -176,6 +176,9 @@ def _kt(name: str) -> str:
 
 def test_kotlin_capture_service_wires_loop():
     src = _kt("CaptureService.kt")
+    # "IShellScreencap.Stub" is the AIDL-generated binder base (G3 S1),
+    # not placeholder code — strip it before the no-stub guard.
+    src = src.replace("IShellScreencap.Stub", "")
     assert "TODO" not in src and "stub" not in src.lower()
     assert "TemplateLoader" in src and "loadAll" in src
     assert "BotLoop(" in src and "runLoop" in src
