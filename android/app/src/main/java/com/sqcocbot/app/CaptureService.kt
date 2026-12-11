@@ -61,7 +61,7 @@ class CaptureService : Service() {
     }
 
     private fun startCapture() {
-        val metrics = DisplayMetrics().also { windowManager.defaultDisplay.getMetrics(it) }
+        val metrics = resources.displayMetrics
         val w = metrics.widthPixels
         val h = metrics.heightPixels
         val dpi = metrics.densityDpi
