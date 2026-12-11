@@ -72,6 +72,11 @@ android {
             )
         }
     }
+    // AGP 8+ no longer compiles AIDL automatically — opt in explicitly
+    // (IShellScreencap.aidl, G3/G4 Shizuku binder).
+    buildFeatures {
+        aidl = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
