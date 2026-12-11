@@ -10,7 +10,9 @@ plugins {
 // from env vars (GitHub Actions secrets). NEVER hardcode passwords
 // here; the properties file and keystore are gitignored.
 val keystoreProps = Properties().apply {
-    val f = rootProject.file("keystore/keystore.properties")
+    // rootProject is android/ (settings.gradle.kts lives there); the
+    // keystore dir is at repo root, one level up.
+    val f = rootProject.file("../keystore/keystore.properties")
     if (f.isFile) f.inputStream().use { load(it) }
 }
 fun signingValue(prop: String, env: String): String? =
@@ -51,7 +53,13 @@ android {
             // Signed with the permanent release key when configured
             // (local keystore.properties or CI env); falls back to the
             // debug key when absent so dev builds still work.
-            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            } else {
+                // Never silent: a "release" APK signed with the debug
+                // key cannot be updated by the permanent-key build.
+                logger.warn("WARNING: release signing NOT configured (no keystore.properties/env) — release build will be DEBUG-signed and cannot update the permanent-key app. See docs/BUILD.md.")
+            }
             // Minify/shrink stay OFF deliberately: the bot resolves
             // template/step names by reflection and string keys at
             // runtime (settings gates, template names, attack-plan

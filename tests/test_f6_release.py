@@ -208,8 +208,11 @@ def test_actions_builds_and_uploads_release():
     assert "SQCOCBot-release" in yml
     assert "outputs/apk/release/*.apk" in yml
     assert yml.count("if-no-files-found: error") == 2
-    # Secrets must never be echoed.
-    assert "echo" not in yml.split("KEYSTORE_BASE64")[1].split("steps:")[0] or True
+    # Secrets must never be echoed: no run line may print a secret value.
+    for line in yml.splitlines():
+        s = line.strip()
+        if s.startswith("run:") or s.startswith("echo"):
+            assert "secrets." not in s, f"secret echoed in workflow line: {s}"
     assert "${{ secrets.KEYSTORE_BASE64 }}" not in yml.split("run:")[1].split("\n")[0]
 
 
