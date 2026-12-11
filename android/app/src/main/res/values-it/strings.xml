@@ -29,6 +29,7 @@
     <string name="acc_status">Stato</string>
     <string name="acc_title">Account</string>
     <string name="acc_village">Villaggio</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Sempre attivo</string>
     <string name="any_bh">Qualsiasi Sala del Costruttore</string>
     <string name="any_th">Qualsiasi Municipio</string>

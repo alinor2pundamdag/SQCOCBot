@@ -29,6 +29,7 @@
     <string name="acc_status">สถานะ</string>
     <string name="acc_title">บัญชี</string>
     <string name="acc_village">หมู่บ้าน</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">เปิดตลอด</string>
     <string name="any_bh">Builder Hall ใดก็ได้</string>
     <string name="any_th">Town Hall ใดก็ได้</string>

@@ -29,6 +29,7 @@
     <string name="acc_status">Estado</string>
     <string name="acc_title">Cuentas</string>
     <string name="acc_village">Pueblo</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Siempre encendido</string>
     <string name="any_bh">Cualquier Sala de Constructores</string>
     <string name="any_th">Cualquier Ayuntamiento</string>

@@ -65,6 +65,7 @@ def english_table() -> dict[str, str]:
 # are not in the checklist section 2 table (see PARITY_EXCEPTIONS.md).
 EXTRA_ENGLISH = {
     "app_name": "SQCOCBot",
+    "accessibility_service_description": "SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.",
     "_note": "Bot settings note",
     "bbw_nonstop": "Builder Base non-stop",
     "bbw_nonstop_d": "Plays only the Builder Base, non-stop: everything else waits and errors never stop it. Ideal for Clan Games: returns to the village only to pick the next challenge and goes straight back.",

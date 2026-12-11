@@ -29,6 +29,7 @@
     <string name="acc_status">状态</string>
     <string name="acc_title">账号</string>
     <string name="acc_village">村庄</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">始终开启</string>
     <string name="any_bh">任意建筑大师大本营</string>
     <string name="any_th">任意大本营</string>

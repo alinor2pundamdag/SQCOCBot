@@ -29,6 +29,7 @@
     <string name="acc_status">स्थिति</string>
     <string name="acc_title">अकाउंट</string>
     <string name="acc_village">विलेज</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">हमेशा चालू</string>
     <string name="any_bh">कोई भी बिल्डर हॉल</string>
     <string name="any_th">कोई भी टाउन हॉल</string>

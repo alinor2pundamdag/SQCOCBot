@@ -29,6 +29,7 @@
     <string name="acc_status">Stan</string>
     <string name="acc_title">Konta</string>
     <string name="acc_village">Wioska</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Zawsze włączone</string>
     <string name="any_bh">Dowolny Ratusz Budowniczego</string>
     <string name="any_th">Dowolny Ratusz</string>

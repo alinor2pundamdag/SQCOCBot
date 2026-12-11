@@ -29,6 +29,7 @@
     <string name="acc_status">Status</string>
     <string name="acc_title">Konten</string>
     <string name="acc_village">Dorf</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Immer an</string>
     <string name="any_bh">Jede Builder-Halle</string>
     <string name="any_th">Jede Rathaus</string>

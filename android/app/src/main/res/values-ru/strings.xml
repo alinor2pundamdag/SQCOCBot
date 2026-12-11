@@ -29,6 +29,7 @@
     <string name="acc_status">Статус</string>
     <string name="acc_title">Аккаунты</string>
     <string name="acc_village">Деревня</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Всегда вкл.</string>
     <string name="any_bh">Любой дом строителя</string>
     <string name="any_th">Любая ратуша</string>

@@ -29,6 +29,7 @@
     <string name="acc_status">Status</string>
     <string name="acc_title">Contas</string>
     <string name="acc_village">Aldeia</string>
+    <string name="accessibility_service_description">SQCOCBot accessibility service: taps and swipes on screen to run your automation settings. No data leaves your device.</string>
     <string name="always_on">Sempre ligado</string>
     <string name="any_bh">Qualquer Hall de Construtor</string>
     <string name="any_th">Qualquer Prefeitura</string>
