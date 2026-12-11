@@ -62,31 +62,34 @@
         <item name="android:textColor">?attr/sqText</item>
     </style>
 
-    <style name="Widget.SQCOCBot.Card">
+    <!-- Base style: AAPT treats dotted names as implicit children of Widget.SQCOCBot -->
+    <style name="Widget.SQCOCBot" parent="android:Widget" />
+
+    <style name="Widget.SQCOCBot.Card" parent="Widget.SQCOCBot">
         <item name="android:background">@drawable/bg_card</item>
         <item name="android:padding">12dp</item>
     </style>
-    <style name="Widget.SQCOCBot.Card.Ok">
+    <style name="Widget.SQCOCBot.Card.Ok" parent="Widget.SQCOCBot.Card">
         <item name="android:background">@drawable/bg_card_ok</item>
         <item name="android:padding">12dp</item>
     </style>
-    <style name="Widget.SQCOCBot.Card.Warn">
+    <style name="Widget.SQCOCBot.Card.Warn" parent="Widget.SQCOCBot.Card">
         <item name="android:background">@drawable/bg_card_warn</item>
         <item name="android:padding">12dp</item>
     </style>
-    <style name="Widget.SQCOCBot.Card.Bad">
+    <style name="Widget.SQCOCBot.Card.Bad" parent="Widget.SQCOCBot.Card">
         <item name="android:background">@drawable/bg_card_bad</item>
         <item name="android:padding">12dp</item>
     </style>
-    <style name="Widget.SQCOCBot.Card.Accent">
+    <style name="Widget.SQCOCBot.Card.Accent" parent="Widget.SQCOCBot.Card">
         <item name="android:background">@drawable/bg_card_accent</item>
         <item name="android:padding">12dp</item>
     </style>
-    <style name="Widget.SQCOCBot.Inset">
+    <style name="Widget.SQCOCBot.Inset" parent="Widget.SQCOCBot">
         <item name="android:background">@drawable/bg_inset</item>
         <item name="android:padding">8dp</item>
     </style>
-    <style name="Widget.SQCOCBot.Badge">
+    <style name="Widget.SQCOCBot.Badge" parent="Widget.SQCOCBot">
         <item name="android:paddingLeft">8dp</item>
         <item name="android:paddingRight">8dp</item>
         <item name="android:paddingTop">2dp</item>
@@ -112,7 +115,7 @@
         <item name="android:background">@drawable/bg_badge_accent</item>
         <item name="android:textColor">?attr/sqAccent2</item>
     </style>
-    <style name="Widget.SQCOCBot.Chip">
+    <style name="Widget.SQCOCBot.Chip" parent="Widget.SQCOCBot">
         <item name="android:background">@drawable/bg_chip</item>
         <item name="android:paddingLeft">10dp</item>
         <item name="android:paddingRight">10dp</item>
@@ -159,7 +162,7 @@
         <item name="android:paddingTop">7dp</item>
         <item name="android:paddingBottom">7dp</item>
     </style>
-    <style name="Widget.SQCOCBot.SegFrame">
+    <style name="Widget.SQCOCBot.SegFrame" parent="Widget.SQCOCBot">
         <item name="android:background">@drawable/bg_seg_frame</item>
         <item name="android:padding">4dp</item>
     </style>
@@ -178,7 +181,7 @@
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">?attr/sqText</item>
     </style>
-    <style name="Widget.SQCOCBot.Toast">
+    <style name="Widget.SQCOCBot.Toast" parent="Widget.SQCOCBot">
         <item name="android:background">@drawable/bg_toast</item>
         <item name="android:textColor">?attr/sqText</item>
         <item name="android:fontFamily">@font/nunito_family</item>
@@ -199,7 +202,7 @@
         <item name="android:paddingTop">6dp</item>
         <item name="android:paddingBottom">6dp</item>
     </style>
-    <style name="Widget.SQCOCBot.StatTile">
+    <style name="Widget.SQCOCBot.StatTile" parent="Widget.SQCOCBot">
         <item name="android:background">@drawable/bg_stat_tile</item>
         <item name="android:padding">12dp</item>
     </style>
@@ -208,7 +211,7 @@
         <item name="android:minHeight">11dp</item>
         <item name="android:maxHeight">11dp</item>
     </style>
-    <style name="Widget.SQCOCBot.TopBar">
+    <style name="Widget.SQCOCBot.TopBar" parent="Widget.SQCOCBot">
         <item name="android:background">@drawable/bg_topbar</item>
         <item name="android:paddingLeft">12dp</item>
         <item name="android:paddingRight">12dp</item>
