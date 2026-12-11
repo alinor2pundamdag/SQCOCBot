@@ -129,7 +129,8 @@ object Calibration {
             val out = mutableMapOf<String, PackEntry>()
             for (i in 0 until arr.length()) {
                 val e = arr.optJSONObject(i) ?: continue
-                val name = e.optString("name").ifEmpty { continue }
+                val name = e.optString("name")
+                if (name.isEmpty()) continue
                 out[name] = PackEntry(
                     name = name,
                     file = e.optString("file"),
