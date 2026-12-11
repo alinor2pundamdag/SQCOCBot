@@ -1,0 +1,322 @@
+{
+"hv": [
+{
+"name": "Unranked",
+"img": "hv_00.webp"
+},
+{
+"name": "Skeleton League 1",
+"img": "hv_01.webp"
+},
+{
+"name": "Skeleton League 2",
+"img": "hv_02.webp"
+},
+{
+"name": "Skeleton League 3",
+"img": "hv_03.webp"
+},
+{
+"name": "Barbarian League 4",
+"img": "hv_04.webp"
+},
+{
+"name": "Barbarian League 5",
+"img": "hv_05.webp"
+},
+{
+"name": "Barbarian League 6",
+"img": "hv_06.webp"
+},
+{
+"name": "Archer League 7",
+"img": "hv_07.webp"
+},
+{
+"name": "Archer League 8",
+"img": "hv_08.webp"
+},
+{
+"name": "Archer League 9",
+"img": "hv_09.webp"
+},
+{
+"name": "Wizard League 10",
+"img": "hv_10.webp"
+},
+{
+"name": "Wizard League 11",
+"img": "hv_11.webp"
+},
+{
+"name": "Wizard League 12",
+"img": "hv_12.webp"
+},
+{
+"name": "Valkyrie League 13",
+"img": "hv_13.webp"
+},
+{
+"name": "Valkyrie League 14",
+"img": "hv_14.webp"
+},
+{
+"name": "Valkyrie League 15",
+"img": "hv_15.webp"
+},
+{
+"name": "Witch League 16",
+"img": "hv_16.webp"
+},
+{
+"name": "Witch League 17",
+"img": "hv_17.webp"
+},
+{
+"name": "Witch League 18",
+"img": "hv_18.webp"
+},
+{
+"name": "Golem League 19",
+"img": "hv_19.webp"
+},
+{
+"name": "Golem League 20",
+"img": "hv_20.webp"
+},
+{
+"name": "Golem League 21",
+"img": "hv_21.webp"
+},
+{
+"name": "P.E.K.K.A League 22",
+"img": "hv_22.webp"
+},
+{
+"name": "P.E.K.K.A League 23",
+"img": "hv_23.webp"
+},
+{
+"name": "P.E.K.K.A League 24",
+"img": "hv_24.webp"
+},
+{
+"name": "Titan League 25",
+"img": "hv_25.webp"
+},
+{
+"name": "Titan League 26",
+"img": "hv_26.webp"
+},
+{
+"name": "Titan League 27",
+"img": "hv_27.webp"
+},
+{
+"name": "Dragon League 28",
+"img": "hv_28.webp"
+},
+{
+"name": "Dragon League 29",
+"img": "hv_29.webp"
+},
+{
+"name": "Dragon League 30",
+"img": "hv_30.webp"
+},
+{
+"name": "Electro League 31",
+"img": "hv_31.webp"
+},
+{
+"name": "Electro League 32",
+"img": "hv_32.webp"
+},
+{
+"name": "Electro League 33",
+"img": "hv_33.webp"
+},
+{
+"name": "Legend League III",
+"img": "hv_34.webp"
+},
+{
+"name": "Legend League II",
+"img": "hv_35.webp"
+},
+{
+"name": "Legend League I",
+"img": "hv_36.webp"
+}
+],
+"bb": [
+{
+"name": "Wood League V",
+"img": "bb_00.webp"
+},
+{
+"name": "Wood League IV",
+"img": "bb_01.webp"
+},
+{
+"name": "Wood League III",
+"img": "bb_02.webp"
+},
+{
+"name": "Wood League II",
+"img": "bb_03.webp"
+},
+{
+"name": "Wood League I",
+"img": "bb_04.webp"
+},
+{
+"name": "Clay League V",
+"img": "bb_05.webp"
+},
+{
+"name": "Clay League IV",
+"img": "bb_06.webp"
+},
+{
+"name": "Clay League III",
+"img": "bb_07.webp"
+},
+{
+"name": "Clay League II",
+"img": "bb_08.webp"
+},
+{
+"name": "Clay League I",
+"img": "bb_09.webp"
+},
+{
+"name": "Stone League V",
+"img": "bb_10.webp"
+},
+{
+"name": "Stone League IV",
+"img": "bb_11.webp"
+},
+{
+"name": "Stone League III",
+"img": "bb_12.webp"
+},
+{
+"name": "Stone League II",
+"img": "bb_13.webp"
+},
+{
+"name": "Stone League I",
+"img": "bb_14.webp"
+},
+{
+"name": "Copper League V",
+"img": "bb_15.webp"
+},
+{
+"name": "Copper League IV",
+"img": "bb_16.webp"
+},
+{
+"name": "Copper League III",
+"img": "bb_17.webp"
+},
+{
+"name": "Copper League II",
+"img": "bb_18.webp"
+},
+{
+"name": "Copper League I",
+"img": "bb_19.webp"
+},
+{
+"name": "Brass League III",
+"img": "bb_20.webp"
+},
+{
+"name": "Brass League II",
+"img": "bb_21.webp"
+},
+{
+"name": "Brass League I",
+"img": "bb_22.webp"
+},
+{
+"name": "Iron League III",
+"img": "bb_23.webp"
+},
+{
+"name": "Iron League II",
+"img": "bb_24.webp"
+},
+{
+"name": "Iron League I",
+"img": "bb_25.webp"
+},
+{
+"name": "Steel League III",
+"img": "bb_26.webp"
+},
+{
+"name": "Steel League II",
+"img": "bb_27.webp"
+},
+{
+"name": "Steel League I",
+"img": "bb_28.webp"
+},
+{
+"name": "Titanium League III",
+"img": "bb_29.webp"
+},
+{
+"name": "Titanium League II",
+"img": "bb_30.webp"
+},
+{
+"name": "Titanium League I",
+"img": "bb_31.webp"
+},
+{
+"name": "Platinum League III",
+"img": "bb_32.webp"
+},
+{
+"name": "Platinum League II",
+"img": "bb_33.webp"
+},
+{
+"name": "Platinum League I",
+"img": "bb_34.webp"
+},
+{
+"name": "Emerald League III",
+"img": "bb_35.webp"
+},
+{
+"name": "Emerald League II",
+"img": "bb_36.webp"
+},
+{
+"name": "Emerald League I",
+"img": "bb_37.webp"
+},
+{
+"name": "Ruby League III",
+"img": "bb_38.webp"
+},
+{
+"name": "Ruby League II",
+"img": "bb_39.webp"
+},
+{
+"name": "Ruby League I",
+"img": "bb_40.webp"
+},
+{
+"name": "Diamond League",
+"img": "bb_41.webp"
+}
+]
+}

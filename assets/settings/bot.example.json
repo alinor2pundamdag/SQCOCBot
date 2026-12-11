@@ -1,0 +1,50 @@
+{
+ "_note": "Copy to settings/bot.json to change the real bot turn (orchestrator/steps.py). Read again at every step. Spending steps are off until turned on here.",
+ "watchdog": {
+  "restart_after_crash": true
+ },
+ "collect": {
+  "on": true
+ },
+ "snacks": {
+  "on": false,
+  "settings": {
+   "snacks": {
+    "Builder Bite": true,
+    "Lab Licorice": true
+   }
+  }
+ },
+ "request": {
+  "on": false,
+  "settings": {
+   "army": {
+    "troops": {
+     "Dragon": 1,
+     "Balloon": 2
+    },
+    "spells": {
+     "Freeze": 1
+    },
+    "siege": {
+     "Log Launcher": 1
+    }
+   }
+  }
+ },
+ "donate": {
+  "on": false,
+  "reserve": 0,
+  "order": "bottom_first",
+  "max_taps": 120,
+  "gem_donations": false
+ },
+ "upgrades": {
+  "on": false,
+  "settings": {
+   "max_per_run": 3
+  },
+  "helper_hut": false,
+  "helper_settings": {}
+ }
+}

@@ -1,0 +1,5 @@
+# Termux: numpy/Pillow/pytest via pip (or pkg). OpenCV optional (matcher falls back).
+numpy
+Pillow
+pytest
+# opencv-python-headless  # optional acceleration where wheels exist

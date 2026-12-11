@@ -1,0 +1,3271 @@
+{
+ "source": "clan_games_tasks.csv + the game texts",
+ "types": [
+  "ClearObstacles",
+  "DeploySuperTroopHousingSpace",
+  "DestroyBuilderBuildings",
+  "DestroyBuilderWalls",
+  "DestroyBuilding",
+  "DestroyHomeBuildings",
+  "DestroyHomeWalls",
+  "DonateSpellCapacity",
+  "DonateTroopCapacity",
+  "GetBuilderBattleDestruction",
+  "GetBuilderBattleStars",
+  "GetBuilderStarsUnderTimeLimit",
+  "GetHeroLevelKills",
+  "GetHeroProgressionStarsWithEquipment",
+  "GetHeroProgressionStarsWithHero",
+  "GetHomeBattleDestruction",
+  "GetHomeBattleStars",
+  "GetHomeBattleStarsNoHeroes",
+  "GetHomeBattleStarsNoSpells",
+  "GetHomeBattleStarsVersusHigherTownHall",
+  "GetHomeBattleStarsVersusTownHall",
+  "GetHomeStarsUnderTimeLimit",
+  "LootResources",
+  "WinBattlesUsingEquipment",
+  "WinBattlesUsingHero",
+  "WinBattlesUsingSpell",
+  "WinBattlesUsingTroop",
+  "WinHomeBattles",
+  "WinHomeBattles3Stars"
+ ],
+ "lists": [
+  {
+   "id": "stars",
+   "name": "Stars and destruction",
+   "icon": "i-star",
+   "on": true,
+   "step": "Home attacks",
+   "items": [
+    {
+     "key": "GET_HOMEBATTLESTARS",
+     "name": "Star Collector",
+     "desc": "Collect a total of <num>x Stars from Multiplayer Battles.",
+     "type": "GetHomeBattleStars",
+     "target": null,
+     "img": "clan_games/Home_Collect_Stars_Icon.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       3
+      ],
+      [
+       400,
+       480,
+       6
+      ],
+      [
+       800,
+       1440,
+       10
+      ]
+     ],
+     "top": 800,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_MV_BUILDINGS",
+     "name": "Building Breakdown",
+     "desc": "Destroy <num>x Buildings in Multiplayer Battles.",
+     "type": "DestroyHomeBuildings",
+     "target": null,
+     "img": "clan_games/Home_Destroy_Buidings_Icon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       75
+      ],
+      [
+       300,
+       480,
+       150
+      ],
+      [
+       600,
+       1440,
+       300
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "GET_HOMEBATTLEDESTRUCTION",
+     "name": "Lord of Destruction",
+     "desc": "Gather a total of <num>% destruction from Multiplayer Battles.",
+     "type": "GetHomeBattleDestruction",
+     "target": null,
+     "img": "clan_games/Home_Get_Desturction_Icon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       80
+      ],
+      [
+       300,
+       480,
+       150
+      ],
+      [
+       600,
+       1440,
+       300
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "GET_LEVELKILLS_VS_ROYALCHAMPION",
+     "name": "Champion Level Hunter",
+     "desc": "Knock out <num> levels worth of Royal Champion in Multiplayer Battles.",
+     "type": "GetHeroLevelKills",
+     "target": "Royal Champion",
+     "note": "Any attack counts: the levels of the enemy heroes your army knocks out.",
+     "img": "units/royal-champion.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       5
+      ],
+      [
+       250,
+       480,
+       15
+      ],
+      [
+       400,
+       1440,
+       45
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_th": 13
+    },
+    {
+     "key": "GET_LEVELKILLS_VS_ALLHEROES",
+     "name": "Hero Level Hunter",
+     "desc": "Knock out <num> levels worth of Heroes in Multiplayer Battles.",
+     "type": "GetHeroLevelKills",
+     "target": null,
+     "note": "Any attack counts: the levels of the enemy heroes your army knocks out.",
+     "img": "units/barbarian-king.webp",
+     "sizes": [
+      [
+       200,
+       480,
+       100
+      ],
+      [
+       400,
+       1440,
+       250
+      ]
+     ],
+     "top": 400,
+     "quick": 480,
+     "min_th": 7
+    },
+    {
+     "key": "GET_LEVELKILLS_VS_BARBARIANKING",
+     "name": "King Level Hunter",
+     "desc": "Knock out <num> levels worth of Barbarian King in Multiplayer Battles.",
+     "type": "GetHeroLevelKills",
+     "target": "Barbarian King",
+     "note": "Any attack counts: the levels of the enemy heroes your army knocks out.",
+     "img": "units/barbarian-king.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       10
+      ],
+      [
+       250,
+       480,
+       50
+      ],
+      [
+       400,
+       1440,
+       120
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "GET_LEVELKILLS_VS_ARCHERQUEEN",
+     "name": "Queen Level Hunter",
+     "desc": "Knock out <num> levels worth of Archer Queen in Multiplayer Battles.",
+     "type": "GetHeroLevelKills",
+     "target": "Archer Queen",
+     "note": "Any attack counts: the levels of the enemy heroes your army knocks out.",
+     "img": "units/archer-queen.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       10
+      ],
+      [
+       250,
+       480,
+       50
+      ],
+      [
+       400,
+       1440,
+       120
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "GET_LEVELKILLS_VS_GRANDWARDEN",
+     "name": "Warden Level Hunter",
+     "desc": "Knock out <num> levels worth of Grand Warden in Multiplayer Battles.",
+     "type": "GetHeroLevelKills",
+     "target": "Grand Warden",
+     "note": "Any attack counts: the levels of the enemy heroes your army knocks out.",
+     "img": "units/grand-warden.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       10
+      ],
+      [
+       250,
+       480,
+       30
+      ],
+      [
+       400,
+       1440,
+       90
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_th": 11
+    },
+    {
+     "key": "SPEEDY_STARS_MV",
+     "name": "Speedy Stars",
+     "desc": "Collect <num>x Stars from Multiplayer Battles. Only Stars earned in the first <num> seconds count.",
+     "type": "GetHomeStarsUnderTimeLimit",
+     "target": null,
+     "note": "Any attack: only the stars of its first 60 seconds count (fast attacks do this best).",
+     "img": "clan_games/Home_Collect_Stars_Icon.webp",
+     "sizes": [
+      [
+       350,
+       480,
+       3
+      ]
+     ],
+     "top": 350,
+     "quick": 480
+    }
+   ]
+  },
+  {
+   "id": "destroy",
+   "name": "Destroy buildings",
+   "icon": "i-bomb",
+   "on": true,
+   "step": "Home attacks",
+   "items": [
+    {
+     "key": "DESTROY_INFERNOTOWERS",
+     "name": "Destroy Inferno Towers",
+     "desc": "Destroy <num>x Inferno Tower in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Inferno Tower",
+     "img": "buildings/hv_inferno_tower.webp",
+     "sizes": [
+      [
+       250,
+       180,
+       3
+      ],
+      [
+       500,
+       480,
+       6
+      ],
+      [
+       1000,
+       1440,
+       12
+      ]
+     ],
+     "top": 1000,
+     "quick": 180,
+     "min_th": 10
+    },
+    {
+     "key": "DESTROY_CLANCASTLES",
+     "name": "Clan Castle Charge",
+     "desc": "Destroy <num>x Clan Castle in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Clan Castle",
+     "img": "buildings/clan_castle.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ],
+      [
+       400,
+       480,
+       2
+      ],
+      [
+       800,
+       1440,
+       4
+      ]
+     ],
+     "top": 800,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_DARKELIXIRSTORAGES",
+     "name": "Dark Elixir Storage Raid",
+     "desc": "Destroy <num>x Dark Elixir Storage in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Dark Elixir Storage",
+     "img": "buildings/hv_dark_elixir_storage.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ],
+      [
+       400,
+       480,
+       2
+      ],
+      [
+       800,
+       1440,
+       4
+      ]
+     ],
+     "top": 800,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "DESTROY_EAGLEARTILLERY",
+     "name": "Eagle Artillery Elimination",
+     "desc": "Destroy <num>x Eagle Artillery in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Eagle Artillery",
+     "img": "buildings/hv_eagle_artillery.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ],
+      [
+       400,
+       480,
+       2
+      ],
+      [
+       800,
+       1440,
+       4
+      ]
+     ],
+     "top": 800,
+     "quick": 180,
+     "min_th": 11
+    },
+    {
+     "key": "DESTROY_SCATTERSHOTS",
+     "name": "Scatter Blaster",
+     "desc": "Destroy <num>x Scattershots in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Scattershot",
+     "img": "buildings/hv_scattershot.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       2
+      ],
+      [
+       400,
+       480,
+       4
+      ],
+      [
+       800,
+       1440,
+       8
+      ]
+     ],
+     "top": 800,
+     "quick": 180,
+     "min_th": 13
+    },
+    {
+     "key": "DESTROY_ARCHERTOWERS",
+     "name": "Archer Tower Assault",
+     "desc": "Destroy <num>x Archer Tower in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Archer Tower",
+     "img": "buildings/hv_archer_tower.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       5
+      ],
+      [
+       300,
+       480,
+       10
+      ],
+      [
+       600,
+       1440,
+       20
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_BUILDERSHUTS",
+     "name": "Builder Basher",
+     "desc": "Destroy <num>x Builder's Huts in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Builders Hut",
+     "img": "buildings/hv_builders_hut.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       7
+      ],
+      [
+       600,
+       1440,
+       15
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_CANNONS",
+     "name": "Cannon Carnage",
+     "desc": "Destroy <num>x Cannon in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Cannon",
+     "img": "buildings/hv_cannon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       5
+      ],
+      [
+       300,
+       480,
+       10
+      ],
+      [
+       600,
+       1440,
+       20
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_DARKELIXIRPUMPS",
+     "name": "Dark Elixir Plumbers",
+     "desc": "Destroy <num>x Dark Elixir Drill in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Dark Elixir Drill",
+     "img": "buildings/hv_dark_elixir_drill.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       6
+      ],
+      [
+       600,
+       1440,
+       12
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "DESTROY_DARKSPELLFACTORIES",
+     "name": "Dark Spell Factory Sabotage",
+     "desc": "Destroy <num>x Dark Spell Factory in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Dark Spell Factory",
+     "img": "buildings/hv_dark_spell_factory.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       300,
+       480,
+       2
+      ],
+      [
+       600,
+       1440,
+       4
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_th": 8
+    },
+    {
+     "key": "DESTROY_AIRDEFENSES",
+     "name": "Destroy Air Defenses",
+     "desc": "Destroy <num>x Air Defense in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Air Defense",
+     "img": "buildings/hv_air_defense.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       7
+      ],
+      [
+       600,
+       1440,
+       15
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_AIRSWEEPERS",
+     "name": "Destroy Air Sweepers",
+     "desc": "Destroy <num>x Air Sweeper in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Air Sweeper",
+     "img": "buildings/hv_air_sweeper.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       2
+      ],
+      [
+       300,
+       480,
+       4
+      ],
+      [
+       600,
+       1440,
+       8
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_BOMBTOWERS",
+     "name": "Destroy Bomb Towers",
+     "desc": "Destroy <num>x Bomb Tower in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Bomb Tower",
+     "img": "buildings/hv_bomb_tower.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       2
+      ],
+      [
+       300,
+       480,
+       4
+      ],
+      [
+       600,
+       1440,
+       8
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_th": 8
+    },
+    {
+     "key": "DESTROY_TESLATOWERS",
+     "name": "Destroy Tesla Towers",
+     "desc": "Destroy <num>x Hidden Tesla in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Hidden Tesla",
+     "img": "buildings/hv_hidden_tesla.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       6
+      ],
+      [
+       600,
+       1440,
+       12
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "DESTROY_XBOWS",
+     "name": "Destroy X-Bows",
+     "desc": "Destroy <num>x X-Bow in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "X-Bow",
+     "img": "buildings/hv_x_bow.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       6
+      ],
+      [
+       600,
+       1440,
+       12
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "DESTROY_ELIXIRPUMPS",
+     "name": "Elixir Pump Elimination",
+     "desc": "Destroy <num>x Elixir Collector in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Elixir Collector",
+     "img": "buildings/hv_elixir_collector.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       5
+      ],
+      [
+       300,
+       480,
+       10
+      ],
+      [
+       600,
+       1440,
+       20
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_ELIXIRSTORAGES",
+     "name": "Elixir Storage Raid",
+     "desc": "Destroy <num>x Elixir Storage in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Elixir Storage",
+     "img": "buildings/hv_elixir_storage.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       6
+      ],
+      [
+       600,
+       1440,
+       12
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_GOLDMINES",
+     "name": "Gold Mine Mayhem",
+     "desc": "Destroy <num>x Gold Mine in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Gold Mine",
+     "img": "buildings/hv_gold_mine.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       5
+      ],
+      [
+       300,
+       480,
+       10
+      ],
+      [
+       600,
+       1440,
+       20
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_GOLDSTORAGES",
+     "name": "Gold Storage Raid",
+     "desc": "Destroy <num>x Gold Storage in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Gold Storage",
+     "img": "buildings/hv_gold_storage.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       6
+      ],
+      [
+       600,
+       1440,
+       12
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_LABORATORIES",
+     "name": "Laboratory Strike",
+     "desc": "Destroy <num>x Laboratory in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Laboratory",
+     "img": "buildings/hv_laboratory.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       300,
+       480,
+       2
+      ],
+      [
+       600,
+       1440,
+       4
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_MORTARS",
+     "name": "Mortar Mauling",
+     "desc": "Destroy <num>x Mortar in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Mortar",
+     "img": "buildings/hv_mortar.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       4
+      ],
+      [
+       300,
+       480,
+       8
+      ],
+      [
+       600,
+       1440,
+       15
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_SPELLFACTORIES",
+     "name": "Spell Factory Sabotage",
+     "desc": "Destroy <num>x Spell Factory in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Spell Factory",
+     "img": "buildings/hv_spell_factory.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       300,
+       480,
+       2
+      ],
+      [
+       600,
+       1440,
+       4
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_ARMYCAMPS",
+     "name": "Unhappy Camper",
+     "desc": "Destroy <num>x Army Camps in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Army Camp",
+     "img": "buildings/hv_army_camp.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       4
+      ],
+      [
+       300,
+       480,
+       8
+      ],
+      [
+       600,
+       1440,
+       16
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    },
+    {
+     "key": "DESTROY_WIZARDTOWERS",
+     "name": "Wizard Tower Warfare",
+     "desc": "Destroy <num>x Wizard Tower in Multiplayer Battles.",
+     "type": "DestroyBuilding",
+     "target": "Wizard Tower",
+     "img": "buildings/hv_wizard_tower.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       3
+      ],
+      [
+       300,
+       480,
+       6
+      ],
+      [
+       600,
+       1440,
+       12
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    }
+   ]
+  },
+  {
+   "id": "loot",
+   "name": "Loot",
+   "icon": "i-cart",
+   "on": true,
+   "step": "Home attacks",
+   "items": [
+    {
+     "key": "BEAT_DARKELIXIRTARGET",
+     "name": "Dark Elixir Challenge",
+     "desc": "Loot at least <num> Dark Elixir from a single Multiplayer Battle.",
+     "type": "LootResources",
+     "target": "DarkElixir",
+     "note": "Counts only a battle that loots this much on its own.",
+     "img": "clan_games/Home_Get_DarkElixirtarget.webp",
+     "sizes": [
+      [
+       150,
+       480,
+       2000
+      ],
+      [
+       300,
+       1440,
+       5000
+      ]
+     ],
+     "top": 300,
+     "quick": 480,
+     "min_th": 7
+    },
+    {
+     "key": "LOOT_DARKELIXIR",
+     "name": "Dark Elixir Heist",
+     "desc": "Loot <num> total Dark Elixir from Multiplayer Battles.",
+     "type": "LootResources",
+     "target": "DarkElixir",
+     "img": "clan_games/Home_Loot_DarkElixir.webp",
+     "sizes": [
+      [
+       150,
+       480,
+       4000
+      ],
+      [
+       300,
+       1440,
+       8000
+      ]
+     ],
+     "top": 300,
+     "quick": 480,
+     "min_th": 7
+    },
+    {
+     "key": "BEAT_ELIXIRTARGET",
+     "name": "Elixir Challenge",
+     "desc": "Loot at least <num> Elixir from a single Multiplayer Battle.",
+     "type": "LootResources",
+     "target": "Elixir",
+     "note": "Counts only a battle that loots this much on its own.",
+     "img": "clan_games/Home_Get_Elixirtarget.webp",
+     "sizes": [
+      [
+       150,
+       480,
+       200000
+      ],
+      [
+       300,
+       1440,
+       500000
+      ]
+     ],
+     "top": 300,
+     "quick": 480
+    },
+    {
+     "key": "LOOT_ELIXIR",
+     "name": "Elixir Embezzlement",
+     "desc": "Loot <num> total Elixir from Multiplayer Battles.",
+     "type": "LootResources",
+     "target": "Elixir",
+     "img": "clan_games/Home_Loot_Elixir.webp",
+     "sizes": [
+      [
+       150,
+       480,
+       400000
+      ],
+      [
+       300,
+       1440,
+       800000
+      ]
+     ],
+     "top": 300,
+     "quick": 480
+    },
+    {
+     "key": "BEAT_GOLDTARGET",
+     "name": "Gold Challenge",
+     "desc": "Loot at least <num> Gold from a single Multiplayer Battle.",
+     "type": "LootResources",
+     "target": "Gold",
+     "note": "Counts only a battle that loots this much on its own.",
+     "img": "clan_games/Home_Get_Goldtarget.webp",
+     "sizes": [
+      [
+       150,
+       480,
+       200000
+      ],
+      [
+       300,
+       1440,
+       500000
+      ]
+     ],
+     "top": 300,
+     "quick": 480
+    },
+    {
+     "key": "LOOT_GOLD",
+     "name": "Gold Grab",
+     "desc": "Loot <num> total Gold from Multiplayer Battles.",
+     "type": "LootResources",
+     "target": "Gold",
+     "img": "clan_games/Home_Loot_Gold.webp",
+     "sizes": [
+      [
+       150,
+       480,
+       400000
+      ],
+      [
+       300,
+       1440,
+       800000
+      ]
+     ],
+     "top": 300,
+     "quick": 480
+    }
+   ]
+  },
+  {
+   "id": "walls",
+   "name": "Walls and win streaks",
+   "icon": "i-sword",
+   "on": true,
+   "step": "Home attacks",
+   "items": [
+    {
+     "key": "WIN_HOMEBATTLESINROW",
+     "name": "Winning Streak",
+     "desc": "Win <num>x Multiplayer Battles in a row.",
+     "type": "WinHomeBattles",
+     "target": null,
+     "note": "One lost battle starts the streak again.",
+     "img": "clan_games/Home_Win_Battles_Icon.webp",
+     "sizes": [
+      [
+       500,
+       480,
+       3
+      ],
+      [
+       800,
+       1440,
+       5
+      ]
+     ],
+     "off": true,
+     "top": 800,
+     "quick": 480
+    },
+    {
+     "key": "DESTROY_MV_WALLS",
+     "name": "Wall Whacker",
+     "desc": "Destroy <num>x Wall segments in Multiplayer Battles.",
+     "type": "DestroyHomeWalls",
+     "target": null,
+     "img": "clan_games/Home_Destroy_Walls_Icon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       25
+      ],
+      [
+       300,
+       480,
+       50
+      ],
+      [
+       600,
+       1440,
+       100
+      ]
+     ],
+     "top": 600,
+     "quick": 180
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "name": "Heroes (adjusts the lineup)",
+   "icon": "i-hero",
+   "on": true,
+   "step": "Home attacks: the hero step puts the challenge's hero in the lineup",
+   "items": [
+    {
+     "key": "USE_HERO_DRAGON_DUKE",
+     "name": "Duke Unchained",
+     "desc": "Earn a star in <num>x multiplayer battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "Dragon Duke",
+     "note": "Smart Train puts the Dragon Duke in your hero lineup until the challenge is done; the hero is dropped as usual.",
+     "img": "units/dragon-duke.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_th": 15
+    },
+    {
+     "key": "USE_HERO_GRAND_WARDEN",
+     "name": "Grand Stand",
+     "desc": "Earn a star in <num>x multiplayer battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "Grand Warden",
+     "note": "Smart Train puts the Grand Warden in your hero lineup until the challenge is done; the hero is dropped as usual.",
+     "img": "units/grand-warden.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_th": 11
+    },
+    {
+     "key": "USE_HERO_BARBARIAN_KING",
+     "name": "King Commander",
+     "desc": "Earn a star in <num>x multiplayer battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "Barbarian King",
+     "note": "Smart Train puts the Barbarian King in your hero lineup until the challenge is done; the hero is dropped as usual.",
+     "img": "units/barbarian-king.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_th": 7
+    },
+    {
+     "key": "USE_HERO_MINION_PRINCE",
+     "name": "Prince Patrol",
+     "desc": "Earn a star in <num>x multiplayer battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "Minion Prince",
+     "note": "Smart Train puts the Minion Prince in your hero lineup until the challenge is done; the hero is dropped as usual.",
+     "img": "units/minion-prince.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_th": 9
+    },
+    {
+     "key": "USE_HERO_ARCHER_QUEEN",
+     "name": "Queen Supreme",
+     "desc": "Earn a star in <num>x multiplayer battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "Archer Queen",
+     "note": "Smart Train puts the Archer Queen in your hero lineup until the challenge is done; the hero is dropped as usual.",
+     "img": "units/archer-queen.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_th": 8
+    },
+    {
+     "key": "USE_HERO_ROYAL_CHAMPION",
+     "name": "Reigning Champion",
+     "desc": "Earn a star in <num>x multiplayer battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "Royal Champion",
+     "note": "Smart Train puts the Royal Champion in your hero lineup until the challenge is done; the hero is dropped as usual.",
+     "img": "units/royal-champion.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_th": 13
+    }
+   ]
+  },
+  {
+   "id": "troops",
+   "name": "Any troop (adjusts the army)",
+   "icon": "i-users",
+   "on": true,
+   "step": "Home attacks: Smart Train makes room for 1 of the troop",
+   "items": [
+    {
+     "key": "USE_BOWLERS",
+     "name": "Bowling Time",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Bowler.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Bowler",
+     "note": "Smart Train makes room for 1 Bowler in your army until the challenge is done.",
+     "img": "units/bowler.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 180,
+     "min_th": 10
+    },
+    {
+     "key": "USE_INFERNO_DRAGONS",
+     "name": "Fire Fight",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Inferno Dragon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Inferno Dragon",
+     "note": "Smart Train makes room for 1 Inferno Dragon in your army until the challenge is done.",
+     "img": "units/inferno-dragon.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_ARCHERS",
+     "name": "Archer Ambush",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Archer.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Archer",
+     "note": "Smart Train makes room for 1 Archer in your army until the challenge is done.",
+     "img": "units/archer.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "USE_BABYDRAGONS",
+     "name": "Baby Dragon Storytime",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Baby Dragon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Baby Dragon",
+     "note": "Smart Train makes room for 1 Baby Dragon in your army until the challenge is done.",
+     "img": "units/baby-dragon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "USE_LOONS",
+     "name": "Balloon Blitz",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Balloon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Balloon",
+     "note": "Smart Train makes room for 1 Balloon in your army until the challenge is done.",
+     "img": "units/balloon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "USE_BARBARIANS",
+     "name": "Barbarian Brawl",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Barbarian.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Barbarian",
+     "note": "Smart Train makes room for 1 Barbarian in your army until the challenge is done.",
+     "img": "units/barbarian.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "USE_HEADHUNTERS",
+     "name": "Cloak & Daggers",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Headhunter.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Headhunter",
+     "note": "Smart Train makes room for 1 Headhunter in your army until the challenge is done.",
+     "img": "units/headhunter.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 12
+    },
+    {
+     "key": "USE_DRAGON_RIDERS",
+     "name": "Drag Racing",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Dragon Rider.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Dragon Rider",
+     "note": "Smart Train makes room for 1 Dragon Rider in your army until the challenge is done.",
+     "img": "units/dragon-rider.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 13
+    },
+    {
+     "key": "USE_DRAGONS",
+     "name": "Dragon Mayhem",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Dragon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Dragon",
+     "note": "Smart Train makes room for 1 Dragon in your army until the challenge is done.",
+     "img": "units/dragon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "USE_ELECTRODRAGON",
+     "name": "Electro Dragon Mania",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Electro Dragon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Electro Dragon",
+     "note": "Smart Train makes room for 1 Electro Dragon in your army until the challenge is done.",
+     "img": "units/electro-dragon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 11
+    },
+    {
+     "key": "USE_YETIS",
+     "name": "Fierce Furballs",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Yeti.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Yeti",
+     "note": "Smart Train makes room for 1 Yeti in your army until the challenge is done.",
+     "img": "units/yeti.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 12
+    },
+    {
+     "key": "USE_GIANTS",
+     "name": "Giant Opportunity",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Giant.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Giant",
+     "note": "Smart Train makes room for 1 Giant in your army until the challenge is done.",
+     "img": "units/giant.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "USE_GOBLINS",
+     "name": "Goblin Shenanigans",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Goblin.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Goblin",
+     "note": "Smart Train makes room for 1 Goblin in your army until the challenge is done.",
+     "img": "units/goblin.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "USE_HOGRIDERS",
+     "name": "Hog Rider Raid",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Hog Rider.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Hog Rider",
+     "note": "Smart Train makes room for 1 Hog Rider in your army until the challenge is done.",
+     "img": "units/hog-rider.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "USE_MINIONS",
+     "name": "Horde Havoc",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Minion.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Minion",
+     "note": "Smart Train makes room for 1 Minion in your army until the challenge is done.",
+     "img": "units/minion.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "USE_ICEGOLEMS",
+     "name": "Icy Onslaught",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Ice Golem.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Ice Golem",
+     "note": "Smart Train makes room for 1 Ice Golem in your army until the challenge is done.",
+     "img": "units/ice-golem.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 11
+    },
+    {
+     "key": "USE_LAVAHOUNDS",
+     "name": "Lava is Love",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Lava Hound.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Lava Hound",
+     "note": "Smart Train makes room for 1 Lava Hound in your army until the challenge is done.",
+     "img": "units/lava-hound.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "USE_MINERS",
+     "name": "Mining Operations",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Miner.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Miner",
+     "note": "Smart Train makes room for 1 Miner in your army until the challenge is done.",
+     "img": "units/miner.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 10
+    },
+    {
+     "key": "USE_WALLBREAKERS",
+     "name": "Open Walls Day",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Wall Breaker.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Wall Breaker",
+     "note": "Smart Train makes room for 1 Wall Breaker in your army until the challenge is done.",
+     "img": "units/wall-breaker.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "USE_PEKKAS",
+     "name": "P.E.K.K.A Punch-Up",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one PEKKA.",
+     "type": "WinBattlesUsingTroop",
+     "target": "PEKKA",
+     "note": "Smart Train makes room for 1 PEKKA in your army until the challenge is done.",
+     "img": "units/p-e-k-k-a.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 8
+    },
+    {
+     "key": "USE_HEALERS",
+     "name": "Power Healing",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Healer.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Healer",
+     "note": "Smart Train makes room for 1 Healer in your army until the challenge is done.",
+     "img": "units/healer.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "USE_VALKYRIES",
+     "name": "Ride of the Valkyries",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Valkyrie.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Valkyrie",
+     "note": "Smart Train makes room for 1 Valkyrie in your army until the challenge is done.",
+     "img": "units/valkyrie.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 8
+    },
+    {
+     "key": "USE_GOLEMS",
+     "name": "Rocking Along",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Golem.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Golem",
+     "note": "Smart Train makes room for 1 Golem in your army until the challenge is done.",
+     "img": "units/golem.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 8
+    },
+    {
+     "key": "USE_WITCHES",
+     "name": "Witching Hour",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Witch.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Witch",
+     "note": "Smart Train makes room for 1 Witch in your army until the challenge is done.",
+     "img": "units/witch.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "USE_WIZARDS",
+     "name": "Wizard Wars",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Wizard.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Wizard",
+     "note": "Smart Train makes room for 1 Wizard in your army until the challenge is done.",
+     "img": "units/wizard.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    }
+   ]
+  },
+  {
+   "id": "siege",
+   "name": "Siege machines (swaps the siege)",
+   "icon": "i-castle",
+   "on": true,
+   "step": "Home attacks: Smart Train swaps the siege machine",
+   "items": [
+    {
+     "key": "USE_SIEGEZEPPELINS",
+     "name": "Battle Blimp Boogie",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Battle Blimp.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Battle Blimp",
+     "note": "Smart Train trains the Battle Blimp instead of your usual siege machine until the challenge is done.",
+     "img": "units/battle-blimp.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ]
+     ],
+     "top": 200,
+     "quick": 180,
+     "min_th": 12
+    },
+    {
+     "key": "USE_SIEGE_BARRACKS",
+     "name": "Flying Fortress",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Siege Barracks.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Siege Barracks",
+     "note": "Smart Train trains the Siege Barracks instead of your usual siege machine until the challenge is done.",
+     "img": "units/siege-barracks.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ]
+     ],
+     "top": 200,
+     "quick": 180,
+     "min_th": 13
+    },
+    {
+     "key": "USE_SIEGE_SLAMMER",
+     "name": "Smash & Grab",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Stone Slammer.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Stone Slammer",
+     "note": "Smart Train trains the Stone Slammer instead of your usual siege machine until the challenge is done.",
+     "img": "units/stone-slammer.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ]
+     ],
+     "top": 200,
+     "quick": 180,
+     "min_th": 12
+    },
+    {
+     "key": "USE_LOG_LAUNCHER",
+     "name": "Unleash the Logs!",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Log Launcher.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Log Launcher",
+     "note": "Smart Train trains the Log Launcher instead of your usual siege machine until the challenge is done.",
+     "img": "units/log-launcher.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ]
+     ],
+     "top": 200,
+     "quick": 180,
+     "min_th": 13
+    },
+    {
+     "key": "USE_SIEGERAMS",
+     "name": "Wall Wrecker Wallop",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one Wall Wrecker.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Wall Wrecker",
+     "note": "Smart Train trains the Wall Wrecker instead of your usual siege machine until the challenge is done.",
+     "img": "units/wall-wrecker.webp",
+     "sizes": [
+      [
+       200,
+       180,
+       1
+      ]
+     ],
+     "top": 200,
+     "quick": 180,
+     "min_th": 12
+    }
+   ]
+  },
+  {
+   "id": "spells",
+   "name": "Any spell (adjusts the army)",
+   "icon": "i-flask",
+   "on": true,
+   "step": "Home attacks: Smart Train makes room for 1 of the spell",
+   "items": [
+    {
+     "key": "WIN_BATTLES_USING_RAGE",
+     "name": "Anger Management",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Rage",
+     "note": "Smart Train makes room for 1 Rage in your spells until the challenge is done; the attack casts it.",
+     "img": "units/rage.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 7
+    },
+    {
+     "key": "WIN_BATTLES_USING_LIGHTNING",
+     "name": "Bad Weather Day",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Lightning",
+     "note": "Smart Train makes room for 1 Lightning in your spells until the challenge is done; the attack casts it.",
+     "img": "units/lightning.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "WIN_BATTLES_USING_FREEZE",
+     "name": "Cold Weather Day",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Freeze",
+     "note": "Smart Train makes room for 1 Freeze in your spells until the challenge is done; the attack casts it.",
+     "img": "units/freeze.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "WIN_BATTLES_USING_JUMP",
+     "name": "Getting Over It",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Jump",
+     "note": "Smart Train makes room for 1 Jump in your spells until the challenge is done; the attack casts it.",
+     "img": "units/jump.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "WIN_BATTLES_USING_EARTHQUAKE",
+     "name": "Ground Is Angry",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Earthquake",
+     "note": "Smart Train makes room for 1 Earthquake in your spells until the challenge is done; the attack casts it.",
+     "img": "units/earthquake.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 8
+    },
+    {
+     "key": "WIN_BATTLES_USING_HEAL",
+     "name": "Healing is Magic",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Healing",
+     "note": "Smart Train makes room for 1 Healing in your spells until the challenge is done; the attack casts it.",
+     "img": "units/healing.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180
+    },
+    {
+     "key": "WIN_BATTLES_USING_INVISIBILITY",
+     "name": "Master of Mystery",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Invisibility",
+     "note": "Smart Train makes room for 1 Invisibility in your spells until the challenge is done; the attack casts it.",
+     "img": "units/invisibility.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 11
+    },
+    {
+     "key": "WIN_BATTLES_USING_HASTE",
+     "name": "Need for Speed",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Haste",
+     "note": "Smart Train makes room for 1 Haste in your spells until the challenge is done; the attack casts it.",
+     "img": "units/haste.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "WIN_BATTLES_USING_CLONE",
+     "name": "Seeing Quadruple",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Clone",
+     "note": "Smart Train makes room for 1 Clone in your spells until the challenge is done; the attack casts it.",
+     "img": "units/clone.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 10
+    },
+    {
+     "key": "WIN_BATTLES_USING_SKELETON",
+     "name": "Skeleton Crew",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Skeleton Spell",
+     "note": "Smart Train makes room for 1 Skeleton Spell in your spells until the challenge is done; the attack casts it.",
+     "img": "units/skeleton.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 9
+    },
+    {
+     "key": "WIN_BATTLES_USING_BAT",
+     "name": "Swarm Season",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Bat Spell",
+     "note": "Smart Train makes room for 1 Bat Spell in your spells until the challenge is done; the attack casts it.",
+     "img": "units/bat.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 10
+    },
+    {
+     "key": "WIN_BATTLES_USING_POISON",
+     "name": "Toxic Tussle",
+     "desc": "Earn a Star in a Multiplayer Battle using at least one <spell>.",
+     "type": "WinBattlesUsingSpell",
+     "target": "Poison",
+     "note": "Smart Train makes room for 1 Poison in your spells until the challenge is done; the attack casts it.",
+     "img": "units/poison.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ]
+     ],
+     "top": 150,
+     "quick": 180,
+     "min_th": 8
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "name": "Special attacks (adjusts the attack)",
+   "icon": "i-crown",
+   "on": true,
+   "step": "Home attacks: the challenge's equipment on its hero, or no heroes / no spells dropped",
+   "items": [
+    {
+     "key": "USE_EQUIPMENT_FOOTBALL",
+     "name": "Hat Trick!",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using <equipment>.",
+     "type": "WinBattlesUsingEquipment",
+     "target": "Spiky Ball",
+     "note": "Smart Train equips the Spiky Ball on its hero until the challenge is done; the hero is dropped as usual.",
+     "img": "gear/spiky-ball.webp",
+     "sizes": [
+      [
+       600,
+       480,
+       3
+      ]
+     ],
+     "top": 600,
+     "quick": 480,
+     "min_th": 8
+    },
+    {
+     "key": "WIN_STARS_WITHOUT_HEROES",
+     "name": "No Heroics Allowed",
+     "desc": "Earn <num> Stars without using Heroes in Multiplayer Battles.",
+     "type": "GetHomeBattleStarsNoHeroes",
+     "target": null,
+     "note": "The heroes stay home (not dropped) in the attacks until the challenge is done.",
+     "img": "units/barbarian-king.webp",
+     "sizes": [
+      [
+       500,
+       480,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 480
+    },
+    {
+     "key": "WIN_STARS_WITHOUT_SPELLS",
+     "name": "No-Magic Zone",
+     "desc": "Earn <num> Stars without using Spells in Multiplayer Battles.",
+     "type": "GetHomeBattleStarsNoSpells",
+     "target": null,
+     "note": "No spell is cast (castle spells neither) in the attacks until the challenge is done.",
+     "img": "units/rage.webp",
+     "sizes": [
+      [
+       500,
+       480,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 480
+    }
+   ]
+  },
+  {
+   "id": "bb_battles",
+   "name": "Builder Base battles",
+   "icon": "i-hammer",
+   "on": false,
+   "step": "Builder Base attacks",
+   "items": [
+    {
+     "key": "GET_BUILDERBATTLEDESTRUCTION",
+     "name": "Builder Battle Destructor",
+     "desc": "Gather <num>% destruction from Builder Battles.",
+     "type": "GetBuilderBattleDestruction",
+     "target": null,
+     "img": "clan_games/Builder_Get_Destruction_Icon.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       100
+      ],
+      [
+       200,
+       480,
+       200
+      ],
+      [
+       400,
+       1440,
+       400
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "GET_BUILDERBATTLESTARS",
+     "name": "Builder Battle Star Master",
+     "desc": "Collect <num> Stars from Builder Battles.",
+     "type": "GetBuilderBattleStars",
+     "target": null,
+     "img": "clan_games/Builder_Collect_Stars_Icon.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       3
+      ],
+      [
+       200,
+       480,
+       6
+      ],
+      [
+       400,
+       1440,
+       12
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "DESTROY_BB_BUILDINGS",
+     "name": "Building Boom Boom",
+     "desc": "Destroy <num>x Buildings in Builder Battles.",
+     "type": "DestroyBuilderBuildings",
+     "target": null,
+     "img": "clan_games/Home_Destroy_Buidings_Icon.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       30
+      ],
+      [
+       200,
+       480,
+       60
+      ],
+      [
+       400,
+       1440,
+       120
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "DESTROY_BB_WALLS",
+     "name": "Wall Wipe Out",
+     "desc": "Destroy <num>x Wall segments in Builder Battles.",
+     "type": "DestroyBuilderWalls",
+     "target": null,
+     "img": "clan_games/Home_Destroy_Walls_Icon.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       50
+      ],
+      [
+       200,
+       480,
+       100
+      ],
+      [
+       400,
+       1440,
+       200
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "SPEEDY_STARS_BB",
+     "name": "Sudden Stars",
+     "desc": "Collect <num>x Stars from Builder Battles. Only Stars earned in the first <num> seconds count.",
+     "type": "GetBuilderStarsUnderTimeLimit",
+     "target": null,
+     "note": "Any attack: only the stars of its first 60 seconds count (fast attacks do this best).",
+     "img": "clan_games/Builder_Collect_Stars_Icon.webp",
+     "sizes": [
+      [
+       300,
+       480,
+       3
+      ]
+     ],
+     "top": 300,
+     "quick": 480,
+     "min_bh": 2
+    }
+   ]
+  },
+  {
+   "id": "bb_buildings",
+   "name": "Builder Base buildings",
+   "icon": "i-clock",
+   "on": false,
+   "step": "Builder Base attacks",
+   "items": [
+    {
+     "key": "DESTROY_BB_AIRBOMBS",
+     "name": "Bombs Away!",
+     "desc": "Destroy <num>x Air Bombs in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Air Bombs",
+     "img": "buildings/bb_air_bombs.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       300,
+       480,
+       2
+      ],
+      [
+       600,
+       1440,
+       4
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_bh": 4
+    },
+    {
+     "key": "DESTROY_BB_BUILDERHALL",
+     "name": "Builder Hall Blow-Up",
+     "desc": "Destroy <num>x Builder Hall in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Builder Hall",
+     "img": "buildings/bb_builder_hall.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       300,
+       480,
+       2
+      ],
+      [
+       600,
+       1440,
+       4
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "DESTROY_BB_CRUSHER",
+     "name": "Crushing the Crushers",
+     "desc": "Destroy <num>x Crusher in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Crusher",
+     "img": "buildings/bb_crusher.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       2
+      ],
+      [
+       300,
+       480,
+       4
+      ],
+      [
+       600,
+       1440,
+       7
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_bh": 3
+    },
+    {
+     "key": "DESTROY_BB_DOUBLECANNON",
+     "name": "Double Cannon Trouble",
+     "desc": "Destroy <num>x Double Cannon in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Double Cannon",
+     "img": "buildings/bb_double_cannon.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       2
+      ],
+      [
+       300,
+       480,
+       4
+      ],
+      [
+       600,
+       1440,
+       8
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "DESTROY_BB_MULTIMORTAR",
+     "name": "Fire All Barrels!",
+     "desc": "Destroy <num>x Multi Mortar in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Multi Mortar",
+     "img": "buildings/bb_multi_mortar.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       300,
+       480,
+       2
+      ],
+      [
+       600,
+       1440,
+       4
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_bh": 5
+    },
+    {
+     "key": "DESTROY_BB_GUARDPOST",
+     "name": "Unguarding the Posts",
+     "desc": "Destroy <num>x Guard Post in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Guard Post",
+     "img": "clan_games/bb_guard_post.webp",
+     "sizes": [
+      [
+       150,
+       180,
+       1
+      ],
+      [
+       300,
+       480,
+       2
+      ],
+      [
+       600,
+       1440,
+       4
+      ]
+     ],
+     "top": 600,
+     "quick": 180,
+     "min_bh": 4
+    },
+    {
+     "key": "DESTROY_BB_ARCHERTOWER",
+     "name": "Archer Tower Avengers",
+     "desc": "Destroy <num>x Archer Tower in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Archer Tower",
+     "img": "buildings/bb_archer_tower.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       2
+      ],
+      [
+       200,
+       480,
+       4
+      ],
+      [
+       400,
+       1440,
+       8
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "DESTROY_BB_STARLABORATORY",
+     "name": "Breaking Glass",
+     "desc": "Destroy <num>x Star Laboratory in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Star Laboratory",
+     "img": "buildings/bb_star_laboratory.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ],
+      [
+       200,
+       480,
+       2
+      ],
+      [
+       400,
+       1440,
+       4
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "DESTROY_BB_FIRECRACKERS",
+     "name": "Firecracker Tackle",
+     "desc": "Destroy <num>x Firecrackers in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Firecrackers",
+     "img": "clan_games/bb_firecrackers.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       3
+      ],
+      [
+       200,
+       480,
+       7
+      ],
+      [
+       400,
+       1440,
+       15
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 3
+    },
+    {
+     "key": "DESTROY_BB_GEMMINE",
+     "name": "Gem Heist",
+     "desc": "Destroy <num>x Gem Mine in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Gem Mine",
+     "img": "buildings/bb_gem_mine.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ],
+      [
+       200,
+       480,
+       2
+      ],
+      [
+       400,
+       1440,
+       4
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 3
+    },
+    {
+     "key": "DESTROY_BB_CLOCKTOWER",
+     "name": "Unwinding Clock Towers",
+     "desc": "Destroy <num>x Clock Tower in Builder Battles.",
+     "type": "DestroyBuilding",
+     "target": "BB Clock Tower",
+     "img": "buildings/bb_clock_tower.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ],
+      [
+       200,
+       480,
+       2
+      ],
+      [
+       400,
+       1440,
+       4
+      ]
+     ],
+     "top": 400,
+     "quick": 180,
+     "min_bh": 4
+    }
+   ]
+  },
+  {
+   "id": "bb_troops",
+   "name": "Builder Base troops + heroes (adjusts the army)",
+   "icon": "i-dragon",
+   "on": false,
+   "step": "Builder Base attacks: an attack whose army has the troop, or one Army Camp switched to it; the challenge's hero",
+   "items": [
+    {
+     "key": "USE_HERO_BATTLE_MACHINE",
+     "name": "Mean Machine",
+     "desc": "Earn a Star in <num>x Builder Battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "BB Battle Machine",
+     "note": "Builder Base: the Battle Machine is the hero of the battles until the challenge is done.",
+     "img": "units/bb-battle-machine.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_bh": 5
+    },
+    {
+     "key": "USE_HERO_BATTLE_COPTER",
+     "name": "Propeller Panic",
+     "desc": "Earn a Star in <num>x Builder Battles using <hero>.",
+     "type": "WinBattlesUsingHero",
+     "target": "BB Battle Copter",
+     "note": "Builder Base: the Battle Copter is the hero of the battles until the challenge is done.",
+     "img": "units/bb-battle-copter.webp",
+     "sizes": [
+      [
+       500,
+       1440,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 1440,
+     "min_bh": 8
+    },
+    {
+     "key": "USE_BABYDRAGONS2",
+     "name": "Baby Dragon Bamboozle",
+     "desc": "Earn a Star in a Builder Battle using at least one Baby Dragon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Baby Dragon",
+     "note": "Builder Base: uses an attack whose army has the Baby Dragon; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/baby-dragon.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 4
+    },
+    {
+     "key": "USE_BETAMINIONS",
+     "name": "Beta Minion Brawl",
+     "desc": "Earn a Star in a Builder Battle using at least one Beta Minion.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Beta Minion",
+     "note": "Builder Base: uses an attack whose army has the Beta Minion; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-beta-minion.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 3
+    },
+    {
+     "key": "USE_BOMBERS",
+     "name": "Bomber Blow-Em-Up",
+     "desc": "Earn a Star in a Builder Battle using at least one Bomber.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Bomber",
+     "note": "Builder Base: uses an attack whose army has the Bomber; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-bomber.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 4
+    },
+    {
+     "key": "USE_BOXERGIANTS",
+     "name": "Boxer Giant Punch-Up",
+     "desc": "Earn a Star in a Builder Battle using at least one Boxer Giant.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Boxer Giant",
+     "note": "Builder Base: uses an attack whose army has the Boxer Giant; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-boxer-giant.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 3
+    },
+    {
+     "key": "USE_CANNONCARTS",
+     "name": "Cannon Cart Cruise",
+     "desc": "Earn a Star in a Builder Battle using at least one Cannon Cart.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Cannon Cart",
+     "note": "Builder Base: uses an attack whose army has the Cannon Cart; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-cannon-cart.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 5
+    },
+    {
+     "key": "USE_DROPSHIPS",
+     "name": "Drop Ship Night Ride",
+     "desc": "Earn a Star in a Builder Battle using at least one Drop Ship.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Drop Ship",
+     "note": "Builder Base: uses an attack whose army has the Drop Ship; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-drop-ship.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 7
+    },
+    {
+     "key": "USE_ELECTROFIREWIZARD",
+     "name": "Electrofire Crackle",
+     "desc": "Earn a Star in a Builder Battle using at least one Electrofire Wizard.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Electrofire Wizard",
+     "note": "Builder Base: uses an attack whose army has the Electrofire Wizard; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-electrofire-wizard.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 10
+    },
+    {
+     "key": "USE_NIGHTWITCHES",
+     "name": "Night Witch Batocalypse",
+     "desc": "Earn a Star in a Builder Battle using at least one Night Witch.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Night Witch",
+     "note": "Builder Base: uses an attack whose army has the Night Witch; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-night-witch.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 6
+    },
+    {
+     "key": "USE_MEGAPEKKA",
+     "name": "Power P.E.K.K.A Smash-Em-Up",
+     "desc": "Earn a Star in a Builder Battle using at least one Power PEKKA.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Power PEKKA",
+     "note": "Builder Base: uses an attack whose army has the Power PEKKA; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-power-pekka.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 8
+    },
+    {
+     "key": "USE_RAGEDBARBARIANS",
+     "name": "Raged Barbarian Rampage",
+     "desc": "Earn a Star in a Builder Battle using at least one Raged Barbarian.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Raged Barbarian",
+     "note": "Builder Base: uses an attack whose army has the Raged Barbarian; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-raged-barbarian.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 2
+    },
+    {
+     "key": "USE_HOGGLIDERS",
+     "name": "Riding and Gliding",
+     "desc": "Earn a Star in a Builder Battle using at least one Hog Glider.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Hog Glider",
+     "note": "Builder Base: uses an attack whose army has the Hog Glider; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-hog-glider.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 9
+    },
+    {
+     "key": "USE_SNEAKYARCHERS",
+     "name": "Sneaky Archer Snipehunt",
+     "desc": "Earn a Star in a Builder Battle using at least one Sneaky Archer.",
+     "type": "WinBattlesUsingTroop",
+     "target": "BB Sneaky Archer",
+     "note": "Builder Base: uses an attack whose army has the Sneaky Archer; if none has it, one Army Camp is switched to it for the battles.",
+     "img": "units/bb-sneaky-archer.webp",
+     "sizes": [
+      [
+       100,
+       180,
+       1
+      ]
+     ],
+     "top": 100,
+     "quick": 180,
+     "min_bh": 2
+    }
+   ]
+  },
+  {
+   "id": "donate",
+   "name": "Donations",
+   "icon": "i-heart",
+   "on": true,
+   "step": "Donations",
+   "items": [
+    {
+     "key": "DONATE_SPELLS",
+     "name": "Donate Spells",
+     "desc": "Donate a total of <num> Housing Space worth of Spells.",
+     "type": "DonateSpellCapacity",
+     "target": null,
+     "note": "Counted from the bot’s own donations.",
+     "img": "clan_games/Home_Donate_Spells.webp",
+     "sizes": [
+      [
+       150,
+       1440,
+       3
+      ]
+     ],
+     "top": 150,
+     "quick": 1440
+    },
+    {
+     "key": "DONATE_TROOPS",
+     "name": "Helping Hand",
+     "desc": "Donate a total of <num> Housing Space worth of troops.",
+     "type": "DonateTroopCapacity",
+     "target": null,
+     "note": "Counted from the bot’s own donations.",
+     "img": "clan_games/Home_Donate_Troops.webp",
+     "sizes": [
+      [
+       150,
+       1440,
+       45
+      ]
+     ],
+     "top": 150,
+     "quick": 1440
+    }
+   ]
+  },
+  {
+   "id": "super",
+   "name": "Super Troops and squads",
+   "icon": "i-sparkle",
+   "on": false,
+   "step": "Home attacks with a boosted Super Troop or a squad",
+   "items": [
+    {
+     "key": "USE_SUPER_DRAGONS",
+     "name": "Burning Desire",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Dragon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Dragon",
+     "note": "Needs a boosted Super Dragon in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-dragon.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_ICE_HOUNDS",
+     "name": "Feeling Frosty",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Ice Hound.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Ice Hound",
+     "note": "Taken only when the farming army uses Ice Hound (seen in the last attack).",
+     "img": "units/ice-hound.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_SUPER_MINERS",
+     "name": "Miner Mishap",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Miner.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Miner",
+     "note": "Needs a boosted Super Miner in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-miner.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 13
+    },
+    {
+     "key": "USE_SUPER_MINIONS",
+     "name": "Minion Mayhem",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Minion.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Minion",
+     "note": "Needs a boosted Super Minion in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-minion.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_SUPER_BARBARIANS",
+     "name": "Mullet Madness",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Barbarian.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Barbarian",
+     "note": "Needs a boosted Super Barbarian in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-barbarian.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 11
+    },
+    {
+     "key": "USE_MAGIC_ARCHERS",
+     "name": "Pinpoint Piercing",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Archer.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Archer",
+     "note": "Needs a boosted Super Archer in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-archer.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 11
+    },
+    {
+     "key": "USE_SUPER_VALKYRIES",
+     "name": "Rage of the Valkyries",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Valkyrie.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Valkyrie",
+     "note": "Needs a boosted Super Valkyrie in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-valkyrie.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_ROCKET_BALLOONS",
+     "name": "Rocket Ruckus",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Rocket Balloon.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Rocket Balloon",
+     "note": "Taken only when the farming army uses Rocket Balloon (seen in the last attack).",
+     "img": "units/rocket-balloon.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_SUPER_YETIS",
+     "name": "Shock Proof",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Yeti.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Yeti",
+     "note": "Needs a boosted Super Yeti in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-yeti.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 13
+    },
+    {
+     "key": "USE_SNEAKY_GOBLINS",
+     "name": "Sneaky Shenanigans",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Sneaky Goblin.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Sneaky Goblin",
+     "note": "Taken only when the farming army uses Sneaky Goblin (seen in the last attack).",
+     "img": "units/sneaky-goblin.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 11
+    },
+    {
+     "key": "USE_SUPER_WIZARDS",
+     "name": "Superior Magic",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Wizard.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Wizard",
+     "note": "Needs a boosted Super Wizard in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-wizard.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_SUPER_HOG_RIDERS",
+     "name": "Swine and Shine",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Hog Rider.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Hog Rider",
+     "note": "Needs a boosted Super Hog Rider in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-hog-rider.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 13
+    },
+    {
+     "key": "USE_SUPER_GIANTS",
+     "name": "The Greatest Giants",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Giant.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Giant",
+     "note": "Needs a boosted Super Giant in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-giant.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_SUPER_WITCHES",
+     "name": "Witch & Assistant",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Witch.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Witch",
+     "note": "Needs a boosted Super Witch in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-witch.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 12
+    },
+    {
+     "key": "USE_SUPER_WALL_BREAKERS",
+     "name": "Wondrous Wallbreaking",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Super Wall Breaker.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Super Wall Breaker",
+     "note": "Needs a boosted Super Wall Breaker in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "units/super-wall-breaker.webp",
+     "sizes": [
+      [
+       1500,
+       1440,
+       5
+      ]
+     ],
+     "top": 1500,
+     "quick": 1440,
+     "min_th": 11
+    },
+    {
+     "key": "USE_FREE_KICKERS",
+     "name": "Kicker Kickoff",
+     "desc": "Earn a Star in <num>x Multiplayer Battles using at least one Barbarian Kicker.",
+     "type": "WinBattlesUsingTroop",
+     "target": "Barbarian Kicker",
+     "note": "Taken only when the farming army uses Barbarian Kicker (seen in the last attack).",
+     "img": "clan_games/barbarian_kicker.webp",
+     "sizes": [
+      [
+       500,
+       480,
+       3
+      ]
+     ],
+     "top": 500,
+     "quick": 480
+    },
+    {
+     "key": "DEPLOY_SUPER_TROOPS",
+     "name": "Super Charge!",
+     "desc": "Deploy <num> Housing Space worth of Super Troops in Multiplayer Battles.",
+     "type": "DeploySuperTroopHousingSpace",
+     "target": null,
+     "note": "Needs a boosted Super Troop in the army. Boosts cost Dark Elixir or a Super Potion, never gems.",
+     "img": "clan_games/Deploy_Super_Troops_Icon.webp",
+     "sizes": [
+      [
+       500,
+       480,
+       100
+      ]
+     ],
+     "top": 500,
+     "quick": 480,
+     "min_th": 11
+    }
+   ]
+  }
+ ]
+}

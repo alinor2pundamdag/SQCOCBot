@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SQCOCBot</string>
+    <string name="accessibility_service_name">SQCOCBot</string>
+    <string name="accessibility_service_description">Performs taps and swipes for SQCOCBot automation.</string>
+</resources>

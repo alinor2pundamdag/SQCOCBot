@@ -1,0 +1,1671 @@
+{
+ "source": "C:/Users/Dred/AppData/Local/Temp/coc-resource-icons-0spe_byj/installed-base.apk",
+ "troops": {
+  "4000000": {
+   "name": "Barbarian",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000001": {
+   "name": "Archer",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000002": {
+   "name": "Giant",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000003": {
+   "name": "Goblin",
+   "range": 0.4,
+   "prefers": "Resource",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000004": {
+   "name": "Wall Breaker",
+   "range": 0.5,
+   "prefers": "Wall",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000005": {
+   "name": "Balloon",
+   "range": 0.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000006": {
+   "name": "Wizard",
+   "range": 3.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000007": {
+   "name": "Healer",
+   "range": 4.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000008": {
+   "name": "Dragon",
+   "range": 2.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000009": {
+   "name": "PEKKA",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000010": {
+   "name": "Baby Dragon",
+   "range": 2.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000011": {
+   "name": "Miner",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000012": {
+   "name": "Electro Dragon",
+   "range": 2.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000013": {
+   "name": "Yeti",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000014": {
+   "name": "Yetimite",
+   "range": 2.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000015": {
+   "name": "Dragon Rider",
+   "range": 3.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000016": {
+   "name": "Electro Titan",
+   "range": 1.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000017": {
+   "name": "Root Rider",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000018": {
+   "name": "Thrower",
+   "range": 6.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000019": {
+   "name": "Meteor Golem",
+   "range": 5.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000020": {
+   "name": "Meteormite",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000021": {
+   "name": "Defensive Meteor Golem",
+   "range": 5.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000022": {
+   "name": "Defensive Meteormite",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000023": {
+   "name": "Minion",
+   "range": 2.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000024": {
+   "name": "Hog Rider",
+   "range": 0.6,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000025": {
+   "name": "Valkyrie",
+   "range": 0.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000026": {
+   "name": "Golem",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000027": {
+   "name": "Golemite",
+   "range": 0.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000028": {
+   "name": "Witch",
+   "range": 4.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000029": {
+   "name": "Skeleton",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000030": {
+   "name": "Lava Hound",
+   "range": 0.25,
+   "prefers": null,
+   "prefers_building": "Air Defense",
+   "flying": true
+  },
+  "4000031": {
+   "name": "Lava Pup",
+   "range": 2.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000032": {
+   "name": "Defensive Lava Hound",
+   "range": 0.25,
+   "prefers": null,
+   "prefers_building": "Air Defense",
+   "flying": true
+  },
+  "4000033": {
+   "name": "Bowler",
+   "range": 3.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000034": {
+   "name": "Ice Golem",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000035": {
+   "name": "Defensive Ice Golem",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000036": {
+   "name": "Headhunter",
+   "range": 3.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000037": {
+   "name": "Apprentice Warden",
+   "range": 5.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000038": {
+   "name": "Druid",
+   "range": 5.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000039": {
+   "name": "Bear",
+   "range": 0.6,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000040": {
+   "name": "Furnace",
+   "range": 0.01,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000041": {
+   "name": "Firemite Spawn",
+   "range": 2.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000042": {
+   "name": "Furnace_DEF",
+   "range": 0.01,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000043": {
+   "name": "Firemite Spawn_DEF",
+   "range": 2.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000044": {
+   "name": "Super Barbarian",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000045": {
+   "name": "Super Archer",
+   "range": 6.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000046": {
+   "name": "Super Giant",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000047": {
+   "name": "Sneaky Goblin",
+   "range": 0.4,
+   "prefers": "Resource",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000048": {
+   "name": "Super Wall Breaker",
+   "range": 0.6,
+   "prefers": "Wall",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000049": {
+   "name": "Rocket Balloon",
+   "range": 0.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000050": {
+   "name": "Super Wizard",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000051": {
+   "name": "Super Dragon",
+   "range": 3.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000052": {
+   "name": "Inferno Dragon",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000053": {
+   "name": "Super Miner",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000054": {
+   "name": "Super Yeti",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000055": {
+   "name": "Electromite",
+   "range": 2.0,
+   "prefers": "Any Building",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000056": {
+   "name": "Super Minion",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000057": {
+   "name": "Defensive Super Minion",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000058": {
+   "name": "Super Hog Rider",
+   "range": 0.6,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000059": {
+   "name": "Super Hog",
+   "range": 0.6,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000060": {
+   "name": "Super Rider",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000061": {
+   "name": "Super Valkyrie",
+   "range": 0.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000062": {
+   "name": "Super Witch",
+   "range": 4.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000063": {
+   "name": "Big Boy",
+   "range": 1.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000064": {
+   "name": "Ice Hound",
+   "range": 0.25,
+   "prefers": null,
+   "prefers_building": "Air Defense",
+   "flying": true
+  },
+  "4000065": {
+   "name": "Ice Hound Pup",
+   "range": 2.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000066": {
+   "name": "Defensive Ice Hound",
+   "range": 0.25,
+   "prefers": null,
+   "prefers_building": "Air Defense",
+   "flying": true
+  },
+  "4000067": {
+   "name": "Super Bowler",
+   "range": 3.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000068": {
+   "name": "Wall Wrecker",
+   "range": 1.5,
+   "prefers": "Wall",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000069": {
+   "name": "Battle Blimp",
+   "range": 1.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000070": {
+   "name": "Stone Slammer",
+   "range": 0.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000071": {
+   "name": "Siege Barracks",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000072": {
+   "name": "Log Launcher",
+   "range": 1.0,
+   "prefers": "Wall",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000073": {
+   "name": "Flame Flinger",
+   "range": 10.05,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000074": {
+   "name": "Battle Drill",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000075": {
+   "name": "Troop Launcher",
+   "range": 80.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000076": {
+   "name": "Longshot",
+   "range": 11.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000077": {
+   "name": "Smasher",
+   "range": 1.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000078": {
+   "name": "Ice Wizard",
+   "range": 3.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000079": {
+   "name": "Battle Ram",
+   "range": 0.6,
+   "prefers": "Wall",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000080": {
+   "name": "Battle Ram Barbarian",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000081": {
+   "name": "Royal Ghost",
+   "range": 0.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000082": {
+   "name": "Pumpkin Barbarian Armored",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000083": {
+   "name": "Pumpkin Barbarian Bare",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000084": {
+   "name": "Giant Skeleton",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000085": {
+   "name": "Skeleton Barrel",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000086": {
+   "name": "MECHA",
+   "range": 0.6,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000087": {
+   "name": "Party Wizard",
+   "range": 3.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000088": {
+   "name": "Ram Rider",
+   "range": 3.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000089": {
+   "name": "Barcher",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000090": {
+   "name": "Witch Golem",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000091": {
+   "name": "Witch Golem Skeleton",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000092": {
+   "name": "Witch Golem Big Boy",
+   "range": 1.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000093": {
+   "name": "Hog Wizard",
+   "range": 2.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000094": {
+   "name": "Lavaloon",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": "Air Defense",
+   "flying": true
+  },
+  "4000095": {
+   "name": "Lavaloon Pup",
+   "range": 2.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000096": {
+   "name": "COOKIE",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000097": {
+   "name": "Firecracker",
+   "range": 6.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000098": {
+   "name": "Azure Dragon",
+   "range": 2.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000099": {
+   "name": "Barbarian Kicker",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000100": {
+   "name": "Giant Thrower",
+   "range": 0.7,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000101": {
+   "name": "Broom Witch",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": "Wizard Tower",
+   "flying": true
+  },
+  "4000102": {
+   "name": "Witch Spirit",
+   "range": 2.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000103": {
+   "name": "Ice Minion",
+   "range": 1.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000104": {
+   "name": "Tax Collector",
+   "range": 0.4,
+   "prefers": "Resource",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000105": {
+   "name": "Snake Barrel",
+   "range": 0.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000106": {
+   "name": "Snake",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000107": {
+   "name": "Giant Giant",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000108": {
+   "name": "KANE",
+   "range": 1.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000109": {
+   "name": "Reborn KANE",
+   "range": 1.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000110": {
+   "name": "Disarmer",
+   "range": 0.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000111": {
+   "name": "Defensive Disarmer",
+   "range": 0.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000112": {
+   "name": "YEETer",
+   "range": 6.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000113": {
+   "name": "Tribal Tag Team",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000114": {
+   "name": "Defensive YEETer",
+   "range": 6.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000115": {
+   "name": "Defensive Tribal Tag Team",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000116": {
+   "name": "Event Meteor Golem",
+   "range": 5.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000117": {
+   "name": "Event Meteormite",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000118": {
+   "name": "Tutorial Goblin",
+   "range": 0.4,
+   "prefers": "Resource",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000119": {
+   "name": "Tutorial Barbarian",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000120": {
+   "name": "Golden Dragon",
+   "range": 2.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000121": {
+   "name": "MOMMA",
+   "range": 1.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000122": {
+   "name": "Mega COOKIE",
+   "range": 1.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000123": {
+   "name": "Defending Builder",
+   "range": 0.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000124": {
+   "name": "Icemite",
+   "range": 2.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000125": {
+   "name": "Booger",
+   "range": 0.9,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000126": {
+   "name": "Spell Shielded Skeleton",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000127": {
+   "name": "Spell Unshielded Skeleton",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000128": {
+   "name": "Spell Bat",
+   "range": 0.3,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000129": {
+   "name": "BouncingFrostmite",
+   "range": 2.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000130": {
+   "name": "Totem",
+   "range": 0.01,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000131": {
+   "name": "Trap Skeleton",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000132": {
+   "name": "Trap Air Skeleton",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000133": {
+   "name": "Trap Minion",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000134": {
+   "name": "BK Equipment Snake",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000135": {
+   "name": "MP Equipment Henchman",
+   "range": 1.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000136": {
+   "name": "GW Equipment Lavaloon",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": "Air Defense",
+   "flying": true
+  },
+  "4000137": {
+   "name": "GW Equipment Lavaloon Pup",
+   "range": 2.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000138": {
+   "name": "Prototype3",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000139": {
+   "name": "Ruin Witch",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000140": {
+   "name": "Prototype4",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000141": {
+   "name": "Prototype5",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000142": {
+   "name": "Prototype6",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000143": {
+   "name": "Prototype7",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000144": {
+   "name": "Ruin Knight",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000145": {
+   "name": "Prototype8",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000146": {
+   "name": "Prototype9",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000147": {
+   "name": "Prototype10",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000148": {
+   "name": "Prototype11",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000149": {
+   "name": "Prototype12",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000150": {
+   "name": "Prototype13",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000151": {
+   "name": "Prototype14",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000152": {
+   "name": "Prototype15",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000153": {
+   "name": "Prototype16",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000154": {
+   "name": "Prototype17",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000155": {
+   "name": "Unused2",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000156": {
+   "name": "Unused3",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000157": {
+   "name": "Guardian Eagle",
+   "range": 50.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000158": {
+   "name": "Guardian Giga Inferno",
+   "range": 7.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000159": {
+   "name": "Guardian Assassins",
+   "range": 3.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000160": {
+   "name": "Guardian Reviver",
+   "range": 1.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000161": {
+   "name": "Unused4",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000162": {
+   "name": "DEPRECATED",
+   "range": 0.6,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000163": {
+   "name": "BB Raged Barbarian",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000164": {
+   "name": "BB Sneaky Archer",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000165": {
+   "name": "BB Boxer Giant",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000166": {
+   "name": "BB Beta Minion",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000167": {
+   "name": "BB Bomber",
+   "range": 3.5,
+   "prefers": "Wall",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000168": {
+   "name": "BB Baby Dragon",
+   "range": 2.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000169": {
+   "name": "BB Cannon Cart",
+   "range": 4.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000170": {
+   "name": "BB Night Witch",
+   "range": 4.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000171": {
+   "name": "BB Bat",
+   "range": 0.3,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000172": {
+   "name": "BB Enraged Bat",
+   "range": 0.3,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000173": {
+   "name": "BB Drop Ship",
+   "range": 0.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000174": {
+   "name": "BB Drop Ship Skeleton",
+   "range": 0.4,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000175": {
+   "name": "BB Power PEKKA",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000176": {
+   "name": "BB Hog Glider",
+   "range": 0.5,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000177": {
+   "name": "BB Hog Rider",
+   "range": 1.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000178": {
+   "name": "BB Electrofire Wizard",
+   "range": 3.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000179": {
+   "name": "BB Zappy",
+   "range": 2.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000180": {
+   "name": "BB MovingCannonSecondary",
+   "range": 5.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000181": {
+   "name": "Guardian Sniffer",
+   "range": 10.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000182": {
+   "name": "Guardian Builder",
+   "range": 0.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000183": {
+   "name": "Guardian Logger",
+   "range": 7.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000184": {
+   "name": "Guardian Returner",
+   "range": 10.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000185": {
+   "name": "Elephant",
+   "range": 0.8,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000186": {
+   "name": "Rider",
+   "range": 0.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000187": {
+   "name": "Air Troop Launcher",
+   "range": 5.5,
+   "prefers": "Any Building",
+   "prefers_building": null,
+   "flying": true
+  },
+  "4000188": {
+   "name": "UnusedSiegePrototype",
+   "range": 1.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000189": {
+   "name": "Elephant Rider",
+   "range": 0.8,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000190": {
+   "name": "Undead Wrestler Big Boy",
+   "range": 1.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000191": {
+   "name": "Ruin Witch_DEF",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000192": {
+   "name": "UndeadWrestler",
+   "range": 0.8,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000193": {
+   "name": "Tiny Totem",
+   "range": 0.01,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000194": {
+   "name": "Totem Thrower",
+   "range": 6.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000195": {
+   "name": "Barcher Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000196": {
+   "name": "Giant Wizard Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000197": {
+   "name": "Wall Breaker Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000198": {
+   "name": "Minion Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000199": {
+   "name": "Balloon Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000200": {
+   "name": "Golemwitch Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000201": {
+   "name": "Hog Rider Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000202": {
+   "name": "Miner Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000203": {
+   "name": "Healer Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000204": {
+   "name": "PEKKA Etitan Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000205": {
+   "name": "Dragon Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000206": {
+   "name": "Baby Dragon Squad",
+   "range": 0.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000207": {
+   "name": "Seasonal Defense Spear Goblin",
+   "range": 2.75,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000208": {
+   "name": "Christmas Yeti",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000209": {
+   "name": "ChristmasYetiMite",
+   "range": 2.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000210": {
+   "name": "FireGoat",
+   "range": 1.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000211": {
+   "name": "FireGoatMini",
+   "range": 0.8,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "4000212": {
+   "name": "FireGoatAdult",
+   "range": 1.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false
+  },
+  "28000000": {
+   "name": "Barbarian King",
+   "range": 1.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false,
+   "hero": true
+  },
+  "28000001": {
+   "name": "Archer Queen",
+   "range": 5.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false,
+   "hero": true
+  },
+  "28000002": {
+   "name": "Grand Warden",
+   "range": 7.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false,
+   "hero": true
+  },
+  "28000003": {
+   "name": "BB Battle Machine",
+   "range": 1.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": false,
+   "hero": true
+  },
+  "28000004": {
+   "name": "Royal Champion",
+   "range": 3.0,
+   "prefers": "Defense",
+   "prefers_building": null,
+   "flying": false,
+   "hero": true
+  },
+  "28000005": {
+   "name": "BB Battle Copter",
+   "range": 6.0,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true,
+   "hero": true
+  },
+  "28000006": {
+   "name": "Minion Prince",
+   "range": 4.5,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true,
+   "hero": true
+  },
+  "28000007": {
+   "name": "Dragon Duke",
+   "range": 1.25,
+   "prefers": null,
+   "prefers_building": null,
+   "flying": true,
+   "hero": true
+  }
+ },
+ "classes": {
+  "Town Hall": "Town Hall",
+  "Clan Castle": "Army",
+  "Gold Storage": "Resource",
+  "Elixir Storage": "Resource",
+  "Dark Elixir Storage": "Resource",
+  "Gold Mine": "Resource",
+  "Elixir Collector": "Resource",
+  "Dark Elixir Drill": "Resource",
+  "Army Camp": "Army",
+  "Laboratory": "Army",
+  "Barracks": "Army",
+  "Dark Barracks": "Army",
+  "Spell Factory": "Army",
+  "Dark Spell Factory": "Army",
+  "Siege Workshop": "Army",
+  "Hero Hall": "Army",
+  "Pet House": "Army",
+  "Blacksmith": "Army",
+  "Builders Hut": "Worker",
+  "BOBs Hut": "Worker2",
+  "Helper Hut": "Helper",
+  "Wall": "Wall",
+  "Cannon": "Defense",
+  "Archer Tower": "Defense",
+  "Mortar": "Defense",
+  "Air Defense": "Defense",
+  "Wizard Tower": "Defense",
+  "Hidden Tesla": "Defense",
+  "Air Sweeper": "Defense",
+  "Bomb Tower": "Defense",
+  "X-Bow": "Defense",
+  "Inferno Tower": "Defense",
+  "Eagle Artillery": "Defense",
+  "Scattershot": "Defense",
+  "Spell Tower": "Defense",
+  "Monolith": "Defense",
+  "Multi Archer Tower": "Defense",
+  "Ricochet Cannon": "Defense",
+  "Multi Gear Tower": "Defense",
+  "Firespitter": "Defense",
+  "Revenge Tower": "Defense",
+  "Super Wizard Tower": "Defense",
+  "Crafting Station": "Defense",
+  "Barbarian King Altar": "NonFunctional",
+  "Archer Queen Altar": "NonFunctional",
+  "Grand Warden Altar": "NonFunctional",
+  "Royal Champion Altar": "NonFunctional",
+  "Communications mast": "Npc",
+  "Goblin Hall": "Npc Town Hall",
+  "Goblin Hut": "Npc",
+  "Tutorial Cannon": "Npc",
+  "Goblin Castle": "Npc",
+  "Foreboding Cave": "Npc",
+  "Goblin Boss TH": "Npc Town Hall",
+  "TroopCage": "Npc",
+  "DragonLair": "Npc",
+  "SpellCage": "Npc",
+  "PEKKAs Playhouse": "Npc",
+  "Sour Elixir Cauldron": "Resource",
+  "PetCage": "Npc",
+  "DefenseTroopCage": "Npc",
+  "DirectHeroChallengeMainBuilding": "Npc",
+  "GenericSpellCage": "Npc",
+  "GenericTroopCage": "Npc",
+  "DefenseGenericTroopCage": "Npc",
+  "DirectHeroChallengeGenericMainBuilding": "Npc",
+  "Town Hall 18 Teaser": "NonFunctional",
+  "Town Hall 17 Upgrading": "NonFunctional",
+  "Unused2": "Defense",
+  "Unused3": "Defense",
+  "Unused4": "Defense",
+  "Unused5": "Defense",
+  "Unused6": "Defense",
+  "BB Builder Hall": "BB Builder Hall",
+  "BB Gold Storage": "Resource",
+  "BB Elixir Storage": "Resource",
+  "BB Gold Mine": "Resource",
+  "BB Elixir Collector": "Resource",
+  "BB Army Camp": "Army",
+  "BB Reinforcement Camp": "Army",
+  "BB Star Laboratory": "Army",
+  "BB Barracks": "Army",
+  "BB OTTOs Outpost": "BB Builder Hall",
+  "BB Healing Hut": "Army",
+  "BB BOB Control": "Resource",
+  "BB Gem Mine": "Resource",
+  "BB Clock Tower": "Resource",
+  "BB Battle Machine Altar": "Army",
+  "BB Battle Copter Altar": "Army",
+  "BB Wall": "Wall",
+  "BB Cannon": "Defense",
+  "BB Archer Tower": "Defense",
+  "BB Double Cannon": "Defense",
+  "BB Firecrackers": "Defense",
+  "BB Crusher": "Defense",
+  "BB Hidden Tesla": "Defense",
+  "BB Guard Post": "Army",
+  "BB Air Bombs": "Defense",
+  "BB Multi Mortar": "Defense",
+  "BB Roaster": "Defense",
+  "BB Giant Cannon": "Defense",
+  "BB Mega Tesla": "Defense",
+  "BB Lava Launcher": "Defense",
+  "BB X-Bow": "Defense",
+  "BB Builders Hut": "Worker",
+  "Guardian Building": "Army",
+  "Squad Barracks": "Army",
+  "Spiky Tower": "Defense",
+  "Firecracker Tower": "Defense"
+ }
+}

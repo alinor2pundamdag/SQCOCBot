@@ -1,0 +1,98 @@
+[
+ {
+  "code": "es",
+  "native": "Español",
+  "en": "Spanish",
+  "region": "am"
+ },
+ {
+  "code": "pt",
+  "native": "Português",
+  "en": "Portuguese",
+  "region": "am"
+ },
+ {
+  "code": "fr",
+  "native": "Français",
+  "en": "French",
+  "region": "eu"
+ },
+ {
+  "code": "de",
+  "native": "Deutsch",
+  "en": "German",
+  "region": "eu"
+ },
+ {
+  "code": "it",
+  "native": "Italiano",
+  "en": "Italian",
+  "region": "eu"
+ },
+ {
+  "code": "nl",
+  "native": "Nederlands",
+  "en": "Dutch",
+  "region": "eu"
+ },
+ {
+  "code": "pl",
+  "native": "Polski",
+  "en": "Polish",
+  "region": "eu"
+ },
+ {
+  "code": "ru",
+  "native": "Русский",
+  "en": "Russian",
+  "region": "eu"
+ },
+ {
+  "code": "tr",
+  "native": "Türkçe",
+  "en": "Turkish",
+  "region": "eu"
+ },
+ {
+  "code": "hi",
+  "native": "हिन्दी",
+  "en": "Hindi",
+  "region": "as"
+ },
+ {
+  "code": "zh",
+  "native": "简体中文",
+  "en": "Chinese",
+  "region": "as"
+ },
+ {
+  "code": "ja",
+  "native": "日本語",
+  "en": "Japanese",
+  "region": "as"
+ },
+ {
+  "code": "ko",
+  "native": "한국어",
+  "en": "Korean",
+  "region": "as"
+ },
+ {
+  "code": "id",
+  "native": "Bahasa Indonesia",
+  "en": "Indonesian",
+  "region": "as"
+ },
+ {
+  "code": "vi",
+  "native": "Tiếng Việt",
+  "en": "Vietnamese",
+  "region": "as"
+ },
+ {
+  "code": "th",
+  "native": "ไทย",
+  "en": "Thai",
+  "region": "as"
+ }
+]

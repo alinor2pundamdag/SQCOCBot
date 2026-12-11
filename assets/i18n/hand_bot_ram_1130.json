@@ -1,0 +1,19 @@
+{
+ "_note": "Hand-written by Claude 2026-11-30 (Bot Manager: bot and MEmu RAM shown apart). No translation tools. Applied by i18n/add_hand_texts.py.",
+ "es": {"Bot uses": "El bot usa", "MEmu uses": "MEmu usa", "app windows + bot": "ventanas de la app + bot"},
+ "pt": {"Bot uses": "O bot usa", "MEmu uses": "O MEmu usa", "app windows + bot": "janelas do app + bot"},
+ "fr": {"Bot uses": "Le bot utilise", "MEmu uses": "MEmu utilise", "app windows + bot": "fenêtres de l’app + bot"},
+ "de": {"Bot uses": "Bot nutzt", "MEmu uses": "MEmu nutzt", "app windows + bot": "App-Fenster + Bot"},
+ "it": {"Bot uses": "Il bot usa", "MEmu uses": "MEmu usa", "app windows + bot": "finestre dell’app + bot"},
+ "nl": {"Bot uses": "Bot gebruikt", "MEmu uses": "MEmu gebruikt", "app windows + bot": "app-vensters + bot"},
+ "pl": {"Bot uses": "Bot używa", "MEmu uses": "MEmu używa", "app windows + bot": "okna aplikacji + bot"},
+ "ru": {"Bot uses": "Бот использует", "MEmu uses": "MEmu использует", "app windows + bot": "окна приложения + бот"},
+ "tr": {"Bot uses": "Botun kullandığı", "MEmu uses": "MEmu kullanımı", "app windows + bot": "uygulama pencereleri + bot"},
+ "hi": {"Bot uses": "बॉट उपयोग", "MEmu uses": "MEmu उपयोग", "app windows + bot": "ऐप विंडो + बॉट"},
+ "zh": {"Bot uses": "机器人占用", "MEmu uses": "MEmu 占用", "app windows + bot": "应用窗口 + 机器人"},
+ "ja": {"Bot uses": "ボットの使用量", "MEmu uses": "MEmu の使用量", "app windows + bot": "アプリ画面 + ボット"},
+ "ko": {"Bot uses": "봇 사용량", "MEmu uses": "MEmu 사용량", "app windows + bot": "앱 창 + 봇"},
+ "id": {"Bot uses": "Bot memakai", "MEmu uses": "MEmu memakai", "app windows + bot": "jendela aplikasi + bot"},
+ "vi": {"Bot uses": "Bot dùng", "MEmu uses": "MEmu dùng", "app windows + bot": "cửa sổ ứng dụng + bot"},
+ "th": {"Bot uses": "บอทใช้", "MEmu uses": "MEmu ใช้", "app windows + bot": "หน้าต่างแอป + บอท"}
+}

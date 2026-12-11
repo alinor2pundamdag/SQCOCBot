@@ -1,0 +1,4092 @@
+{
+ "by_extension": {
+  "csv": 2,
+  "ico": 1,
+  "json": 30,
+  "png": 2,
+  "svg": 2,
+  "ttf": 2,
+  "txt": 2,
+  "webp": 976
+ },
+ "counts": {
+  "catalogs": 4,
+  "data": 4,
+  "i18n": 19,
+  "images": 989,
+  "settings": 1
+ },
+ "files": {
+  "catalogs/building_catalog.json": {
+   "sha256": "766e64218ffa2ffa91ef406d58ae7f3415545162b4f1ee6b6db229e2a61507fd",
+   "size": 699
+  },
+  "catalogs/clan_games_catalog.json": {
+   "sha256": "a3d6627e858c4355df1ac54ecfe6c2c69aaf937a44b19839eaea76baa518bdf5",
+   "size": 73552
+  },
+  "catalogs/clan_games_tasks.csv": {
+   "sha256": "8aacf61c0522fe5aaf56df5005a1bc04825337b35836e1ad7f0c0c1ec838ca6f",
+   "size": 155734
+  },
+  "catalogs/clan_games_texts.csv": {
+   "sha256": "abc1a396f6025d400d84a8527b803e2951dc0b66031b178fe6f57cb3d8a43a20",
+   "size": 49508
+  },
+  "data/defense-ranges.json": {
+   "sha256": "c5baea35c42a413d333b3cd9b53e9f28147ba743a4ff39f1ca6f45a38bfd7215",
+   "size": 1467
+  },
+  "data/game-names-19.32.4.json": {
+   "sha256": "81359f3c628f44ec348c4b3f3455110f43a6f58dc2dd9df0eeae39dcf4c49779",
+   "size": 8702
+  },
+  "data/spell-data.json": {
+   "sha256": "ae110d626da1efd193e323dafab42a822c02e9af2e2f514db21327380dfbc1f3",
+   "size": 235
+  },
+  "data/troop-targets.json": {
+   "sha256": "14cc735bd5ae2fdad93e7e3c71ba721790a0cab2c6a703aad7003c392d7a766e",
+   "size": 33158
+  },
+  "i18n/de.json": {
+   "sha256": "17d17c20bec7778afa16c8c283da145d1be7a176239630494f8c57731b530f8d",
+   "size": 137458
+  },
+  "i18n/es.json": {
+   "sha256": "f46e785ffc3a10f4f9510adbcb403a2301cb51602ec34eeeade18f2da42d51ec",
+   "size": 136879
+  },
+  "i18n/fr.json": {
+   "sha256": "84bbb5995f21269bdb8e444b42c3c3226d0f897458aae1ecf4e5b4d7bf756914",
+   "size": 142536
+  },
+  "i18n/hand_bot_ram_1130.json": {
+   "sha256": "c441c4dd4d7a8e022c067983b62d877e062841dbb11fc8dcfcf402b714a08afd",
+   "size": 2075
+  },
+  "i18n/hand_qml_review_1130.json": {
+   "sha256": "bae11c6462e0fcb8f0e679c322daab5d3137ada29aff5a857d81f078ad4e2f98",
+   "size": 13043
+  },
+  "i18n/hi.json": {
+   "sha256": "c23e4b2a2a2f934e7618376af8004b4893948b64d7c8a60be04e6329b4d67ba0",
+   "size": 218884
+  },
+  "i18n/id.json": {
+   "sha256": "6175e89810da351f1919d355667f31ef22371b7479840a3da3ddd9d02c560a9d",
+   "size": 126724
+  },
+  "i18n/it.json": {
+   "sha256": "54645a8aaf838a1dfaceccfaf1572713879fdc04353ef931c80bd095fe31c39e",
+   "size": 135888
+  },
+  "i18n/ja.json": {
+   "sha256": "3b503ede19d23514a1423d3567167649fa34d34bf9ac0e5c66501eeae01a6e24",
+   "size": 157575
+  },
+  "i18n/ko.json": {
+   "sha256": "b6555d57e98fb4b005156ba50f29ce0d86e60348aae78015ef64634619774aaf",
+   "size": 139194
+  },
+  "i18n/languages.json": {
+   "sha256": "3d3aa0f9ff0921c86829a1c7a2cff43162cffa934550229803f1ef5730853b22",
+   "size": 1368
+  },
+  "i18n/nl.json": {
+   "sha256": "65c296646d0fa90f105938d92326c1a3088277fb10aaf4c12765aa76af72b076",
+   "size": 128054
+  },
+  "i18n/pl.json": {
+   "sha256": "9c9613c073a8507a981bebfccbe0b26e9def8c41ba54a7b77cddcaf16919d168",
+   "size": 131118
+  },
+  "i18n/pt.json": {
+   "sha256": "ce0e9ce36cfda9514ebcdb5302f1edb190a7886c5022a0016e80ec16ffb3568d",
+   "size": 134768
+  },
+  "i18n/ru.json": {
+   "sha256": "74712f01eabec21bf84b63c66fc2ace713d83f60003cfb05c22ade7448998018",
+   "size": 182819
+  },
+  "i18n/th.json": {
+   "sha256": "e661623ff3f5287a34f65173f2162485f1cc3cb286247a7401a392287a38280d",
+   "size": 208706
+  },
+  "i18n/tr.json": {
+   "sha256": "d2a29bce0508b8e0f0c4e0148c48916db7ec18a780167d59f77991c1937dfbef",
+   "size": 131537
+  },
+  "i18n/vi.json": {
+   "sha256": "1bbb2c18b854d9e91d420090f449ab4d28a6e4b150f2fd8aaae6971cb3375a9f",
+   "size": 142687
+  },
+  "i18n/zh.json": {
+   "sha256": "3e631bf41a9abdcdacc27a127bc403bda912f647e650d879ea883f7200ef0340",
+   "size": 122642
+  },
+  "images/app.ico": {
+   "sha256": "ef630956d272986ff037250803200f4712329ec245c9d354237eb1673c7ba94f",
+   "size": 113054
+  },
+  "images/builder_hall/level_01.webp": {
+   "sha256": "0ae342c86c55a6d5d58add5913a5bc7855eea224be1b7fae9b5c17079b7d9104",
+   "size": 5958
+  },
+  "images/builder_hall/level_02.webp": {
+   "sha256": "14c2ca82f69a0856144a941cd830a57156dce610f62222a71f261966b84c3d63",
+   "size": 6076
+  },
+  "images/builder_hall/level_03.webp": {
+   "sha256": "f5f8f77a4e894c5a5e8949527a4232ede721e3389308818577dc6ae5cbe9f0ab",
+   "size": 6108
+  },
+  "images/builder_hall/level_04.webp": {
+   "sha256": "4c436df5f4d086e9212637da1b5a29e36354dfb059d26b9289a44cf49c6cb2f7",
+   "size": 6074
+  },
+  "images/builder_hall/level_05.webp": {
+   "sha256": "b739a2482db4621f7c34351b776651364d7e8e1f1844c8b069fc394f2d050227",
+   "size": 6308
+  },
+  "images/builder_hall/level_06.webp": {
+   "sha256": "fd2039b71d771948a54f583e0cc235975b8e2d0f8f1c867c64170ed0d4447c0d",
+   "size": 5974
+  },
+  "images/builder_hall/level_07.webp": {
+   "sha256": "ae6a47854336753f0847eb824ea44b84e41f8c8a3f23b52be58dc31652326980",
+   "size": 5898
+  },
+  "images/builder_hall/level_08.webp": {
+   "sha256": "1b3797e72d4a84bd6a24183bb09e9967b157726a1ba55f711c4307478b92438f",
+   "size": 5414
+  },
+  "images/builder_hall/level_09.webp": {
+   "sha256": "8bba0426a629b4cb181ddb0463b60c2604b0e171b703885d7931d8e89ca75205",
+   "size": 5520
+  },
+  "images/builder_hall/level_10.webp": {
+   "sha256": "3581c3d1241830e46829cb1dfb53b753b4ce0ab9b6640c053d08e5394261cea5",
+   "size": 6950
+  },
+  "images/buildings/barracks.webp": {
+   "sha256": "e9f1b178fe860d5bdbdc52c7695c4c7d4c1a8be0085e3d3705b8269facf3673b",
+   "size": 4900
+  },
+  "images/buildings/bb_air_bombs.webp": {
+   "sha256": "60d1dddbb214bc6d0a6cbdbfd2b033b226525563a94bd506f2c301e580e62f80",
+   "size": 2758
+  },
+  "images/buildings/bb_archer_tower.webp": {
+   "sha256": "b6a2eec1c00badee668fa70273d69c292775ac322b5118c997d89823778968bb",
+   "size": 2414
+  },
+  "images/buildings/bb_army_camp.webp": {
+   "sha256": "33ea7d596bc380c28d75ab6b8d0607a60571cb1823dc0a373ef696e17e812f1f",
+   "size": 2744
+  },
+  "images/buildings/bb_builder_hall.webp": {
+   "sha256": "da64a794aa2c812eb3c9aab8ed3b9e618409b9033644a8fd31479ba2cc6dd67a",
+   "size": 5248
+  },
+  "images/buildings/bb_cannon.webp": {
+   "sha256": "6960fe9e03db57993f0c5a385a0943ef89a88f985cc04a88cc60f64589fe53d5",
+   "size": 2094
+  },
+  "images/buildings/bb_clock_tower.webp": {
+   "sha256": "3b1d91cb683fdd5548abb4f59bd0e30ce170d77c7adb0024e664a71fe42fe18f",
+   "size": 4176
+  },
+  "images/buildings/bb_crusher.webp": {
+   "sha256": "b601ffd2cd1de2e932b8ef3836ae451301ed6236bca9fcc1166980add347144e",
+   "size": 2362
+  },
+  "images/buildings/bb_double_cannon.webp": {
+   "sha256": "a795dd60500855cebacd4069bb8b2aa8d52e59c1aed29703af034a474a288c3a",
+   "size": 1886
+  },
+  "images/buildings/bb_elixir_collector.webp": {
+   "sha256": "23bbf8b0327f0a26233751bc32e115a85a78d22aeeb940447558386c34ee4006",
+   "size": 4404
+  },
+  "images/buildings/bb_elixir_storage.webp": {
+   "sha256": "489315051eb0a4535a544dac5248411eab8b41c7cf63f89827885dd8b1f517e4",
+   "size": 3360
+  },
+  "images/buildings/bb_gem_mine.webp": {
+   "sha256": "94011eedd7aa5422fa46aceb84b734ada00d454f14763cfe1f7e35de7c20370e",
+   "size": 3860
+  },
+  "images/buildings/bb_giant_cannon.webp": {
+   "sha256": "57a74f0c342f904fa75b04b9cb7b0597f740ec700d30cf51ea3b4d0a5b6c4c79",
+   "size": 2248
+  },
+  "images/buildings/bb_gold_mine.webp": {
+   "sha256": "878c51913ad7146779f20df7d5e35627b7d48f7aad70a1889a83a0993bd70758",
+   "size": 3454
+  },
+  "images/buildings/bb_gold_storage.webp": {
+   "sha256": "81977c21cea6826823c577af2c34ba076923bedbc3e07b831630f34d018dbbc6",
+   "size": 2110
+  },
+  "images/buildings/bb_lava_launcher.webp": {
+   "sha256": "1bbad9c926533a456bdec53a9c84d5f5ce6703fc0d898acfc7f9c5ce5429f0b0",
+   "size": 2510
+  },
+  "images/buildings/bb_mega_mine.webp": {
+   "sha256": "16b869bff9bc8acf33ae5a35f13f9e19fbe0029541328c38abc737075914374d",
+   "size": 2148
+  },
+  "images/buildings/bb_mega_tesla.webp": {
+   "sha256": "bf63a0251cc027cb8d1acc142a7de163a2cf1bc97fece8fe21b0c195098ab079",
+   "size": 2220
+  },
+  "images/buildings/bb_mine.webp": {
+   "sha256": "c5b277ec5cb56839ad09086430f146f637bf81f7090c8086dd76c65e17620599",
+   "size": 2196
+  },
+  "images/buildings/bb_multi_mortar.webp": {
+   "sha256": "a73a7b82525bddc1e8d8a32d0ac8fc5403ab378e093cfefb986bca661702d4b5",
+   "size": 2256
+  },
+  "images/buildings/bb_reinforcement_camp.webp": {
+   "sha256": "63067ef5a7862afeb0e6270a699768c0a8e203da00488833b718f9d002bfedfe",
+   "size": 3728
+  },
+  "images/buildings/bb_roaster.webp": {
+   "sha256": "1be56b0f91c7652f85e4eb56a7482853abce697b864f6936e4aa6b89690b9f7f",
+   "size": 2088
+  },
+  "images/buildings/bb_star_laboratory.webp": {
+   "sha256": "69c088bf79d6e940115575d98bbd661605c21e898613f8e18bc0065927964ee1",
+   "size": 4742
+  },
+  "images/buildings/bb_wall.webp": {
+   "sha256": "3d7d6fcb738bf5cb74e35819925492e45cf3b71b8d45d9a69081917759fbc09f",
+   "size": 1624
+  },
+  "images/buildings/cc_capital_hall.webp": {
+   "sha256": "bd14285e4b890cc854fc0baa894202a947a0e0d4d31a92c7c0cc1f544e50b349",
+   "size": 2476
+  },
+  "images/buildings/cc_district_hall.webp": {
+   "sha256": "b408cd6c97ca585d2bdee0d4f69ad623e36be39fa486e8ed63538db0f24fcd17",
+   "size": 2370
+  },
+  "images/buildings/clan_castle.webp": {
+   "sha256": "bcd41cf6382ea87324569feee396a5175594b1f12047690b570675663a2c6751",
+   "size": 4856
+  },
+  "images/buildings/hv_air_bomb.webp": {
+   "sha256": "affc5785e0144fc92b8e06e317743b001f61ebb8736945ab63d013e696552439",
+   "size": 3406
+  },
+  "images/buildings/hv_air_defense.webp": {
+   "sha256": "a7b8412fa6572a082ebcf18cace4f7067b6671f75faeef5389ce1fd0f68dca7a",
+   "size": 2568
+  },
+  "images/buildings/hv_air_sweeper.webp": {
+   "sha256": "064c942c7deba95b96d20c50f7c99a440f5753388bdbc5fc70d2d79f5a29e152",
+   "size": 4170
+  },
+  "images/buildings/hv_archer_tower.webp": {
+   "sha256": "be0ff0995d4cea4e8cfb65f087b0900b8abe133ef59f010e5a212bf471b770d1",
+   "size": 2486
+  },
+  "images/buildings/hv_army_camp.webp": {
+   "sha256": "4ae960707642c011303c6757df8cf73ecc579037071cf5312252e1ce1a0ccbf2",
+   "size": 2778
+  },
+  "images/buildings/hv_barracks.webp": {
+   "sha256": "f9b06ced6710272ee3c9008e9f941a35cdafc09300680a0e11a0a81e0b217785",
+   "size": 8162
+  },
+  "images/buildings/hv_blacksmith.webp": {
+   "sha256": "de3a6276a00c717dfd1e702c35bf73ae59b80c34fca907877a261f6cb029c078",
+   "size": 2994
+  },
+  "images/buildings/hv_bomb.webp": {
+   "sha256": "9174d364615157756f48662f355e52f02a700b0fd4ca0657c5200cf3f9f7e22e",
+   "size": 1978
+  },
+  "images/buildings/hv_bomb_tower.webp": {
+   "sha256": "5a6cb983f1e3ad613f78aabffdecd6fa641c7702b78fa6ab2d5d52637a5f4bdd",
+   "size": 5580
+  },
+  "images/buildings/hv_builders_hut.webp": {
+   "sha256": "13dc0e457793e67abc64ae07413979527ea9245f18623376410c1bc92ddbc006",
+   "size": 2518
+  },
+  "images/buildings/hv_cannon.webp": {
+   "sha256": "a2c34e501ab998507bc1a5c932213a0b16808124ade2b07085d1bcad03b05c97",
+   "size": 1698
+  },
+  "images/buildings/hv_dark_barracks.webp": {
+   "sha256": "b9f050a09a29c493f5d108ab421108ab29904b6c84819870e0df162816570f18",
+   "size": 6898
+  },
+  "images/buildings/hv_dark_elixir_drill.webp": {
+   "sha256": "a07b89abd6bb2546a26c4d1fa1b005f2703cfcac1a03008a78e5f5553c063b42",
+   "size": 3224
+  },
+  "images/buildings/hv_dark_elixir_storage.webp": {
+   "sha256": "7cd1ab5c4ea2a59e30c5a5c521c75a8d3af17d7b31c6c04d24dee9fd7c540858",
+   "size": 8190
+  },
+  "images/buildings/hv_dark_spell_factory.webp": {
+   "sha256": "315b2dbf768b9c77e3e7e66c1c7cdfbd4717f97c3152d7da5369b85497b8341b",
+   "size": 4978
+  },
+  "images/buildings/hv_eagle_artillery.webp": {
+   "sha256": "64af2e2a1cd28f665386a1b8d052c05106b114da3513adf4276bb249425082f7",
+   "size": 1980
+  },
+  "images/buildings/hv_elixir_collector.webp": {
+   "sha256": "d9970ac16a08f3b9807ae73eacf2252dac6ea8a891d426b23bb548d2f8451356",
+   "size": 2556
+  },
+  "images/buildings/hv_elixir_storage.webp": {
+   "sha256": "6d5b7c64c59581867cbb828aa9902ace683000fd225dd536498db86b9a7c1f88",
+   "size": 3126
+  },
+  "images/buildings/hv_firecracker_tower.webp": {
+   "sha256": "aa0a8a6df7c23838d0407e807bcf7996c87b93824c05241a92dc46ebeaa9090f",
+   "size": 7166
+  },
+  "images/buildings/hv_firespitter.webp": {
+   "sha256": "98f2a6e8bbccecf428c1dfe53b7941e111494c86801d61dd4b6d755ca5119a65",
+   "size": 8388
+  },
+  "images/buildings/hv_giant_bomb.webp": {
+   "sha256": "0f277d685907ea265862be5f0bcb28b2f6cb67a7836e59fac5c9138fb934a0e5",
+   "size": 2060
+  },
+  "images/buildings/hv_giga_bomb.webp": {
+   "sha256": "f22085e4a9913b6a98c84fd8d6f0c907859a64fb28822b4afbc0cc0e59c79e57",
+   "size": 3760
+  },
+  "images/buildings/hv_gold_mine.webp": {
+   "sha256": "4fe682dad8a0cda9e7e305ebfc7e5b0c8826858e678957a07b8f7e36b2363c88",
+   "size": 2308
+  },
+  "images/buildings/hv_gold_storage.webp": {
+   "sha256": "b20150ebfbc75d52f061b1702adfd763d21a7220199dbbfda022dbb14697c3b9",
+   "size": 2730
+  },
+  "images/buildings/hv_helper_hut.webp": {
+   "sha256": "ecafc1e526d15d2b5377b06f9e85d42d79040fcda912e7abd06a5e77520d556c",
+   "size": 2510
+  },
+  "images/buildings/hv_hero_hall.webp": {
+   "sha256": "36cd687a42167faf7d75d67447bf1287c1ab4f2c9bdccc7190c346448a84d6aa",
+   "size": 2558
+  },
+  "images/buildings/hv_hidden_tesla.webp": {
+   "sha256": "ae141eda4abe1f512907df4ee17317509c50380c333dec37ab9e5cd2aa23bd45",
+   "size": 4424
+  },
+  "images/buildings/hv_inferno_tower.webp": {
+   "sha256": "afa9e34a585b03fc36ad75108e6ba0ebeab063c418fc80a543b8d65aa9c623c2",
+   "size": 2118
+  },
+  "images/buildings/hv_laboratory.webp": {
+   "sha256": "87422fd6bc64ee32b8dca0ebb6a361eabca64ef0636d204369d810926fb2cbce",
+   "size": 2614
+  },
+  "images/buildings/hv_monolith.webp": {
+   "sha256": "dcffccb75deba5e298d3dd51bbfaf9c83ad7697a230065c141d8e8b9c20ea5dc",
+   "size": 2210
+  },
+  "images/buildings/hv_mortar.webp": {
+   "sha256": "9f9a13fecde108ac2a21917cb330a483ef59d1242d86a530386be8416a80d073",
+   "size": 2638
+  },
+  "images/buildings/hv_multi_archer_tower.webp": {
+   "sha256": "5de4304a9f687b310676fc9cbd35021d8e4e71ebf22a1accfa9f40b437413e8c",
+   "size": 8150
+  },
+  "images/buildings/hv_multi_gear_tower.webp": {
+   "sha256": "7eb5189a3143cd6eeeb1fe368ccfe4d2da03179b2def08f803ad75ccc2cbc5b3",
+   "size": 8012
+  },
+  "images/buildings/hv_pet_house.webp": {
+   "sha256": "0c354962b80fc4259db5d6240c446b75240196e8f06db9b27b37e5e7f1714675",
+   "size": 2680
+  },
+  "images/buildings/hv_revenge_tower.webp": {
+   "sha256": "d7159708a5fe69b79d73b8c23433f25f2ec131c6bdce0db8d40c15aa3fed89bf",
+   "size": 8398
+  },
+  "images/buildings/hv_ricochet_cannon.webp": {
+   "sha256": "1a5bfb0b4081fabecf7cce41727e34c1219c8c8db753e618bb22f5c22aa140b3",
+   "size": 6120
+  },
+  "images/buildings/hv_scattershot.webp": {
+   "sha256": "50a4426c38af91917eef39ef6a1304fd715451fc4cd6e12971f8a0db3c0a64cf",
+   "size": 2632
+  },
+  "images/buildings/hv_seeking_air_mine.webp": {
+   "sha256": "a899cd770d0aeb750674bb55b99b2921676c5130cfe2eaa86b06ba7c5d0edd46",
+   "size": 2534
+  },
+  "images/buildings/hv_siege_workshop.webp": {
+   "sha256": "5c1063f5dfd9f5a0273094a83a980e6d1dc2f792e8c5986603e135fc53e6f9b6",
+   "size": 3448
+  },
+  "images/buildings/hv_skeleton_trap.webp": {
+   "sha256": "4dd2f3d62531b1d1dd77551ae0695a8cec5e1cdaa82b503b5d64d79fcae99e70",
+   "size": 2062
+  },
+  "images/buildings/hv_spell_factory.webp": {
+   "sha256": "b5d8dd8f878723bd7d9354edab080a2851fc8a8eeaf804e76701697bf6c699d9",
+   "size": 2390
+  },
+  "images/buildings/hv_spell_tower.webp": {
+   "sha256": "372f3eb1a221c09ede75a8a58c14609d66970c6270c0c8fd2eef87de098c2d77",
+   "size": 4802
+  },
+  "images/buildings/hv_spiky_tower.webp": {
+   "sha256": "39bf1f90ee51e80bc62471db99cab6bfd491111a2f949c0913bfffb66388b995",
+   "size": 6214
+  },
+  "images/buildings/hv_spring_trap.webp": {
+   "sha256": "e6e9de2d7374233bcfb663af74c3ce54c72adde1c6e4da3efc2939a26c932d4c",
+   "size": 1978
+  },
+  "images/buildings/hv_super_wizard_tower.webp": {
+   "sha256": "a226b22f93534ae3ba5a6d371c5d7732ec4df00dd65c6f53b2c0e159c2d84c3f",
+   "size": 7828
+  },
+  "images/buildings/hv_tornado_trap.webp": {
+   "sha256": "15a7dcbb7ff739bc2f55aaebf672b25261855b2778ee52c91e64a9acc328508a",
+   "size": 1852
+  },
+  "images/buildings/hv_wall.webp": {
+   "sha256": "c0dd9291632c73b1e5843c505533a15d62c3a3ba53b819b4924788b25449e6cd",
+   "size": 1478
+  },
+  "images/buildings/hv_wizard_tower.webp": {
+   "sha256": "5c2c225d2ae9968786e86110a0be1d6aac5ac26ced2246c185a767a68b6fe319",
+   "size": 2482
+  },
+  "images/buildings/hv_x_bow.webp": {
+   "sha256": "e94e6aa2b2917b1c0d31aed8e2cf0f9c40a8d707ed9aeffe1c772d5bc83c7a29",
+   "size": 2562
+  },
+  "images/capital/army-camp.webp": {
+   "sha256": "1fcee204dca6c90d1e539d6ae2db19eaef83069f982ac485e6d2be95553b3aec",
+   "size": 8118
+  },
+  "images/capital/battle-ram.webp": {
+   "sha256": "b9e034201577c0a04ba0f5b0935a3c79325a465eb1f46f7dfad56eed74aa3641",
+   "size": 5258
+  },
+  "images/capital/capgold.webp": {
+   "sha256": "0028b941cccba242b9495159cd2d613a00c328c3f9e2938fb8956fdeb7258dd2",
+   "size": 1992
+  },
+  "images/capital/ch1.webp": {
+   "sha256": "8ad747c4a8baf1fe8e2245c765cc163d789e3107527e64dc1fa5cb0820382bbc",
+   "size": 5462
+  },
+  "images/capital/ch10.webp": {
+   "sha256": "5b74c2d28a6a8e1a1af1c2dad22d6b4fef9f7415fa40b5899644e3134a7292a8",
+   "size": 6178
+  },
+  "images/capital/ch2.webp": {
+   "sha256": "6b245d31adc7a72c255cae925728e784840a312fc65bbb5396537ef01e112b1c",
+   "size": 5382
+  },
+  "images/capital/ch3.webp": {
+   "sha256": "14f47efeb06e547f4a19ef8ee1dbedc8a52cb8f2bc18dff14e7a745b5069a767",
+   "size": 5494
+  },
+  "images/capital/ch4.webp": {
+   "sha256": "e1599d7090de22cab086755eb0c3b2462b706396cc5e34df8ffb5d6e6a06b304",
+   "size": 5504
+  },
+  "images/capital/ch5.webp": {
+   "sha256": "0bf03d7a138f3907a0176f0cfd230c32b6e3abc5886e7a4669b857eaeeb298ba",
+   "size": 6090
+  },
+  "images/capital/ch6.webp": {
+   "sha256": "fa76235369f82115fab0f226d77570555a5713c264ada40d9fd27c4d78734997",
+   "size": 5984
+  },
+  "images/capital/ch7.webp": {
+   "sha256": "f7b53335fbff311e3d1b8a647ee21332df9f72d93c140e92a1247641dd18e147",
+   "size": 6204
+  },
+  "images/capital/ch8.webp": {
+   "sha256": "bf9173d80515d291706cfe393721f534f569426953acba3edad680b32ddb5e21",
+   "size": 6108
+  },
+  "images/capital/ch9.webp": {
+   "sha256": "823b3eed6bcea1b26d4ed2cf5d1b4f040830b48952a2929b0f3916caa65813b6",
+   "size": 6082
+  },
+  "images/capital/dh1.webp": {
+   "sha256": "444d2911af4c52bf56d30b6aa097d7a89b0e3b1ea59d63c72a789b4869026b6d",
+   "size": 5194
+  },
+  "images/capital/dh2.webp": {
+   "sha256": "0ee23aa4c432023a40386285fba550ef08bd70d9e7863fb89561a4063123ca98",
+   "size": 5204
+  },
+  "images/capital/dh3.webp": {
+   "sha256": "a8d9bdc66e7b7f573718c4c71abaf2fbd958a0d3fa3d6ddad408b1ad2c9a86b7",
+   "size": 5336
+  },
+  "images/capital/dh4.webp": {
+   "sha256": "785f1e615e201076ba53e0db57c52366fb6c2fe2acf01f5f06a9a6c9431a9ea0",
+   "size": 5700
+  },
+  "images/capital/dh5.webp": {
+   "sha256": "4415788ddbd807f3fcb30bea1414f5451338cf8864f8886f5b0bdaa0f55f7dcf",
+   "size": 5790
+  },
+  "images/capital/flying-fortress.webp": {
+   "sha256": "f376ba2025b5337c00c00407510d49964bcf6c45edf07e48d74dedfca108ba02",
+   "size": 7762
+  },
+  "images/capital/gem.webp": {
+   "sha256": "37de302e54d1a4ee424aa06c7600fb62ef46257b64dd1878930d0c58b1f3f6e1",
+   "size": 434
+  },
+  "images/capital/hog-raiders.webp": {
+   "sha256": "2604ecdb814f9b12b0cbcf66ac456099eb15ad35a3ee9b7b01443022fa299e1e",
+   "size": 8550
+  },
+  "images/capital/inferno-dragon.webp": {
+   "sha256": "f3d723ad8b59e6c126e22a8864d317a2b8e83c9e149f66f9cfa9169acc1bb93d",
+   "size": 6900
+  },
+  "images/capital/medal.webp": {
+   "sha256": "3453a139d93c078a361474caaa0ecae8841feee9fec695e60f6b0c1a1ab7e6de",
+   "size": 2130
+  },
+  "images/capital/mega-sparky.webp": {
+   "sha256": "f03a8dcb0c6b2d87cfe9d4a4c66369deb076b01addbdd54c8259300098c46350",
+   "size": 6576
+  },
+  "images/capital/minion-horde.webp": {
+   "sha256": "476b12575db3b0d256ec71a3c93fabe1922f96ef56911b51ef503d3cc7f03961",
+   "size": 7394
+  },
+  "images/capital/mountain-golem.webp": {
+   "sha256": "2e52b2868e30cfd892f7e6e5a0cc47cf90e1b3efc90721861f90c8654b2a5b89",
+   "size": 6526
+  },
+  "images/capital/raid-cart.webp": {
+   "sha256": "1226e550998f3902f79f05a159cc3d2874f81226f58052634ae5cbda932e6544",
+   "size": 6374
+  },
+  "images/capital/rocket-balloons.webp": {
+   "sha256": "4b60f0f98285c979b7a190a30e081ff70d745cf45b9fd1aa790210dc7deae782",
+   "size": 9636
+  },
+  "images/capital/skeleton-barrels.webp": {
+   "sha256": "8947f81da0f9982f10aebed4ec06e9befc92a2748a7802158184aad1a43b25d9",
+   "size": 8260
+  },
+  "images/capital/sneaky-archers.webp": {
+   "sha256": "5610809958da601f328948f8a832d6beb9f9699db587d7e225b7a949464a5536",
+   "size": 6270
+  },
+  "images/capital/sp-frost.webp": {
+   "sha256": "f2b2b6864c3dd169762d72500b30cfee469661eb4473df7396ea822fa2002ca1",
+   "size": 5320
+  },
+  "images/capital/sp-graveyard.webp": {
+   "sha256": "43090399b7fda8eb517fc2d6e61c325a3f0996a77eef7cff88af7c3240c33b4c",
+   "size": 4902
+  },
+  "images/capital/sp-haste.webp": {
+   "sha256": "dad0d17f74a2806e4470017b9724c312a07664ed19f1f677a559372d47679756",
+   "size": 4764
+  },
+  "images/capital/sp-heal.webp": {
+   "sha256": "af2cbc7f86c28152fcef7c81ae13b5cf0e271458ee5d383e4f44193d0230bac2",
+   "size": 5244
+  },
+  "images/capital/sp-jump.webp": {
+   "sha256": "1b530f6dea5a3621b468bc0221bc4179e04fe3e520da6db3565f1b8074a5ba45",
+   "size": 3420
+  },
+  "images/capital/sp-lightning.webp": {
+   "sha256": "f800ad95e76e3c9aa4735c8b6e0c2026e3feaaee04408f2ddaf8ce34cabc76b9",
+   "size": 5304
+  },
+  "images/capital/sp-rage.webp": {
+   "sha256": "f0f2fd35dc2c941b847c652836bfc485a438b0ac63b7117a208edf03f68d81c4",
+   "size": 4890
+  },
+  "images/capital/spell-storage.webp": {
+   "sha256": "f14cc9efa1d8ea25f580ae33ddcb3a21feb8ba55b4b557a1da472e093c7f5ad3",
+   "size": 6848
+  },
+  "images/capital/super-barbarian.webp": {
+   "sha256": "65799d3ad14b40d4750f9e0b1e416b323d4b46f0b36b57d894635243bab86a66",
+   "size": 6874
+  },
+  "images/capital/super-dragon.webp": {
+   "sha256": "e8282e9b1136c61cd97f16faa2c8ce2be9b8f23b9c40ec17d111e5eebce498f2",
+   "size": 7364
+  },
+  "images/capital/super-giant.webp": {
+   "sha256": "2383e0f8717c6ac509602aec1476e40e9974a1ebe74cc6b103efe96819215460",
+   "size": 6180
+  },
+  "images/capital/super-miner.webp": {
+   "sha256": "f9590a81162202e668856616d23b5c1bcd38bbe07071af44f9528e81702bcb11",
+   "size": 5784
+  },
+  "images/capital/super-pekka.webp": {
+   "sha256": "5169bcabcb5f65502f4dd1d3fa57724d89a9b2d713b8af73c71ee7445a5a7bd5",
+   "size": 5876
+  },
+  "images/capital/super-wizard.webp": {
+   "sha256": "f4ceaa16dc5a362e79e03d0db035ea2f0e247e24291d32537df6aa215d95abdb",
+   "size": 6752
+  },
+  "images/clan_games/Builder_Collect_Stars_Icon.webp": {
+   "sha256": "a44b3e9a978002cf4ee0524bfc132147ef8506789f1f059b54421ff6d0d3fd35",
+   "size": 4772
+  },
+  "images/clan_games/Builder_Get_Destruction_Icon.webp": {
+   "sha256": "833b51676f074b1155203a7d818bff7adf045971eb4d099341357160b89b9d18",
+   "size": 4626
+  },
+  "images/clan_games/Deploy_Super_Troops_Icon.webp": {
+   "sha256": "ef024f2d1a18282b63aa88d441b59c67b07bcda5349de93b57fe5d70ec5318fd",
+   "size": 3258
+  },
+  "images/clan_games/Home_Collect_Stars_Icon.webp": {
+   "sha256": "fa122149834161e4b6900ae1968185edbaf3d33dfacb57421a927fe2583fc241",
+   "size": 4404
+  },
+  "images/clan_games/Home_Destroy_Buidings_Icon.webp": {
+   "sha256": "6a9608c526fb0e8d5277d20921e115d5a3b37517d7c834bfce90c3de28aa859c",
+   "size": 3204
+  },
+  "images/clan_games/Home_Destroy_Walls_Icon.webp": {
+   "sha256": "677c1d47cfe3f1d99b92d1c011c74d4e774c7d1fb000fad7206029b601032f1b",
+   "size": 2942
+  },
+  "images/clan_games/Home_Donate_Spells.webp": {
+   "sha256": "931eef9cd50d897c7119376df2bee1d8000a5168ccc23e3e914a5d6049755fb1",
+   "size": 4314
+  },
+  "images/clan_games/Home_Donate_Troops.webp": {
+   "sha256": "06c8c1b2e2367226dbbfdd945828d56d6cf71893fbf886aa4fdbb542268a7b71",
+   "size": 4610
+  },
+  "images/clan_games/Home_Get_DarkElixirtarget.webp": {
+   "sha256": "98b796ecd5049fa7df4ebb69ae55c6d7b2206fa4b1f6b156f8af7df7c3f148a3",
+   "size": 3270
+  },
+  "images/clan_games/Home_Get_Desturction_Icon.webp": {
+   "sha256": "fe4b1577670fa03e618a52e65cbf02ec951a4beab750cddb6a94dfe8c8973b49",
+   "size": 5236
+  },
+  "images/clan_games/Home_Get_Elixirtarget.webp": {
+   "sha256": "c8d45af47d44bd0ab54b93e9c26c3802479cb422ca0244a23457bac6abb42e2e",
+   "size": 1888
+  },
+  "images/clan_games/Home_Get_Goldtarget.webp": {
+   "sha256": "effa52400df008b4c761a06e736fb710c582661f1747af4fdf4db84859a49e35",
+   "size": 2574
+  },
+  "images/clan_games/Home_Loot_DarkElixir.webp": {
+   "sha256": "72995f1152fda9f6de7f061002ff6bf9fa8d411757710be0628d19749a2bd7ac",
+   "size": 3904
+  },
+  "images/clan_games/Home_Loot_Elixir.webp": {
+   "sha256": "5ff1d649ac83ec148e93a08b03c14128f182d3452bb2af026c03a7f288bc6519",
+   "size": 4182
+  },
+  "images/clan_games/Home_Loot_Gold.webp": {
+   "sha256": "d7f390bfc37d2fc391e33ca6608225c44c171d8b4f39136121577eae3d40f471",
+   "size": 4382
+  },
+  "images/clan_games/Home_Win_Battles_Icon.webp": {
+   "sha256": "93a152a6a68a796466305a458dac68c071f95c0bf0027aa64077d0e0a1fe6dcb",
+   "size": 4310
+  },
+  "images/clan_games/barbarian_kicker.webp": {
+   "sha256": "e94dc2db205994821c9635b98204ea598973c68e20cc767d67bd221e0f6d660a",
+   "size": 6118
+  },
+  "images/clan_games/bb_firecrackers.webp": {
+   "sha256": "add470e142f69964ce840cb6d05465eb15fd972af5eeed60a4f47e350d63775a",
+   "size": 4236
+  },
+  "images/clan_games/bb_guard_post.webp": {
+   "sha256": "3d4712d7cb8de45dfcc132c4043fbca6f507ce3053510205e919aa6827ffa68d",
+   "size": 4768
+  },
+  "images/css/bhimg-bh1.webp": {
+   "sha256": "0ae342c86c55a6d5d58add5913a5bc7855eea224be1b7fae9b5c17079b7d9104",
+   "size": 5958
+  },
+  "images/css/bhimg-bh10.webp": {
+   "sha256": "3581c3d1241830e46829cb1dfb53b753b4ce0ab9b6640c053d08e5394261cea5",
+   "size": 6950
+  },
+  "images/css/bhimg-bh2.webp": {
+   "sha256": "14c2ca82f69a0856144a941cd830a57156dce610f62222a71f261966b84c3d63",
+   "size": 6076
+  },
+  "images/css/bhimg-bh3.webp": {
+   "sha256": "f5f8f77a4e894c5a5e8949527a4232ede721e3389308818577dc6ae5cbe9f0ab",
+   "size": 6108
+  },
+  "images/css/bhimg-bh4.webp": {
+   "sha256": "4c436df5f4d086e9212637da1b5a29e36354dfb059d26b9289a44cf49c6cb2f7",
+   "size": 6074
+  },
+  "images/css/bhimg-bh5.webp": {
+   "sha256": "b739a2482db4621f7c34351b776651364d7e8e1f1844c8b069fc394f2d050227",
+   "size": 6308
+  },
+  "images/css/bhimg-bh6.webp": {
+   "sha256": "fd2039b71d771948a54f583e0cc235975b8e2d0f8f1c867c64170ed0d4447c0d",
+   "size": 5974
+  },
+  "images/css/bhimg-bh7.webp": {
+   "sha256": "ae6a47854336753f0847eb824ea44b84e41f8c8a3f23b52be58dc31652326980",
+   "size": 5898
+  },
+  "images/css/bhimg-bh8.webp": {
+   "sha256": "1b3797e72d4a84bd6a24183bb09e9967b157726a1ba55f711c4307478b92438f",
+   "size": 5414
+  },
+  "images/css/bhimg-bh9.webp": {
+   "sha256": "8bba0426a629b4cb181ddb0463b60c2604b0e171b703885d7931d8e89ca75205",
+   "size": 5520
+  },
+  "images/css/bimg-barracks.webp": {
+   "sha256": "e9f1b178fe860d5bdbdc52c7695c4c7d4c1a8be0085e3d3705b8269facf3673b",
+   "size": 4900
+  },
+  "images/css/bimg-bb_air_bombs.webp": {
+   "sha256": "60d1dddbb214bc6d0a6cbdbfd2b033b226525563a94bd506f2c301e580e62f80",
+   "size": 2758
+  },
+  "images/css/bimg-bb_archer_tower.webp": {
+   "sha256": "b6a2eec1c00badee668fa70273d69c292775ac322b5118c997d89823778968bb",
+   "size": 2414
+  },
+  "images/css/bimg-bb_army_camp.webp": {
+   "sha256": "33ea7d596bc380c28d75ab6b8d0607a60571cb1823dc0a373ef696e17e812f1f",
+   "size": 2744
+  },
+  "images/css/bimg-bb_builder_hall.webp": {
+   "sha256": "da64a794aa2c812eb3c9aab8ed3b9e618409b9033644a8fd31479ba2cc6dd67a",
+   "size": 5248
+  },
+  "images/css/bimg-bb_cannon.webp": {
+   "sha256": "6960fe9e03db57993f0c5a385a0943ef89a88f985cc04a88cc60f64589fe53d5",
+   "size": 2094
+  },
+  "images/css/bimg-bb_clock_tower.webp": {
+   "sha256": "3b1d91cb683fdd5548abb4f59bd0e30ce170d77c7adb0024e664a71fe42fe18f",
+   "size": 4176
+  },
+  "images/css/bimg-bb_crusher.webp": {
+   "sha256": "b601ffd2cd1de2e932b8ef3836ae451301ed6236bca9fcc1166980add347144e",
+   "size": 2362
+  },
+  "images/css/bimg-bb_double_cannon.webp": {
+   "sha256": "a795dd60500855cebacd4069bb8b2aa8d52e59c1aed29703af034a474a288c3a",
+   "size": 1886
+  },
+  "images/css/bimg-bb_elixir_collector.webp": {
+   "sha256": "23bbf8b0327f0a26233751bc32e115a85a78d22aeeb940447558386c34ee4006",
+   "size": 4404
+  },
+  "images/css/bimg-bb_elixir_storage.webp": {
+   "sha256": "489315051eb0a4535a544dac5248411eab8b41c7cf63f89827885dd8b1f517e4",
+   "size": 3360
+  },
+  "images/css/bimg-bb_gem_mine.webp": {
+   "sha256": "94011eedd7aa5422fa46aceb84b734ada00d454f14763cfe1f7e35de7c20370e",
+   "size": 3860
+  },
+  "images/css/bimg-bb_giant_cannon.webp": {
+   "sha256": "57a74f0c342f904fa75b04b9cb7b0597f740ec700d30cf51ea3b4d0a5b6c4c79",
+   "size": 2248
+  },
+  "images/css/bimg-bb_gold_mine.webp": {
+   "sha256": "878c51913ad7146779f20df7d5e35627b7d48f7aad70a1889a83a0993bd70758",
+   "size": 3454
+  },
+  "images/css/bimg-bb_gold_storage.webp": {
+   "sha256": "81977c21cea6826823c577af2c34ba076923bedbc3e07b831630f34d018dbbc6",
+   "size": 2110
+  },
+  "images/css/bimg-bb_lava_launcher.webp": {
+   "sha256": "1bbad9c926533a456bdec53a9c84d5f5ce6703fc0d898acfc7f9c5ce5429f0b0",
+   "size": 2510
+  },
+  "images/css/bimg-bb_mega_mine.webp": {
+   "sha256": "16b869bff9bc8acf33ae5a35f13f9e19fbe0029541328c38abc737075914374d",
+   "size": 2148
+  },
+  "images/css/bimg-bb_mega_tesla.webp": {
+   "sha256": "bf63a0251cc027cb8d1acc142a7de163a2cf1bc97fece8fe21b0c195098ab079",
+   "size": 2220
+  },
+  "images/css/bimg-bb_mine.webp": {
+   "sha256": "c5b277ec5cb56839ad09086430f146f637bf81f7090c8086dd76c65e17620599",
+   "size": 2196
+  },
+  "images/css/bimg-bb_multi_mortar.webp": {
+   "sha256": "a73a7b82525bddc1e8d8a32d0ac8fc5403ab378e093cfefb986bca661702d4b5",
+   "size": 2256
+  },
+  "images/css/bimg-bb_reinforcement_camp.webp": {
+   "sha256": "63067ef5a7862afeb0e6270a699768c0a8e203da00488833b718f9d002bfedfe",
+   "size": 3728
+  },
+  "images/css/bimg-bb_roaster.webp": {
+   "sha256": "1be56b0f91c7652f85e4eb56a7482853abce697b864f6936e4aa6b89690b9f7f",
+   "size": 2088
+  },
+  "images/css/bimg-bb_star_laboratory.webp": {
+   "sha256": "69c088bf79d6e940115575d98bbd661605c21e898613f8e18bc0065927964ee1",
+   "size": 4742
+  },
+  "images/css/bimg-bb_wall.webp": {
+   "sha256": "3d7d6fcb738bf5cb74e35819925492e45cf3b71b8d45d9a69081917759fbc09f",
+   "size": 1624
+  },
+  "images/css/bimg-bb_wall_1.webp": {
+   "sha256": "ae72cc6d09f9237d4171481752c927d8a5540105f4e07e58bdd7e9b69b5ddae1",
+   "size": 978
+  },
+  "images/css/bimg-bb_wall_10.webp": {
+   "sha256": "3275951eb51b447ffbbc667f1cebc37ff47cbf7530f88a1ee6c6c223d8352989",
+   "size": 1658
+  },
+  "images/css/bimg-bb_wall_2.webp": {
+   "sha256": "dd25e66576c330b45cd66b0e1a90982796438046bed7eef6a3d4b6890308f3ed",
+   "size": 1260
+  },
+  "images/css/bimg-bb_wall_3.webp": {
+   "sha256": "a6d33f7d3bb87e1de328cc024dfdede78e878f3ddad2701fc2b0655b98782d20",
+   "size": 1236
+  },
+  "images/css/bimg-bb_wall_4.webp": {
+   "sha256": "6d07e075b167725cddedb44b7ced84664e1b5f136fa1ef5b04cc2330af79c580",
+   "size": 1072
+  },
+  "images/css/bimg-bb_wall_5.webp": {
+   "sha256": "6d96ad6e898a20aa81a7bf735b9302037fbb27795eec39089b318ac8f765ca2f",
+   "size": 1098
+  },
+  "images/css/bimg-bb_wall_6.webp": {
+   "sha256": "b302a98b5859d448d3ae7928981b5ab2495189a18c0cf18d9e704d2d2edf9adb",
+   "size": 1190
+  },
+  "images/css/bimg-bb_wall_7.webp": {
+   "sha256": "1ee7dc1cfceb8298efa2849893ce1727acbe6599f420fdb193e1c5bd067cf91f",
+   "size": 1522
+  },
+  "images/css/bimg-bb_wall_8.webp": {
+   "sha256": "b8731c44a4cf27acee05a582e6abc96f0d4e2e519db5267f15d288e58b9d47a3",
+   "size": 1488
+  },
+  "images/css/bimg-bb_wall_9.webp": {
+   "sha256": "f57cfe366005e6bf38867de42835d1b6d79dbd2f76335b4424fea0713e277e8c",
+   "size": 1592
+  },
+  "images/css/bimg-cc_capital_hall.webp": {
+   "sha256": "bd14285e4b890cc854fc0baa894202a947a0e0d4d31a92c7c0cc1f544e50b349",
+   "size": 2476
+  },
+  "images/css/bimg-cc_district_hall.webp": {
+   "sha256": "b408cd6c97ca585d2bdee0d4f69ad623e36be39fa486e8ed63538db0f24fcd17",
+   "size": 2370
+  },
+  "images/css/bimg-clan_castle.webp": {
+   "sha256": "bcd41cf6382ea87324569feee396a5175594b1f12047690b570675663a2c6751",
+   "size": 4856
+  },
+  "images/css/bimg-hv_air_bomb.webp": {
+   "sha256": "affc5785e0144fc92b8e06e317743b001f61ebb8736945ab63d013e696552439",
+   "size": 3406
+  },
+  "images/css/bimg-hv_air_defense.webp": {
+   "sha256": "a7b8412fa6572a082ebcf18cace4f7067b6671f75faeef5389ce1fd0f68dca7a",
+   "size": 2568
+  },
+  "images/css/bimg-hv_air_sweeper.webp": {
+   "sha256": "064c942c7deba95b96d20c50f7c99a440f5753388bdbc5fc70d2d79f5a29e152",
+   "size": 4170
+  },
+  "images/css/bimg-hv_archer_tower.webp": {
+   "sha256": "be0ff0995d4cea4e8cfb65f087b0900b8abe133ef59f010e5a212bf471b770d1",
+   "size": 2486
+  },
+  "images/css/bimg-hv_army_camp.webp": {
+   "sha256": "4ae960707642c011303c6757df8cf73ecc579037071cf5312252e1ce1a0ccbf2",
+   "size": 2778
+  },
+  "images/css/bimg-hv_barracks.webp": {
+   "sha256": "f9b06ced6710272ee3c9008e9f941a35cdafc09300680a0e11a0a81e0b217785",
+   "size": 8162
+  },
+  "images/css/bimg-hv_blacksmith.webp": {
+   "sha256": "de3a6276a00c717dfd1e702c35bf73ae59b80c34fca907877a261f6cb029c078",
+   "size": 2994
+  },
+  "images/css/bimg-hv_bomb.webp": {
+   "sha256": "9174d364615157756f48662f355e52f02a700b0fd4ca0657c5200cf3f9f7e22e",
+   "size": 1978
+  },
+  "images/css/bimg-hv_bomb_tower.webp": {
+   "sha256": "5a6cb983f1e3ad613f78aabffdecd6fa641c7702b78fa6ab2d5d52637a5f4bdd",
+   "size": 5580
+  },
+  "images/css/bimg-hv_builders_hut.webp": {
+   "sha256": "13dc0e457793e67abc64ae07413979527ea9245f18623376410c1bc92ddbc006",
+   "size": 2518
+  },
+  "images/css/bimg-hv_cannon.webp": {
+   "sha256": "a2c34e501ab998507bc1a5c932213a0b16808124ade2b07085d1bcad03b05c97",
+   "size": 1698
+  },
+  "images/css/bimg-hv_dark_barracks.webp": {
+   "sha256": "b9f050a09a29c493f5d108ab421108ab29904b6c84819870e0df162816570f18",
+   "size": 6898
+  },
+  "images/css/bimg-hv_dark_elixir_drill.webp": {
+   "sha256": "a07b89abd6bb2546a26c4d1fa1b005f2703cfcac1a03008a78e5f5553c063b42",
+   "size": 3224
+  },
+  "images/css/bimg-hv_dark_elixir_storage.webp": {
+   "sha256": "7cd1ab5c4ea2a59e30c5a5c521c75a8d3af17d7b31c6c04d24dee9fd7c540858",
+   "size": 8190
+  },
+  "images/css/bimg-hv_dark_spell_factory.webp": {
+   "sha256": "315b2dbf768b9c77e3e7e66c1c7cdfbd4717f97c3152d7da5369b85497b8341b",
+   "size": 4978
+  },
+  "images/css/bimg-hv_eagle_artillery.webp": {
+   "sha256": "64af2e2a1cd28f665386a1b8d052c05106b114da3513adf4276bb249425082f7",
+   "size": 1980
+  },
+  "images/css/bimg-hv_elixir_collector.webp": {
+   "sha256": "d9970ac16a08f3b9807ae73eacf2252dac6ea8a891d426b23bb548d2f8451356",
+   "size": 2556
+  },
+  "images/css/bimg-hv_elixir_storage.webp": {
+   "sha256": "6d5b7c64c59581867cbb828aa9902ace683000fd225dd536498db86b9a7c1f88",
+   "size": 3126
+  },
+  "images/css/bimg-hv_firecracker_tower.webp": {
+   "sha256": "aa0a8a6df7c23838d0407e807bcf7996c87b93824c05241a92dc46ebeaa9090f",
+   "size": 7166
+  },
+  "images/css/bimg-hv_firespitter.webp": {
+   "sha256": "98f2a6e8bbccecf428c1dfe53b7941e111494c86801d61dd4b6d755ca5119a65",
+   "size": 8388
+  },
+  "images/css/bimg-hv_giant_bomb.webp": {
+   "sha256": "0f277d685907ea265862be5f0bcb28b2f6cb67a7836e59fac5c9138fb934a0e5",
+   "size": 2060
+  },
+  "images/css/bimg-hv_giga_bomb.webp": {
+   "sha256": "f22085e4a9913b6a98c84fd8d6f0c907859a64fb28822b4afbc0cc0e59c79e57",
+   "size": 3760
+  },
+  "images/css/bimg-hv_gold_mine.webp": {
+   "sha256": "4fe682dad8a0cda9e7e305ebfc7e5b0c8826858e678957a07b8f7e36b2363c88",
+   "size": 2308
+  },
+  "images/css/bimg-hv_gold_storage.webp": {
+   "sha256": "b20150ebfbc75d52f061b1702adfd763d21a7220199dbbfda022dbb14697c3b9",
+   "size": 2730
+  },
+  "images/css/bimg-hv_helper_hut.webp": {
+   "sha256": "ecafc1e526d15d2b5377b06f9e85d42d79040fcda912e7abd06a5e77520d556c",
+   "size": 2510
+  },
+  "images/css/bimg-hv_hero_hall.webp": {
+   "sha256": "36cd687a42167faf7d75d67447bf1287c1ab4f2c9bdccc7190c346448a84d6aa",
+   "size": 2558
+  },
+  "images/css/bimg-hv_hidden_tesla.webp": {
+   "sha256": "ae141eda4abe1f512907df4ee17317509c50380c333dec37ab9e5cd2aa23bd45",
+   "size": 4424
+  },
+  "images/css/bimg-hv_inferno_tower.webp": {
+   "sha256": "afa9e34a585b03fc36ad75108e6ba0ebeab063c418fc80a543b8d65aa9c623c2",
+   "size": 2118
+  },
+  "images/css/bimg-hv_laboratory.webp": {
+   "sha256": "87422fd6bc64ee32b8dca0ebb6a361eabca64ef0636d204369d810926fb2cbce",
+   "size": 2614
+  },
+  "images/css/bimg-hv_monolith.webp": {
+   "sha256": "dcffccb75deba5e298d3dd51bbfaf9c83ad7697a230065c141d8e8b9c20ea5dc",
+   "size": 2210
+  },
+  "images/css/bimg-hv_mortar.webp": {
+   "sha256": "9f9a13fecde108ac2a21917cb330a483ef59d1242d86a530386be8416a80d073",
+   "size": 2638
+  },
+  "images/css/bimg-hv_multi_archer_tower.webp": {
+   "sha256": "5de4304a9f687b310676fc9cbd35021d8e4e71ebf22a1accfa9f40b437413e8c",
+   "size": 8150
+  },
+  "images/css/bimg-hv_multi_gear_tower.webp": {
+   "sha256": "7eb5189a3143cd6eeeb1fe368ccfe4d2da03179b2def08f803ad75ccc2cbc5b3",
+   "size": 8012
+  },
+  "images/css/bimg-hv_pet_house.webp": {
+   "sha256": "0c354962b80fc4259db5d6240c446b75240196e8f06db9b27b37e5e7f1714675",
+   "size": 2680
+  },
+  "images/css/bimg-hv_revenge_tower.webp": {
+   "sha256": "d7159708a5fe69b79d73b8c23433f25f2ec131c6bdce0db8d40c15aa3fed89bf",
+   "size": 8398
+  },
+  "images/css/bimg-hv_ricochet_cannon.webp": {
+   "sha256": "1a5bfb0b4081fabecf7cce41727e34c1219c8c8db753e618bb22f5c22aa140b3",
+   "size": 6120
+  },
+  "images/css/bimg-hv_scattershot.webp": {
+   "sha256": "50a4426c38af91917eef39ef6a1304fd715451fc4cd6e12971f8a0db3c0a64cf",
+   "size": 2632
+  },
+  "images/css/bimg-hv_seeking_air_mine.webp": {
+   "sha256": "a899cd770d0aeb750674bb55b99b2921676c5130cfe2eaa86b06ba7c5d0edd46",
+   "size": 2534
+  },
+  "images/css/bimg-hv_siege_workshop.webp": {
+   "sha256": "5c1063f5dfd9f5a0273094a83a980e6d1dc2f792e8c5986603e135fc53e6f9b6",
+   "size": 3448
+  },
+  "images/css/bimg-hv_skeleton_trap.webp": {
+   "sha256": "4dd2f3d62531b1d1dd77551ae0695a8cec5e1cdaa82b503b5d64d79fcae99e70",
+   "size": 2062
+  },
+  "images/css/bimg-hv_spell_factory.webp": {
+   "sha256": "b5d8dd8f878723bd7d9354edab080a2851fc8a8eeaf804e76701697bf6c699d9",
+   "size": 2390
+  },
+  "images/css/bimg-hv_spell_tower.webp": {
+   "sha256": "372f3eb1a221c09ede75a8a58c14609d66970c6270c0c8fd2eef87de098c2d77",
+   "size": 4802
+  },
+  "images/css/bimg-hv_spiky_tower.webp": {
+   "sha256": "39bf1f90ee51e80bc62471db99cab6bfd491111a2f949c0913bfffb66388b995",
+   "size": 6214
+  },
+  "images/css/bimg-hv_spring_trap.webp": {
+   "sha256": "e6e9de2d7374233bcfb663af74c3ce54c72adde1c6e4da3efc2939a26c932d4c",
+   "size": 1978
+  },
+  "images/css/bimg-hv_super_wizard_tower.webp": {
+   "sha256": "a226b22f93534ae3ba5a6d371c5d7732ec4df00dd65c6f53b2c0e159c2d84c3f",
+   "size": 7828
+  },
+  "images/css/bimg-hv_tornado_trap.webp": {
+   "sha256": "15a7dcbb7ff739bc2f55aaebf672b25261855b2778ee52c91e64a9acc328508a",
+   "size": 1852
+  },
+  "images/css/bimg-hv_wall.webp": {
+   "sha256": "c0dd9291632c73b1e5843c505533a15d62c3a3ba53b819b4924788b25449e6cd",
+   "size": 1478
+  },
+  "images/css/bimg-hv_wall_1.webp": {
+   "sha256": "8ca7a455c7668247e3dd8716882c8f2a129c9af5cfebd5e16123087e809e069c",
+   "size": 1068
+  },
+  "images/css/bimg-hv_wall_10.webp": {
+   "sha256": "a24a16b2009be4ce5e5f2c468fd05d6f1f2e36be99aecf102950fa02093e7b97",
+   "size": 996
+  },
+  "images/css/bimg-hv_wall_11.webp": {
+   "sha256": "b8fca9da3c5eca043acd350b79998599b3469559fce6ded4fccd8844f37c1adf",
+   "size": 1350
+  },
+  "images/css/bimg-hv_wall_12.webp": {
+   "sha256": "4ff94f5d73dee93eb524f74eeceeb91b5481cf9ce9dbbc5b6f8c26382e393c8d",
+   "size": 2162
+  },
+  "images/css/bimg-hv_wall_13.webp": {
+   "sha256": "5ddb52b5dfbf139c33158445446766af85cde43e5bb04a3b3cd46b8cf9b584f7",
+   "size": 1996
+  },
+  "images/css/bimg-hv_wall_14.webp": {
+   "sha256": "cef6be1c276b3e74c72ab1ecea723542d8f65d6daee9e550b21b3125e2f72193",
+   "size": 1028
+  },
+  "images/css/bimg-hv_wall_15.webp": {
+   "sha256": "29586b878b5a84ec811915a1dfc02f5beae458c0f63d7da80801ca156832a4da",
+   "size": 1132
+  },
+  "images/css/bimg-hv_wall_16.webp": {
+   "sha256": "f244724573be010f90ad0302f7b6c54f72538ccf0f5747fe302d8eacfb840614",
+   "size": 1322
+  },
+  "images/css/bimg-hv_wall_17.webp": {
+   "sha256": "443054200d0aa9dd1ff211071084c13ca1aa56589f4e9667855a8a08cdf3368b",
+   "size": 1322
+  },
+  "images/css/bimg-hv_wall_18.webp": {
+   "sha256": "8b36b664b34e9ef513b818c042026dafb0d7db195e688805d8757c5f5896317e",
+   "size": 1250
+  },
+  "images/css/bimg-hv_wall_19.webp": {
+   "sha256": "9f7f8622e2cb557bc88f5726bc9a8bf6d0648c6b026db8dba51480f9d23a56a9",
+   "size": 1664
+  },
+  "images/css/bimg-hv_wall_2.webp": {
+   "sha256": "65c599948b431322b6e00b22e7e11e767650d93aac8990dd2f114251f9c01769",
+   "size": 954
+  },
+  "images/css/bimg-hv_wall_20.webp": {
+   "sha256": "c3ab8155de3dabbc25a55c64f38037de54ab2f387291df171ee52235112f6440",
+   "size": 1514
+  },
+  "images/css/bimg-hv_wall_3.webp": {
+   "sha256": "9b11629eb8636b01fe499f532f34673d5c0ffe162f1c99526123acfe9a8e2159",
+   "size": 990
+  },
+  "images/css/bimg-hv_wall_4.webp": {
+   "sha256": "9df554b73bb622fdc6e9d5e53043fa4ce8acfd83333504abbc5c522fb7446fc5",
+   "size": 1128
+  },
+  "images/css/bimg-hv_wall_5.webp": {
+   "sha256": "f06d9b37cd781e5de2763a7e94b75dace62f7a89300aef0aaf44d6b91da89775",
+   "size": 1392
+  },
+  "images/css/bimg-hv_wall_6.webp": {
+   "sha256": "f882c7aaf4d6e54c7e7133348bcfed1ca73ef7714a8a51043b12a76e737e13ab",
+   "size": 932
+  },
+  "images/css/bimg-hv_wall_7.webp": {
+   "sha256": "1aa469de93081bbad0e6e9f0ba408325370399be428174694cc5f1c233a13452",
+   "size": 1060
+  },
+  "images/css/bimg-hv_wall_8.webp": {
+   "sha256": "59b951691bf3b240446f85627c3880eb0ce7cc9d68b229c9a9af890f10fd31da",
+   "size": 944
+  },
+  "images/css/bimg-hv_wall_9.webp": {
+   "sha256": "180831c636e80470ce50b097c522c3bbe9a52b64b04ec4a67c8713cb400f9f15",
+   "size": 1220
+  },
+  "images/css/bimg-hv_wizard_tower.webp": {
+   "sha256": "5c2c225d2ae9968786e86110a0be1d6aac5ac26ced2246c185a767a68b6fe319",
+   "size": 2482
+  },
+  "images/css/bimg-hv_x_bow.webp": {
+   "sha256": "e94e6aa2b2917b1c0d31aed8e2cf0f9c40a8d707ed9aeffe1c772d5bc83c7a29",
+   "size": 2562
+  },
+  "images/css/chimg-ch1.webp": {
+   "sha256": "8ad747c4a8baf1fe8e2245c765cc163d789e3107527e64dc1fa5cb0820382bbc",
+   "size": 5462
+  },
+  "images/css/chimg-ch10.webp": {
+   "sha256": "5b74c2d28a6a8e1a1af1c2dad22d6b4fef9f7415fa40b5899644e3134a7292a8",
+   "size": 6178
+  },
+  "images/css/chimg-ch2.webp": {
+   "sha256": "6b245d31adc7a72c255cae925728e784840a312fc65bbb5396537ef01e112b1c",
+   "size": 5382
+  },
+  "images/css/chimg-ch3.webp": {
+   "sha256": "14f47efeb06e547f4a19ef8ee1dbedc8a52cb8f2bc18dff14e7a745b5069a767",
+   "size": 5494
+  },
+  "images/css/chimg-ch4.webp": {
+   "sha256": "e1599d7090de22cab086755eb0c3b2462b706396cc5e34df8ffb5d6e6a06b304",
+   "size": 5504
+  },
+  "images/css/chimg-ch5.webp": {
+   "sha256": "0bf03d7a138f3907a0176f0cfd230c32b6e3abc5886e7a4669b857eaeeb298ba",
+   "size": 6090
+  },
+  "images/css/chimg-ch6.webp": {
+   "sha256": "fa76235369f82115fab0f226d77570555a5713c264ada40d9fd27c4d78734997",
+   "size": 5984
+  },
+  "images/css/chimg-ch7.webp": {
+   "sha256": "f7b53335fbff311e3d1b8a647ee21332df9f72d93c140e92a1247641dd18e147",
+   "size": 6204
+  },
+  "images/css/chimg-ch8.webp": {
+   "sha256": "bf9173d80515d291706cfe393721f534f569426953acba3edad680b32ddb5e21",
+   "size": 6108
+  },
+  "images/css/chimg-ch9.webp": {
+   "sha256": "823b3eed6bcea1b26d4ed2cf5d1b4f040830b48952a2929b0f3916caa65813b6",
+   "size": 6082
+  },
+  "images/css/cp-army-camp.webp": {
+   "sha256": "1fcee204dca6c90d1e539d6ae2db19eaef83069f982ac485e6d2be95553b3aec",
+   "size": 8118
+  },
+  "images/css/cp-battle-ram.webp": {
+   "sha256": "b9e034201577c0a04ba0f5b0935a3c79325a465eb1f46f7dfad56eed74aa3641",
+   "size": 5258
+  },
+  "images/css/cp-capgold.webp": {
+   "sha256": "0028b941cccba242b9495159cd2d613a00c328c3f9e2938fb8956fdeb7258dd2",
+   "size": 1992
+  },
+  "images/css/cp-flying-fortress.webp": {
+   "sha256": "f376ba2025b5337c00c00407510d49964bcf6c45edf07e48d74dedfca108ba02",
+   "size": 7762
+  },
+  "images/css/cp-gem.webp": {
+   "sha256": "37de302e54d1a4ee424aa06c7600fb62ef46257b64dd1878930d0c58b1f3f6e1",
+   "size": 434
+  },
+  "images/css/cp-hog-raiders.webp": {
+   "sha256": "2604ecdb814f9b12b0cbcf66ac456099eb15ad35a3ee9b7b01443022fa299e1e",
+   "size": 8550
+  },
+  "images/css/cp-inferno-dragon.webp": {
+   "sha256": "f3d723ad8b59e6c126e22a8864d317a2b8e83c9e149f66f9cfa9169acc1bb93d",
+   "size": 6900
+  },
+  "images/css/cp-medal.webp": {
+   "sha256": "3453a139d93c078a361474caaa0ecae8841feee9fec695e60f6b0c1a1ab7e6de",
+   "size": 2130
+  },
+  "images/css/cp-mega-sparky.webp": {
+   "sha256": "f03a8dcb0c6b2d87cfe9d4a4c66369deb076b01addbdd54c8259300098c46350",
+   "size": 6576
+  },
+  "images/css/cp-minion-horde.webp": {
+   "sha256": "476b12575db3b0d256ec71a3c93fabe1922f96ef56911b51ef503d3cc7f03961",
+   "size": 7394
+  },
+  "images/css/cp-mountain-golem.webp": {
+   "sha256": "2e52b2868e30cfd892f7e6e5a0cc47cf90e1b3efc90721861f90c8654b2a5b89",
+   "size": 6526
+  },
+  "images/css/cp-raid-cart.webp": {
+   "sha256": "1226e550998f3902f79f05a159cc3d2874f81226f58052634ae5cbda932e6544",
+   "size": 6374
+  },
+  "images/css/cp-rocket-balloons.webp": {
+   "sha256": "4b60f0f98285c979b7a190a30e081ff70d745cf45b9fd1aa790210dc7deae782",
+   "size": 9636
+  },
+  "images/css/cp-skeleton-barrels.webp": {
+   "sha256": "8947f81da0f9982f10aebed4ec06e9befc92a2748a7802158184aad1a43b25d9",
+   "size": 8260
+  },
+  "images/css/cp-sneaky-archers.webp": {
+   "sha256": "5610809958da601f328948f8a832d6beb9f9699db587d7e225b7a949464a5536",
+   "size": 6270
+  },
+  "images/css/cp-sp-frost.webp": {
+   "sha256": "f2b2b6864c3dd169762d72500b30cfee469661eb4473df7396ea822fa2002ca1",
+   "size": 5320
+  },
+  "images/css/cp-sp-graveyard.webp": {
+   "sha256": "43090399b7fda8eb517fc2d6e61c325a3f0996a77eef7cff88af7c3240c33b4c",
+   "size": 4902
+  },
+  "images/css/cp-sp-haste.webp": {
+   "sha256": "dad0d17f74a2806e4470017b9724c312a07664ed19f1f677a559372d47679756",
+   "size": 4764
+  },
+  "images/css/cp-sp-heal.webp": {
+   "sha256": "af2cbc7f86c28152fcef7c81ae13b5cf0e271458ee5d383e4f44193d0230bac2",
+   "size": 5244
+  },
+  "images/css/cp-sp-jump.webp": {
+   "sha256": "1b530f6dea5a3621b468bc0221bc4179e04fe3e520da6db3565f1b8074a5ba45",
+   "size": 3420
+  },
+  "images/css/cp-sp-lightning.webp": {
+   "sha256": "f800ad95e76e3c9aa4735c8b6e0c2026e3feaaee04408f2ddaf8ce34cabc76b9",
+   "size": 5304
+  },
+  "images/css/cp-sp-rage.webp": {
+   "sha256": "f0f2fd35dc2c941b847c652836bfc485a438b0ac63b7117a208edf03f68d81c4",
+   "size": 4890
+  },
+  "images/css/cp-spell-storage.webp": {
+   "sha256": "f14cc9efa1d8ea25f580ae33ddcb3a21feb8ba55b4b557a1da472e093c7f5ad3",
+   "size": 6848
+  },
+  "images/css/cp-super-barbarian.webp": {
+   "sha256": "65799d3ad14b40d4750f9e0b1e416b323d4b46f0b36b57d894635243bab86a66",
+   "size": 6874
+  },
+  "images/css/cp-super-dragon.webp": {
+   "sha256": "e8282e9b1136c61cd97f16faa2c8ce2be9b8f23b9c40ec17d111e5eebce498f2",
+   "size": 7364
+  },
+  "images/css/cp-super-giant.webp": {
+   "sha256": "2383e0f8717c6ac509602aec1476e40e9974a1ebe74cc6b103efe96819215460",
+   "size": 6180
+  },
+  "images/css/cp-super-miner.webp": {
+   "sha256": "f9590a81162202e668856616d23b5c1bcd38bbe07071af44f9528e81702bcb11",
+   "size": 5784
+  },
+  "images/css/cp-super-pekka.webp": {
+   "sha256": "5169bcabcb5f65502f4dd1d3fa57724d89a9b2d713b8af73c71ee7445a5a7bd5",
+   "size": 5876
+  },
+  "images/css/cp-super-wizard.webp": {
+   "sha256": "f4ceaa16dc5a362e79e03d0db035ea2f0e247e24291d32537df6aa215d95abdb",
+   "size": 6752
+  },
+  "images/css/dhimg-dh1.webp": {
+   "sha256": "444d2911af4c52bf56d30b6aa097d7a89b0e3b1ea59d63c72a789b4869026b6d",
+   "size": 5194
+  },
+  "images/css/dhimg-dh2.webp": {
+   "sha256": "0ee23aa4c432023a40386285fba550ef08bd70d9e7863fb89561a4063123ca98",
+   "size": 5204
+  },
+  "images/css/dhimg-dh3.webp": {
+   "sha256": "a8d9bdc66e7b7f573718c4c71abaf2fbd958a0d3fa3d6ddad408b1ad2c9a86b7",
+   "size": 5336
+  },
+  "images/css/dhimg-dh4.webp": {
+   "sha256": "785f1e615e201076ba53e0db57c52366fb6c2fe2acf01f5f06a9a6c9431a9ea0",
+   "size": 5700
+  },
+  "images/css/dhimg-dh5.webp": {
+   "sha256": "4415788ddbd807f3fcb30bea1414f5451338cf8864f8886f5b0bdaa0f55f7dcf",
+   "size": 5790
+  },
+  "images/css/gi-action-figure.webp": {
+   "sha256": "1c98d6692adea7c43645c2852be506f11dc7ffb5b564284ee258ffae4f5fbdad",
+   "size": 2438
+  },
+  "images/css/gi-angry-jelly.webp": {
+   "sha256": "ce4e0e0a0cc9ae2b42622c17d0c0c8d08b2594dc4bfad922bd08c2b542fc69e2",
+   "size": 2190
+  },
+  "images/css/gi-archer-puppet.webp": {
+   "sha256": "51d89f30c72c847bc18ba775f09cc6d5da6d735882aae2494bbb2fbf6f523348",
+   "size": 2808
+  },
+  "images/css/gi-barbarian-puppet.webp": {
+   "sha256": "940c6eeba33ca7c42a1fe0fc4951d28f3cbbc5ef0a9023e69a195b2b8d6a4acb",
+   "size": 2560
+  },
+  "images/css/gi-blizzard-axe.webp": {
+   "sha256": "87b8cfc8b7ded092063e249033bb608a30f6bd485288910889340f0a2e85eaa3",
+   "size": 2668
+  },
+  "images/css/gi-cosmic-portal.webp": {
+   "sha256": "19aef28369418bd524df950cfe8dec1ba6fe1b8b501ee13aeb647305164ebd4b",
+   "size": 2146
+  },
+  "images/css/gi-dark-crown.webp": {
+   "sha256": "c99411a77c18520b503916782b9578920586bef65e613be648497f020b27fd76",
+   "size": 2352
+  },
+  "images/css/gi-dark-orb.webp": {
+   "sha256": "a7eebc6ef9df0e72a659ad5bc7db48035af8679c4e57cd4be3fd6c167d840447",
+   "size": 2874
+  },
+  "images/css/gi-diggy.webp": {
+   "sha256": "6e167d8f1869817f3b1cd68855dae1cb528ebdb714d3cc4b734e1e7c20d432dd",
+   "size": 1688
+  },
+  "images/css/gi-draconic-counter.webp": {
+   "sha256": "41cbfd3d9265f53c651a5e28776f0d678466f33fbd193388ac26bf82d3120528",
+   "size": 2218
+  },
+  "images/css/gi-earthquake-boots.webp": {
+   "sha256": "f0610f988da470fc755ccc775e22b3fb387691cdc412a82180727f7fd0a832b2",
+   "size": 2510
+  },
+  "images/css/gi-electro-boots.webp": {
+   "sha256": "c2681e74d7e320b8f97aec23d0612973ea199c1f83936b402253b6241d9dc401",
+   "size": 2704
+  },
+  "images/css/gi-electro-owl.webp": {
+   "sha256": "b2f38a670e45b0a49ee10a7db20c1d755143626044173ee49e612cbc7a1589f1",
+   "size": 2108
+  },
+  "images/css/gi-eternal-tome.webp": {
+   "sha256": "e22f35874e51c5ae8c9c1f016bc13f798fafc7f4235dfbc6c4afd5c96a12d821",
+   "size": 2766
+  },
+  "images/css/gi-fire-heart.webp": {
+   "sha256": "a2b7466c405f7793a69e095dfbb2cddfd84c7679e30e9b4fd21defa35e2d28bb",
+   "size": 2824
+  },
+  "images/css/gi-fireball.webp": {
+   "sha256": "5a52f78fe4a5cabbc10e031131a00091cd876165a0029a1ac741eb7a4f034112",
+   "size": 2184
+  },
+  "images/css/gi-flame-blower.webp": {
+   "sha256": "df6567947f5ab645f8f82154d44a5a984114bd5798ec88bf85af99bbd39b9b2e",
+   "size": 2966
+  },
+  "images/css/gi-frost-charm.webp": {
+   "sha256": "5a7610ef1df01ddf7d8e68363252058a30c799374aa98e6dee99a2a51620abee",
+   "size": 2808
+  },
+  "images/css/gi-frosty.webp": {
+   "sha256": "fa7a9885a8d0728645ef12add27a8dad0fc7bf5abe9d430ff22c72fcd491a1af",
+   "size": 2284
+  },
+  "images/css/gi-frozen-arrow.webp": {
+   "sha256": "353548b274a2b4d240d75da5c1bf52a686e72c3ba435ee67fd555da93c59b566",
+   "size": 2458
+  },
+  "images/css/gi-giant-arrow.webp": {
+   "sha256": "955337c08421f5a4236c1859855c226717d22e0f82241bf78f90b78cd17a6efc",
+   "size": 1852
+  },
+  "images/css/gi-giant-gauntlet.webp": {
+   "sha256": "fc5603f1c0cbec88bddc667ce8ec7020304f83790159fcc72603ca951861e19c",
+   "size": 2488
+  },
+  "images/css/gi-greedy-raven.webp": {
+   "sha256": "a8c904ddf9f522bbc8a9bcc1c3cd50d643418c63fca9d532e04ff85b154772d4",
+   "size": 9012
+  },
+  "images/css/gi-haste-vial.webp": {
+   "sha256": "3fe89c1ee70c25e71cd26d0918efd7472a9eb57496e873ac5f1acd4704128862",
+   "size": 2206
+  },
+  "images/css/gi-healer-puppet.webp": {
+   "sha256": "9d9aa6ecb5ab2cab9f70020bf6d1ff09e901428038df5409ba77fffe7d356f29",
+   "size": 2518
+  },
+  "images/css/gi-healing-tome.webp": {
+   "sha256": "c938bc180583cb93c959973a0f5d422e0413fb4d5a41f4edb6f9b27b36d441da",
+   "size": 2662
+  },
+  "images/css/gi-henchmen-puppet.webp": {
+   "sha256": "a9cd154f49065cee875c481cee5ed95e039cc00b89c06e7de20ba68080b4bece",
+   "size": 2722
+  },
+  "images/css/gi-heroic-torch.webp": {
+   "sha256": "bae1386c881985cea71fdd070464e3e691cbb0dcada0805cb597dbf7500ffcea",
+   "size": 2278
+  },
+  "images/css/gi-hog-rider-puppet.webp": {
+   "sha256": "4092c7fcdaf7c3533fffd03339b7f39b9371054356de5601e20bf71ba444cebb",
+   "size": 2322
+  },
+  "images/css/gi-invisibility-vial.webp": {
+   "sha256": "0143a3e0aaa6864ed2bbcf33e36124e979c8bd3bf0d7bcfeb78d4549462d6db0",
+   "size": 2764
+  },
+  "images/css/gi-l-a-s-s-i.webp": {
+   "sha256": "253de09931cdc75e69a758efcf29af21e7d779ef678fe570803a09d7e4a9d73f",
+   "size": 2288
+  },
+  "images/css/gi-lavaloon-puppet.webp": {
+   "sha256": "e6b290e78906528b52cafef3356ec54c86e14997d5fa4d3e4146ad3e7e09b465",
+   "size": 2540
+  },
+  "images/css/gi-life-gem.webp": {
+   "sha256": "c15def6a9264cf71f463c008c054d3b3cc99b4fa6d14a70fc4d9278bc239c5c3",
+   "size": 2776
+  },
+  "images/css/gi-magic-mirror.webp": {
+   "sha256": "7e449faf35d0399efa1e68254c727824e0b8fd47ed4b57441a0458d15ed23905",
+   "size": 2698
+  },
+  "images/css/gi-metal-pants.webp": {
+   "sha256": "22b834fed4fc0a0c39f12b52de40a869e795bd38376128c8c418ff0cd1035336",
+   "size": 2624
+  },
+  "images/css/gi-meteor-staff.webp": {
+   "sha256": "c9db835deb5f143ecb064993657fc4f5a584c310397dfe0b88ee84e1f7b4a33a",
+   "size": 2446
+  },
+  "images/css/gi-mighty-yak.webp": {
+   "sha256": "b483c1fe137b6eb574493029bb2fe53bcb260a305e0045e3177602ca9f5077a2",
+   "size": 1552
+  },
+  "images/css/gi-monolith-arrow.webp": {
+   "sha256": "47d5242969b48663cde6d79a50e33a0ae24f297d5cbb926687d2b8b97879aabe",
+   "size": 2498
+  },
+  "images/css/gi-noble-iron.webp": {
+   "sha256": "047a0c1ee7a8469654f24ea8f25bb28f55b9e465ba1ff6e4ae0f2e352771bd7c",
+   "size": 2504
+  },
+  "images/css/gi-phoenix.webp": {
+   "sha256": "35555a7e74d40511ac1ea929b4b8e2079850d2c1f7e1f42cb6b29ef585e22645",
+   "size": 2198
+  },
+  "images/css/gi-poison-lizard.webp": {
+   "sha256": "fd724d8c1e0bfb64e41fc1d9fed73344928b5b59be67487f3d0115f4b20b7a6a",
+   "size": 2584
+  },
+  "images/css/gi-rage-gem.webp": {
+   "sha256": "a1d59597c32833c4084d5167b6a7efeb1a47c4d8880cedb713c29869fa4350b7",
+   "size": 2662
+  },
+  "images/css/gi-rage-vial.webp": {
+   "sha256": "20428d82b0534c2f8173be3d3be00ea98f8dfffd7dd55ae19ed1bfa1acf9a0ea",
+   "size": 2794
+  },
+  "images/css/gi-rocket-backpack.webp": {
+   "sha256": "0b759db431b262b8c06dd645b2f733f58c011822b8848dac12ca56c234965ae3",
+   "size": 2602
+  },
+  "images/css/gi-rocket-spear.webp": {
+   "sha256": "ce6c43301fca3885e4679d677e0926862bb6f4de9b18799ab07e2a5b13b1b40e",
+   "size": 2100
+  },
+  "images/css/gi-royal-gem.webp": {
+   "sha256": "6159415142126be8d08fe842409c65d5056c96326e72d6f0610ab19f2bfdbd81",
+   "size": 2238
+  },
+  "images/css/gi-seeking-shield.webp": {
+   "sha256": "bbff064d333d524065322f085dc7e858c4fec41f6f98c0466a19e98ed1cfd274",
+   "size": 2540
+  },
+  "images/css/gi-shield-brooch.webp": {
+   "sha256": "7f10351bd57888aa3d2d742fe6f36c3067d6cae09e4f5613f17bccba0c715219",
+   "size": 2184
+  },
+  "images/css/gi-snake-bracelet.webp": {
+   "sha256": "71c2d27d1d0ade517b283b4287f934d5fd17b71365c9fba9e6d56e1ba6066e9f",
+   "size": 3330
+  },
+  "images/css/gi-sneezy.webp": {
+   "sha256": "887c0eadd0023ee8be2841d495de7e8ed4c16cd9c3c6871800cc93e8a8d871bd",
+   "size": 2618
+  },
+  "images/css/gi-spiky-ball.webp": {
+   "sha256": "6eee584a1bc86ac5d5350321acd75798c6f2326882832945d721c95129043af3",
+   "size": 2350
+  },
+  "images/css/gi-spirit-fox.webp": {
+   "sha256": "24c002961cc6823c6fdb0bb72157c44a1dae1f260ada59b84786c30cb5c6d490",
+   "size": 2276
+  },
+  "images/css/gi-stick-horse.webp": {
+   "sha256": "a5984d318baf194f7c56441cd64ebebfe5cb955953a6d06207097f61b7303b8d",
+   "size": 2554
+  },
+  "images/css/gi-stun-blaster.webp": {
+   "sha256": "ed4f4de5095c593de0c779af5b8860349793e604d46442699908e0b665399d01",
+   "size": 3148
+  },
+  "images/css/gi-unicorn.webp": {
+   "sha256": "f709a76a5224c1e608b70768a45a938e5cefc848d50fffacc3eff7bd110b634b",
+   "size": 2250
+  },
+  "images/css/gi-vampstache.webp": {
+   "sha256": "d66158655aae89a18bc5067b53f12570149b5968b32b09f0fabaf8ac20c0c5f5",
+   "size": 2312
+  },
+  "images/css/lg-bb-0.webp": {
+   "sha256": "a6d2da86c27ad017d28ad622ef0b15d234ef17629a1d6f9face05926a26c512b",
+   "size": 2330
+  },
+  "images/css/lg-bb-1.webp": {
+   "sha256": "08c43540d0036d87e751c12afe12bd2be359cf46e5107845eb28bd1a4f4190e7",
+   "size": 2338
+  },
+  "images/css/lg-bb-10.webp": {
+   "sha256": "81f872e224cb0fbcfcb0a32b9f0c088ae18b623ccd7d81dc71d24d4aabbdd268",
+   "size": 2124
+  },
+  "images/css/lg-bb-11.webp": {
+   "sha256": "bde8672c0a4789cd9b8677bb9e27f5699d17eacfe147c7cd9c7f59c8403e797c",
+   "size": 2114
+  },
+  "images/css/lg-bb-12.webp": {
+   "sha256": "2c92115622537e0555883ea4b52447cc1d5b9cf203eeb5a9e6866d18dc1f856a",
+   "size": 2066
+  },
+  "images/css/lg-bb-13.webp": {
+   "sha256": "4fa6493e4cbc7590a58dd241edd929f91973cc20cd5bf044356cd68ba1da51fc",
+   "size": 2060
+  },
+  "images/css/lg-bb-14.webp": {
+   "sha256": "8a87d70ea2673398cd4edb181c486549d1a30ec209d84d91ae57521a668a04ee",
+   "size": 2084
+  },
+  "images/css/lg-bb-15.webp": {
+   "sha256": "eb1d5e544ef08360f18cb91b52b311244a29543a92e225ad1cc5fc4fb588705a",
+   "size": 2260
+  },
+  "images/css/lg-bb-16.webp": {
+   "sha256": "7698fee3f6ad4933689763a01b964d49f1ea2571a3b7449f45c2e01b91b78429",
+   "size": 2266
+  },
+  "images/css/lg-bb-17.webp": {
+   "sha256": "2378d085273e3c548b1a6e0cb63da2ab1ea31940e9a12dba22e84fe740a3e35a",
+   "size": 2218
+  },
+  "images/css/lg-bb-18.webp": {
+   "sha256": "fc9097b410bb89a53f4e6f6b7877de1ed8407ba2591cbc601e7245374d586d3f",
+   "size": 2200
+  },
+  "images/css/lg-bb-19.webp": {
+   "sha256": "099ffac5b34057ff0471be94f8ed9e5f21380359125a71a7f41e6b3c5fb3476c",
+   "size": 2190
+  },
+  "images/css/lg-bb-2.webp": {
+   "sha256": "ce3f6a467de8f574d6d62ccabe7b237576f071636a6840ceef6227008bc97c52",
+   "size": 2310
+  },
+  "images/css/lg-bb-20.webp": {
+   "sha256": "095da59cf4efc8a810cd2a0175c8c75fb05f20ad357b18dfb9a5a4095f0b8d26",
+   "size": 2264
+  },
+  "images/css/lg-bb-21.webp": {
+   "sha256": "963b0134a442c2bbb063646794f1a5b9084f5ed79a894530147bbcf2b9e7397d",
+   "size": 2222
+  },
+  "images/css/lg-bb-22.webp": {
+   "sha256": "96ba663acae6013454a1258eb0c2c670a4df1cda8bce18b24495742387587f91",
+   "size": 2224
+  },
+  "images/css/lg-bb-23.webp": {
+   "sha256": "59d513ccdd9c239bd4ceafe6f6a60787339f462e411053f1b7721a5423dbcd5d",
+   "size": 2120
+  },
+  "images/css/lg-bb-24.webp": {
+   "sha256": "a8a2bb10097adf11110c3373b336e6eb64bbe3c69a714bf06c2be1908c371495",
+   "size": 2126
+  },
+  "images/css/lg-bb-25.webp": {
+   "sha256": "53859aef03fdb45baa6990f4b5ae160ad94c1dc3614dd6392740df1d838d9905",
+   "size": 2096
+  },
+  "images/css/lg-bb-26.webp": {
+   "sha256": "3eeed7a92daa5e3f1d7a776fec44e6a8f1046e8d36db5ec549229b96533e6842",
+   "size": 2192
+  },
+  "images/css/lg-bb-27.webp": {
+   "sha256": "c88f1508abb8f8eca499845f103230dc91c6b536ab97d33341afe2acfbf8c7a1",
+   "size": 2182
+  },
+  "images/css/lg-bb-28.webp": {
+   "sha256": "b959f60ead09d0d4098c9004447e23adaa5906adf3553dd988d735e19293d864",
+   "size": 2154
+  },
+  "images/css/lg-bb-29.webp": {
+   "sha256": "b1a0a14bf46210736f4bef6cc773b302cd20141ea1af86ea06913f5394bc3815",
+   "size": 2336
+  },
+  "images/css/lg-bb-3.webp": {
+   "sha256": "7190e1d7e141c2263a5b1e61dd585d936f00b326dea3da3ef236604bf1b0169e",
+   "size": 2274
+  },
+  "images/css/lg-bb-30.webp": {
+   "sha256": "6f4aa958f961436509f6a0045cdc0732e0569c6a43ccca7be8f8496c761b65bb",
+   "size": 2314
+  },
+  "images/css/lg-bb-31.webp": {
+   "sha256": "cafbc014f7f518b807e53d77f19a362d4b1c685ef1719f265d2bf7d9e2523580",
+   "size": 2300
+  },
+  "images/css/lg-bb-32.webp": {
+   "sha256": "bfafba5f9d9741c7678edf0b295bd17b7555ddfaca7dd7f8e7296a053d965066",
+   "size": 2330
+  },
+  "images/css/lg-bb-33.webp": {
+   "sha256": "14174abca03961757374b7cf1156cbb9d196c6fea0dbdc5a62aadfd044a7cc7c",
+   "size": 2282
+  },
+  "images/css/lg-bb-34.webp": {
+   "sha256": "3be3a60fc69b529439ceeec4ef3066caeb2698cb14769d36b8a885c82ec511e9",
+   "size": 2272
+  },
+  "images/css/lg-bb-35.webp": {
+   "sha256": "cd8a49a7899c289cdee430ae12cf90626a877c835028c81a4cfdeae064e9bf5c",
+   "size": 2174
+  },
+  "images/css/lg-bb-36.webp": {
+   "sha256": "3037335b430f559bb7d3af97fc1b9b9e9fd40b578f7a3c64c09a3bfe7b16b507",
+   "size": 2178
+  },
+  "images/css/lg-bb-37.webp": {
+   "sha256": "3a59a897f99858e1232efdd21b0a70366284f38a3f54e776bb554cd83d34f814",
+   "size": 2158
+  },
+  "images/css/lg-bb-38.webp": {
+   "sha256": "35a1c00040b277420dca45fd4473869e51cd579bf1402bdf8601fdc886610f4e",
+   "size": 2156
+  },
+  "images/css/lg-bb-39.webp": {
+   "sha256": "20d616e7d092442d2d47791bae8266b3a9a0b35ec54e4cd5b60f8948e12a9a34",
+   "size": 2134
+  },
+  "images/css/lg-bb-4.webp": {
+   "sha256": "841eaf9841d31604a75541bd74381b0f3079ebc00a6dabef01c20b21794d20db",
+   "size": 2266
+  },
+  "images/css/lg-bb-40.webp": {
+   "sha256": "0cbd726cc5f3267f12e72c0b0fc75d22cd11a1fcd396168123eddf0b94b8cc11",
+   "size": 2144
+  },
+  "images/css/lg-bb-41.webp": {
+   "sha256": "8bc729fe6e6fafc8d55ad528db780e9e5aaaef076ecb1acb930e7001789cc909",
+   "size": 2136
+  },
+  "images/css/lg-bb-5.webp": {
+   "sha256": "61cb5acefa6ceb1ac4f61e13e8549fc6fc78c2549fc0653541bfbce3b18bdebf",
+   "size": 2276
+  },
+  "images/css/lg-bb-6.webp": {
+   "sha256": "54209420aa7d47fb204798be9871c542d0e25bfb98e840ff194457356b2e9e13",
+   "size": 2238
+  },
+  "images/css/lg-bb-7.webp": {
+   "sha256": "69ce984d6d0f86ad28dc231af6047a7eefb1894d69910b1e55d903eea420579a",
+   "size": 2216
+  },
+  "images/css/lg-bb-8.webp": {
+   "sha256": "bf90b7e503ec560118dd54849c990e62319169e56615f206b66a80e6fc9abd5b",
+   "size": 2206
+  },
+  "images/css/lg-bb-9.webp": {
+   "sha256": "a892b70492bb1e5bd8fb128ba8b7783d43c1b6216cec13c4ba31124e44680865",
+   "size": 2184
+  },
+  "images/css/lg-hv-0.webp": {
+   "sha256": "af07f28ad2eb05c02b83bca6843e814a3d3d6037994f249e0539403e5a14cce6",
+   "size": 1464
+  },
+  "images/css/lg-hv-1.webp": {
+   "sha256": "46773ca413825e64cb4fae84eb692f63c58d62c56a88a7b9cddbc4b22db0e3e8",
+   "size": 1612
+  },
+  "images/css/lg-hv-10.webp": {
+   "sha256": "c78f7e1cba336c4030847719e3caa28cf7f556a8a96204c7d7ca70cf3256df2e",
+   "size": 1568
+  },
+  "images/css/lg-hv-11.webp": {
+   "sha256": "4a6cb2c65c125a6b3dda535416690614a18156350d698558d1476415d9ca047c",
+   "size": 1542
+  },
+  "images/css/lg-hv-12.webp": {
+   "sha256": "7407e60417e92d8cb77eecf6dce67659b67641a8b657f9250f4303036cdb4546",
+   "size": 1526
+  },
+  "images/css/lg-hv-13.webp": {
+   "sha256": "ad3afeb056368c773214b7d44bbd72968182d43bf5f335c4847c8d9284ddf1cd",
+   "size": 1748
+  },
+  "images/css/lg-hv-14.webp": {
+   "sha256": "bac0166494c0adf63d7520b145ac063a7214c857dc7a1ae1536a9f157da99710",
+   "size": 1726
+  },
+  "images/css/lg-hv-15.webp": {
+   "sha256": "96f89ade484a28c47949bc39c4d9b032fb525562686d7ef2a7d854dd8f7d72f0",
+   "size": 1712
+  },
+  "images/css/lg-hv-16.webp": {
+   "sha256": "91cafa3b0db1a7d1dc5ffca1b4d01d6efef6d9906b794dc147538b75e791170f",
+   "size": 1548
+  },
+  "images/css/lg-hv-17.webp": {
+   "sha256": "cad68654621ad2b9876b01537224fbbd790bc9cf32d43fccb3b343debf52b24a",
+   "size": 1518
+  },
+  "images/css/lg-hv-18.webp": {
+   "sha256": "8ca64ce8f0ee882576b16b29b49580e7a4585e9de268e7650c123e9cfa78ba0b",
+   "size": 1490
+  },
+  "images/css/lg-hv-19.webp": {
+   "sha256": "08d128311fcd5c183989583f6681467535084d25df89de483b677b7b97880eb5",
+   "size": 1624
+  },
+  "images/css/lg-hv-2.webp": {
+   "sha256": "e8b70a158742886fd32e5c02816e32fc3cc0e96e328e1b82623c194a75a390d3",
+   "size": 1574
+  },
+  "images/css/lg-hv-20.webp": {
+   "sha256": "b5df5e32e9e399e6fe54ea51f1d26f263182a10937ad85e5f707c6376df8e4f5",
+   "size": 1600
+  },
+  "images/css/lg-hv-21.webp": {
+   "sha256": "15b41b14c63f59bd7c4fc996c2c05025bafe5f27b65befecc08628aa6066dfb1",
+   "size": 1578
+  },
+  "images/css/lg-hv-22.webp": {
+   "sha256": "b201a9ad9ac0d1db648847486d5ce8cf1631b52aa1b13cce1ff323cb82ce3b9e",
+   "size": 1878
+  },
+  "images/css/lg-hv-23.webp": {
+   "sha256": "badd0af37116aeb5a38c20b8bdfdeca306d617d5cd3d1e46335fd2c5540ac179",
+   "size": 1858
+  },
+  "images/css/lg-hv-24.webp": {
+   "sha256": "903509ef32ec848b3f9f7dfea7fc26edd66a5c2f5834d7ebf0682693b5977c23",
+   "size": 1802
+  },
+  "images/css/lg-hv-25.webp": {
+   "sha256": "1447e1e7aa7443c56bcd4a37c4b739c961b05d06887cb93ae72829023dad3ec1",
+   "size": 1984
+  },
+  "images/css/lg-hv-26.webp": {
+   "sha256": "09aa275c2518297949363fe79702d2f62b98ffd6a1f55318b53aef45dd052f4f",
+   "size": 1976
+  },
+  "images/css/lg-hv-27.webp": {
+   "sha256": "aa626431fb9727ef227a0c16d0c2545588ea57e582b7d4833d09aadd31878e1f",
+   "size": 1950
+  },
+  "images/css/lg-hv-28.webp": {
+   "sha256": "60ca5e3888ce07d3c23e701ad7e8b172fef387928143a8dc961e50070d3ffb1e",
+   "size": 2264
+  },
+  "images/css/lg-hv-29.webp": {
+   "sha256": "83fc5560a3bd893162bf097e0a7eebfc4e86634bd57abe4ab399131ead89a929",
+   "size": 2254
+  },
+  "images/css/lg-hv-3.webp": {
+   "sha256": "a65301ce0215829ef496449aa3a798fd47a0afc5cbc5611120e5b0f235715311",
+   "size": 1564
+  },
+  "images/css/lg-hv-30.webp": {
+   "sha256": "e511476c73f0685dc294841e3d9e8f16d290257e2b52013826bbd4603839c9ad",
+   "size": 2236
+  },
+  "images/css/lg-hv-31.webp": {
+   "sha256": "8967c3eecbb1f6f96e03e8453566686bfdc511ff6b738b2fa4acf757d9e01acb",
+   "size": 2496
+  },
+  "images/css/lg-hv-32.webp": {
+   "sha256": "05e6b4469caa3dd305021ce9942fe95b72849194995d55d2b5a0ab28415c6a3e",
+   "size": 2496
+  },
+  "images/css/lg-hv-33.webp": {
+   "sha256": "91f3aa435961dc24ca8a08865cdee0a0023fc5daeed2e636cfb1fdf6de44dcbd",
+   "size": 2466
+  },
+  "images/css/lg-hv-34.webp": {
+   "sha256": "bd09d964f7a936d1e77d8543fe02aa9de455bf8aee7c695e8dca191da3b389fb",
+   "size": 2606
+  },
+  "images/css/lg-hv-35.webp": {
+   "sha256": "bd09d964f7a936d1e77d8543fe02aa9de455bf8aee7c695e8dca191da3b389fb",
+   "size": 2606
+  },
+  "images/css/lg-hv-36.webp": {
+   "sha256": "6832104df8bcc0c8d706428f5da0569090b0d8df198b073f49171a5186066929",
+   "size": 2658
+  },
+  "images/css/lg-hv-4.webp": {
+   "sha256": "0776ae7270ca3bd500e074eb320fe56e2d53db7845a7d9bcfcf0468b2fe37c48",
+   "size": 1598
+  },
+  "images/css/lg-hv-5.webp": {
+   "sha256": "82d8b574b346af7f5674a21caddb1c6825f0a99c70eeba0d6af63d23b5b03c26",
+   "size": 1566
+  },
+  "images/css/lg-hv-6.webp": {
+   "sha256": "efcb334a8cf0efecac1dd1ced007dec3b207e1960cd77137c832350622bcee6a",
+   "size": 1534
+  },
+  "images/css/lg-hv-7.webp": {
+   "sha256": "965e45bac5756b1d09a2e925c669399af11f17979374e5838bfd8b92f8f6f2c8",
+   "size": 1598
+  },
+  "images/css/lg-hv-8.webp": {
+   "sha256": "6dae37bd41c428fddfe4767bb41f4bdd145002b9a3ebfa9eb8ed1dcf8748aa1d",
+   "size": 1550
+  },
+  "images/css/lg-hv-9.webp": {
+   "sha256": "6b0925778c0a570a224d587c15f95e6124b0e824e966ce5010b7f30315f6b238",
+   "size": 1522
+  },
+  "images/css/logo.webp": {
+   "sha256": "2504b3e10c4a8e3f35bd6fb2ad9895cae0c8ed41a35e182aeced261762757f52",
+   "size": 6436
+  },
+  "images/css/oi-attack.webp": {
+   "sha256": "229ee82b838348516b10b8783f9fde934eb7df9dc8ec33ff1737b1b92e741484",
+   "size": 3564
+  },
+  "images/css/oi-barb.webp": {
+   "sha256": "844d3034b483e6c129ef55e67dcb83432a1fab940e56dbe2db95cb54b12df2cd",
+   "size": 3058
+  },
+  "images/css/oi-capital.webp": {
+   "sha256": "bc73b363ecf01d639ef7a7b4a57c8faff0adf81843dd0fe441234c4d099b195d",
+   "size": 2870
+  },
+  "images/css/oi-castle.webp": {
+   "sha256": "6466a86af2d50cb21468c711860e708be6a00a784a7c4419667b613ae81ef222",
+   "size": 3088
+  },
+  "images/css/oi-de.webp": {
+   "sha256": "97432c06bf8c8743fe8de0a200a7b86edef1fd6b5504f13c4c6e6d5e44ff53e0",
+   "size": 1324
+  },
+  "images/css/oi-dragon.webp": {
+   "sha256": "8a903642a82ab020a846c9d86ea0d238c670791a8f8ba89f3f2478a2e7cf2284",
+   "size": 4144
+  },
+  "images/css/oi-elixir.webp": {
+   "sha256": "01ea4400ba56214b604c565faace7f6b494f0cb6e9fdf1ed44a15a6e6d6fbee9",
+   "size": 2126
+  },
+  "images/css/oi-ex-close.webp": {
+   "sha256": "d99eada7fdfdbb602f2b5b9b5d61d3202cf6e3ea7584831210017e81a44facd7",
+   "size": 3130
+  },
+  "images/css/oi-ex-collect.webp": {
+   "sha256": "23f8f36a0c960a8b3de7c24b5e22c4d47f9e8553a6ffae3156bb4b9fb4246d2e",
+   "size": 4808
+  },
+  "images/css/oi-ex-daily.webp": {
+   "sha256": "ba4c30c16e4009d7c71c8834cfe72be4d489c5e1eacfc1845bd73b15bb597e1c",
+   "size": 4094
+  },
+  "images/css/oi-ex-gift.webp": {
+   "sha256": "09b0134ecbccf0c08979bf7a32139fd621715bf4ff5540ac1a14c8f3de79051c",
+   "size": 3152
+  },
+  "images/css/oi-ex-grave.webp": {
+   "sha256": "eaaf8d2fa581762c75ee41ecaf92048430558c4522665dd0d38ecbf55104ec23",
+   "size": 4174
+  },
+  "images/css/oi-ex-rate.webp": {
+   "sha256": "9de1310af5dd3bd641ae7fe00cab2a18d7833b29026d695391f7032d77be2e19",
+   "size": 4556
+  },
+  "images/css/oi-ex-snacks.webp": {
+   "sha256": "54087a32f6bf4274566f39fa6b1ae067e749dfa48e7ab84ea0a1e1b11fedb81b",
+   "size": 5988
+  },
+  "images/css/oi-ex-treasure.webp": {
+   "sha256": "f100c1007809935bf3e0a6c4e74a2e2e2434bd697ac2b65860553777f8b29569",
+   "size": 3602
+  },
+  "images/css/oi-games.webp": {
+   "sha256": "7ac652dcbdc5819aedfd71ba43bf2beb542de76f44c3ecc8fa484ce52be4840f",
+   "size": 2610
+  },
+  "images/css/oi-gold.webp": {
+   "sha256": "37565f8f54ddd1301d6edb5677903f40d9527855deae5fa88d0ae2714e43dfc1",
+   "size": 2776
+  },
+  "images/css/oi-golem.webp": {
+   "sha256": "2cbdd5f8fe1ff60c64b07fe90077ba46c4640f4574a9f2261458a7e77999dad6",
+   "size": 3650
+  },
+  "images/css/oi-hourglass.webp": {
+   "sha256": "b2b3717174c4c09d0b0c5b21ae72f4af5fc5304762925fed57b1f47af14b44fd",
+   "size": 2550
+  },
+  "images/css/oi-idsw.webp": {
+   "sha256": "1f7f403cd3d998530db92f62dfbb27a4bd8848e63b03e30060099e7ba70215c0",
+   "size": 1324
+  },
+  "images/css/oi-memu-mark.webp": {
+   "sha256": "4b02175795ac5579ba22c193196446f91b20cfcd5851bb6d1e7a55ce87b25a11",
+   "size": 4786
+  },
+  "images/css/oi-memu.webp": {
+   "sha256": "414ee82f124e8f2e3e100c07ff6835f99bd99294b09997a7a934d13e091d717d",
+   "size": 2756
+  },
+  "images/css/oi-pause.webp": {
+   "sha256": "4f838113911f47eebc7d5762cf380ce4726792d1480b449748d32a46086a86f2",
+   "size": 1098
+  },
+  "images/css/oi-pekka.webp": {
+   "sha256": "9d2bcc1e695c726182ba27b6c90f6b50e82a85b86ed1dfbd950251d9b1f8797e",
+   "size": 4424
+  },
+  "images/css/oi-play.webp": {
+   "sha256": "e2d917dc66a34e6ebc5019e4a9ea678a5b023e98c0eb8a9b7c8b671c33e366a8",
+   "size": 1194
+  },
+  "images/css/oi-rr.webp": {
+   "sha256": "299e134097cc3031e88961246c005666e48e9133363e9e148cc330709da8939b",
+   "size": 2940
+  },
+  "images/css/oi-s0.webp": {
+   "sha256": "55ecac4b72a765be1bd64d8e36b20cf7b5ddfdae10241ce50bc280d03e6c91fa",
+   "size": 2320
+  },
+  "images/css/oi-s1.webp": {
+   "sha256": "c80beb59999e990010df09cfd0e6aac1dd57234dc8dba985169c3b62569fd32d",
+   "size": 2756
+  },
+  "images/css/oi-s2.webp": {
+   "sha256": "c381a9be426753e1acea11913937c1e94d7b6cd1675f9c25493d51bb2df6bdd3",
+   "size": 3034
+  },
+  "images/css/oi-s3.webp": {
+   "sha256": "5d5ba92149ef58f05478c9aee394a3545cfc1a6ad91214bc892923fcc085d918",
+   "size": 3462
+  },
+  "images/css/oi-shield.webp": {
+   "sha256": "f3798ca3db3e7fc58564ac67c0641e03fccb0daf2079640b636e0bf77939bc26",
+   "size": 2792
+  },
+  "images/css/oi-siege.webp": {
+   "sha256": "77a5181ebbb5b52fc2b005bf06da70b844f5e5a2e1ef336d8a556784f87497ca",
+   "size": 3624
+  },
+  "images/css/oi-swap.webp": {
+   "sha256": "6a6459020e8144a3e748ae5a3e3bdd580bc9368bcad7fcca6a8729ea987877f9",
+   "size": 1528
+  },
+  "images/css/oi-target.webp": {
+   "sha256": "109b57c6c4139d7a90750f3f0b5954b3b99c6019fee0c319d35f551cf5fdd10c",
+   "size": 4078
+  },
+  "images/css/oi-trophy.webp": {
+   "sha256": "8e8bb25ba36804deef4fe2311ce63d72cdba33c9ba85ac92556d6e13dc752b92",
+   "size": 2606
+  },
+  "images/css/oi-up.webp": {
+   "sha256": "7291542279d55bf2d04b5fe34a1aeba1b8ba5646cb38026b73b1ed1aaedb6869",
+   "size": 1444
+  },
+  "images/css/oi-wall.webp": {
+   "sha256": "683c0e592378ebc0a712b7da8e5262ee07142fd1e41009736f7adb4a70f40143",
+   "size": 3942
+  },
+  "images/css/ri-be.webp": {
+   "sha256": "c8574c56a78947dfc237d7af2164e5d82bef85b1df809437bcb60b3023ed4ebc",
+   "size": 900
+  },
+  "images/css/ri-bg.webp": {
+   "sha256": "1d6fe8b8bb73eb64da11def0c8756ae333d13b7373593d2d129301b9abaf2d35",
+   "size": 830
+  },
+  "images/css/ri-o1.webp": {
+   "sha256": "ee7a60f82b032e5604b8aede02285c9eef213741a7e1b7853e3a7b74335eb869",
+   "size": 1596
+  },
+  "images/css/ri-o2.webp": {
+   "sha256": "c5b0af955adaaafc61b61a88d96c58bf784dbac5d49c093ed2b2147a4a14edde",
+   "size": 1770
+  },
+  "images/css/ri-o3.webp": {
+   "sha256": "51e50300415c8100a0e8425bc319a601e968c2b19e021c87e6e27353ab87ce71",
+   "size": 1508
+  },
+  "images/css/sni-2x_battle_bake.webp": {
+   "sha256": "6bc45ec8148044a4d75f8626f318de703a0ea3300d427fe23a5ace95e0e9bdf6",
+   "size": 2764
+  },
+  "images/css/sni-3x_battle_bake.webp": {
+   "sha256": "8ae532d65632b2ee75f99fa6d7d18edfa5c2ea29b1efc3c4ac72d80273514102",
+   "size": 2670
+  },
+  "images/css/sni-4x_battle_bake.webp": {
+   "sha256": "bd497359cd6c1293cf3fab65101252e7021bee07dc0ac64df208bea27947aa23",
+   "size": 3456
+  },
+  "images/css/sni-builder_bite.webp": {
+   "sha256": "8373f4070e8b31c349a89cfb8d6f79cc69b5c97cf7e1167cfd7d34993902a152",
+   "size": 2244
+  },
+  "images/css/sni-clan_castle_cake.webp": {
+   "sha256": "a9b31e46a2f047d7334b40bd8c6b6a82fed48024a0c24c12d88ddef7eab9b549",
+   "size": 2870
+  },
+  "images/css/sni-clan_castle_slice.webp": {
+   "sha256": "48853c0134c75eb26f99ba4bdc3c99033188da338974cce0f8266a27ff60baec",
+   "size": 3354
+  },
+  "images/css/sni-loot_cart_lolly.webp": {
+   "sha256": "cd2726ee8d2e635031e9742e0f9f942cde162bdaa6b04254aee745cdabe6b368",
+   "size": 3424
+  },
+  "images/css/sni-mighty_morsel.webp": {
+   "sha256": "057129f2525fe55b2123d580a63dd56970af1e8d56e30dba70f7f6c1f34b0adc",
+   "size": 2232
+  },
+  "images/css/sni-power_pancakes.webp": {
+   "sha256": "4f58f3262f34f197fdf0d3f94685c529d3acfcf18fbd815ffa2cda875e4b10f8",
+   "size": 3502
+  },
+  "images/css/sni-star_bonus_snack.webp": {
+   "sha256": "b9dca981e5d0633d2319fbf70e542f4488a10df0c7194d6cca66542582d39c6e",
+   "size": 3702
+  },
+  "images/css/sni-study_soup.webp": {
+   "sha256": "b459a05eea523f55b2830972f813746237cf0f91a89fcfdcc47299e86c29bc3e",
+   "size": 2462
+  },
+  "images/css/sni-training_treat.webp": {
+   "sha256": "2390ecae58b5f0ebe253dc47c1a7c976b2be7d99c43212bf405c83dc5dd2e592",
+   "size": 3594
+  },
+  "images/css/sqb-1.webp": {
+   "sha256": "127262ae7ea773bdb42e82afbfec9ee21caeee6c2b0b7c712aa78cc873f23afb",
+   "size": 6492
+  },
+  "images/css/sqb-10.webp": {
+   "sha256": "bf233ad693833ad8d0f9bb8a0ba2594812cb392c03339006962b742c337b6f11",
+   "size": 7600
+  },
+  "images/css/sqb-11.webp": {
+   "sha256": "d96516fdccb5fcafa7c2022fbc788df8235b2d9ef26fd2e3d1785568c8ad3eaf",
+   "size": 8234
+  },
+  "images/css/sqb-12.webp": {
+   "sha256": "dc3637cd06566abd64d97f0588ecc31f3f5cb0647038f20427dfedce55d479eb",
+   "size": 8668
+  },
+  "images/css/sqb-2.webp": {
+   "sha256": "20e6e14526e0ed4d511906adde79c5b563e4639ef8f59fb61de78a245f0b85c8",
+   "size": 6998
+  },
+  "images/css/sqb-3.webp": {
+   "sha256": "bce974c9ad3b7d6097e7bdf448ff9d0b5ffbc0cf30556119f22d00061473e2d9",
+   "size": 7114
+  },
+  "images/css/sqb-4.webp": {
+   "sha256": "c7c52cf4c61480e55d23544a84626249c853c07d73c66b004dab4e51994e7e6a",
+   "size": 7228
+  },
+  "images/css/sqb-5.webp": {
+   "sha256": "481cff80d5071227e26390ce51f3df671e38037c65f3f793d320fbc81886ef8b",
+   "size": 6850
+  },
+  "images/css/sqb-6.webp": {
+   "sha256": "7f88d5ba30871d92d9f3ee58ad5a1b1cc48e3b1d86155c1ad0ba4c0836328057",
+   "size": 6440
+  },
+  "images/css/sqb-7.webp": {
+   "sha256": "cec26509099ade243def859c86156340ec6c1a7467db27435342c7540b6fa810",
+   "size": 7094
+  },
+  "images/css/sqb-8.webp": {
+   "sha256": "2c737d8949e0ae369b0c6b2f7d6f9e995aeb5d4530d06c348c7cc0ea37b1853f",
+   "size": 7696
+  },
+  "images/css/sqb-9.webp": {
+   "sha256": "8acded6ab4b1591293dae62c972249af9fbf7e35f8a08b0e56f261e57fb9a1e1",
+   "size": 7160
+  },
+  "images/css/thimg-th1.webp": {
+   "sha256": "6a55558367c9cc581c16f9748aca6a53a50c5524e0e4f55866f25b1b0775c5a2",
+   "size": 3898
+  },
+  "images/css/thimg-th10.webp": {
+   "sha256": "0daf098837afd0eda050fc5ebb04af9e043ae257a8056518b5067e3890a47618",
+   "size": 5262
+  },
+  "images/css/thimg-th11.webp": {
+   "sha256": "763f4c4ceaea5693b2b6b8c17fca7e12c02695e53304d0ecc70c8539b4bda825",
+   "size": 6274
+  },
+  "images/css/thimg-th12.webp": {
+   "sha256": "c0767ef90611a7d24bdbe3c18f3404e90a9197ea3fa01a68c776d849f5f764cf",
+   "size": 5708
+  },
+  "images/css/thimg-th13.webp": {
+   "sha256": "26bf3545f724ced8a776f8616d89d00a7959882ceb60f29cc7a9d4ae2a3a862d",
+   "size": 5560
+  },
+  "images/css/thimg-th14.webp": {
+   "sha256": "3132e6a057c4888222769c4cee80c8f5544c55ed9c923428fdcd29f643e5aed5",
+   "size": 6956
+  },
+  "images/css/thimg-th15.webp": {
+   "sha256": "91f47b20c3119294c96279ad0cce4a8a16e5cf25063295a49dce9918e0028e56",
+   "size": 6368
+  },
+  "images/css/thimg-th16.webp": {
+   "sha256": "9868b9598369d1a52f2aedc72f8590c32be37a249703c8f2c8cffe821ca4e07f",
+   "size": 6664
+  },
+  "images/css/thimg-th17.webp": {
+   "sha256": "42dae5ea1d3c6ddf861f223348fd70888a23d59aa953d385c73e6f63fbfa4d75",
+   "size": 6518
+  },
+  "images/css/thimg-th18.webp": {
+   "sha256": "efe5873daedcfb146ed350491caa284001f526beba7df0d34b6762662c60abeb",
+   "size": 7222
+  },
+  "images/css/thimg-th19.webp": {
+   "sha256": "029f47630665d78692359faeba84a026c4cb01608b4434374d552553d4344126",
+   "size": 6380
+  },
+  "images/css/thimg-th2.webp": {
+   "sha256": "24e0665ef0aa18a158a5cd30198cf6d494541c8f8527281e58277bb8dbf658c3",
+   "size": 4280
+  },
+  "images/css/thimg-th3.webp": {
+   "sha256": "6150c23fcfc73c2e9b6fb5ea1d67e7e75cd9c6de5fd11420a8e57b086b7dc6a5",
+   "size": 4542
+  },
+  "images/css/thimg-th4.webp": {
+   "sha256": "862c24aaa799f464c105e5f84b189c8e10e75f00e082d2a7ad071c1874f906f2",
+   "size": 4888
+  },
+  "images/css/thimg-th5.webp": {
+   "sha256": "038528d18f1f2847ea210a13e6895224749dc4af81efa3ef389f49634126205e",
+   "size": 4960
+  },
+  "images/css/thimg-th6.webp": {
+   "sha256": "1239954cefc58ec761b50426e569ab83e8688130563c6530017e60db0eeada3b",
+   "size": 5084
+  },
+  "images/css/thimg-th7.webp": {
+   "sha256": "be897203e096d769f42a83fca4cf53655b6a248f9790186e3678fa3a551d3670",
+   "size": 5298
+  },
+  "images/css/thimg-th8.webp": {
+   "sha256": "62cf1e4186be0792a568d03dc254eb652e8c1675d12ed60aba0a40b7bf22a870",
+   "size": 5338
+  },
+  "images/css/thimg-th9.webp": {
+   "sha256": "748777aa07e7e4a7489f997b32bc08a1362b3679e4ccf64c7f861b2a6b159433",
+   "size": 5360
+  },
+  "images/css/ui-air-troop-launcher.webp": {
+   "sha256": "7b637b2b00f082a6d5e515fdef5cfc0e7c47f6903c62c19b7b1c2f2d78198063",
+   "size": 2850
+  },
+  "images/css/ui-apprentice-warden.webp": {
+   "sha256": "e4588469ffbf6e7ee6a91b61a68ae2e70f6975adac4a2a211e7173157de3db35",
+   "size": 2574
+  },
+  "images/css/ui-archer-queen.webp": {
+   "sha256": "ac7246d5a56a441b30e3c64cf00ad7347d48dc558f0810f2b86a751aa6199ee8",
+   "size": 2684
+  },
+  "images/css/ui-archer.webp": {
+   "sha256": "939f9ceacdf0bda11f2333aa5d728f154fd17e337f3bdec206080472878fc695",
+   "size": 2482
+  },
+  "images/css/ui-baby-dragon.webp": {
+   "sha256": "bd094751d1204483455a9294d6a925c82c86715765c1d90f2acf4ec500f9077a",
+   "size": 3068
+  },
+  "images/css/ui-balloon.webp": {
+   "sha256": "73a5abbe7a81041c40480b3ef28a619c2ce7cb3abbfd226f916bef4dde44bafb",
+   "size": 3140
+  },
+  "images/css/ui-barbarian-king.webp": {
+   "sha256": "429db1f410efddc20101cb3039c826614200c343c7f7775af3a0606dc2b8c1e3",
+   "size": 2178
+  },
+  "images/css/ui-barbarian.webp": {
+   "sha256": "5f672746b228e1267a4e1014cb6f3b3e3d3f0182a601030ab39da6085120f619",
+   "size": 2094
+  },
+  "images/css/ui-bat.webp": {
+   "sha256": "6a62db798e32a7c158db19852f5bd0b8059fbe53e1ba8b2b3eb0b4abae6db6aa",
+   "size": 2256
+  },
+  "images/css/ui-battle-blimp.webp": {
+   "sha256": "c8a41da969906f705852a768fab46922778eb9d10ee6c32ce7aa4b50a8e13e3e",
+   "size": 3024
+  },
+  "images/css/ui-battle-drill.webp": {
+   "sha256": "a1a18106274280447221642e15fcd5842c15a8bf07c3d156781da1dfdf2b4db3",
+   "size": 2504
+  },
+  "images/css/ui-bb-battle-copter.webp": {
+   "sha256": "1c01199cd0d106b6939f7fb0144240344a3c53b7b61fd51ed1dc1c5702b03f27",
+   "size": 3516
+  },
+  "images/css/ui-bb-battle-machine.webp": {
+   "sha256": "593ddd28cdb45287c1f78df71734d94cbf93a5fb4ff5235f0c704d5e51798a5b",
+   "size": 3472
+  },
+  "images/css/ui-bb-beta-minion.webp": {
+   "sha256": "b4aa5ab5d21d2d757f0190488d9767ee45add4634e6d2ddaa93759a062c8c25b",
+   "size": 3146
+  },
+  "images/css/ui-bb-bomber.webp": {
+   "sha256": "0fef0101cb1393dc5a62208952ac1c75ac1700b30759bbf3dc2b53b0b540b3e2",
+   "size": 3698
+  },
+  "images/css/ui-bb-boxer-giant.webp": {
+   "sha256": "dae16ed13c8bbfd163a31f5c1e2e95715a8634a32e8baddaed2dcf1108f47874",
+   "size": 2432
+  },
+  "images/css/ui-bb-cannon-cart.webp": {
+   "sha256": "1929e2a3aaedb1c108b47fbfbb539de34a3aecd76ac2a0a1935a12f85d312564",
+   "size": 2388
+  },
+  "images/css/ui-bb-drop-ship.webp": {
+   "sha256": "9e72a287ae358c4ce5c8cde41f88e1e3f37c177c2c2a84304e6f4a56cd103ad4",
+   "size": 4796
+  },
+  "images/css/ui-bb-electrofire-wizard.webp": {
+   "sha256": "65bd94b24593d8038fa783ada199fa82e1e544f59fc1a597bcb4524f96be7538",
+   "size": 3244
+  },
+  "images/css/ui-bb-hog-glider.webp": {
+   "sha256": "f2e856ca6b0d169ef302d560b68ba73a44cbf285a117fa03368ca2c8d949cb5e",
+   "size": 2658
+  },
+  "images/css/ui-bb-night-witch.webp": {
+   "sha256": "2d222242aa380e47b2cc7aa7c055bf3d64edc2c4945acd44b0a1c9f918fe22cf",
+   "size": 2560
+  },
+  "images/css/ui-bb-power-pekka.webp": {
+   "sha256": "7bdfd63c5f54062fbadc6f014b235ea649d6d8321e9bbabf90ecc7a321548701",
+   "size": 2982
+  },
+  "images/css/ui-bb-raged-barbarian.webp": {
+   "sha256": "29c1cc36b8391ecb1093256a0a1b0334f1f44c04d627dd2b5cffcb1c8765343e",
+   "size": 2012
+  },
+  "images/css/ui-bb-sneaky-archer.webp": {
+   "sha256": "0b4d7232d587b2e9d340b274ac31db61f92e52bfff097d12444178dbf94ed20d",
+   "size": 2746
+  },
+  "images/css/ui-bowler.webp": {
+   "sha256": "d5fa37475e68328c35d7ba7eb816fbdfd0635a537fa159aa7a0dcb0e867bb5d5",
+   "size": 2362
+  },
+  "images/css/ui-clone.webp": {
+   "sha256": "52c1fb68a83395b0da6a448b93592f4a51a608ba7bbf5c662b0dfe99cbe726d6",
+   "size": 3456
+  },
+  "images/css/ui-dragon-duke.webp": {
+   "sha256": "2949b7d81d2f3699be07d96ea835895018a3c937fda071726242259ad0cfb25a",
+   "size": 2678
+  },
+  "images/css/ui-dragon-rider.webp": {
+   "sha256": "af28eb416181f5745f2e86758ff91b9b4993609510b30d1365a3e163e95c49a1",
+   "size": 3526
+  },
+  "images/css/ui-dragon.webp": {
+   "sha256": "929f83bc434795d5c9f039fa88c31efbd59ecb8af97d4d38e6b6bbc9dc540576",
+   "size": 2714
+  },
+  "images/css/ui-druid.webp": {
+   "sha256": "9e27bc9563c556741627ea8707789c565a4cfd37e31b11399493128d7de79cc3",
+   "size": 2194
+  },
+  "images/css/ui-earthquake.webp": {
+   "sha256": "9621c341cf283723140a48e17febc450820e689fdf4d2f4851a1d4114e58cca1",
+   "size": 2430
+  },
+  "images/css/ui-electro-dragon.webp": {
+   "sha256": "fdc0e53d0436f10354a70510aff67f228f001932920b5f7e999166cf73912b62",
+   "size": 2938
+  },
+  "images/css/ui-electro-titan.webp": {
+   "sha256": "1b9ade85767d1066fd1f057ee96167a52c0beaa247aac1e6749cd806e9825503",
+   "size": 2598
+  },
+  "images/css/ui-flame-flinger.webp": {
+   "sha256": "3ff670ae4ad69ec9dd41d0d7f50ddc09e91df401589c972b6463036273815a8e",
+   "size": 2754
+  },
+  "images/css/ui-freeze.webp": {
+   "sha256": "b2df701dc312b4b3a823385799a76ca5f16e5e067655f34d25f8b16123eeef3b",
+   "size": 3428
+  },
+  "images/css/ui-furnace.webp": {
+   "sha256": "333300c167456dd6fe61a938492a80d59ea1564da217c5a0ea1e4b654bdefac4",
+   "size": 3432
+  },
+  "images/css/ui-giant.webp": {
+   "sha256": "07299bbf9b6d3978558a77ec64ef05a630d42e23da1e0d703bd466200e26492b",
+   "size": 2026
+  },
+  "images/css/ui-goblin.webp": {
+   "sha256": "f63ed544c119833a222b0be0c6861334f1e75c9adaa65b85e812ab3e99e86e6d",
+   "size": 3224
+  },
+  "images/css/ui-golem.webp": {
+   "sha256": "af5ab74598aa25a24b70cfa9435cb4fc289c80dd67e748fc08bec777feebad84",
+   "size": 2040
+  },
+  "images/css/ui-grand-warden.webp": {
+   "sha256": "12dcac1b724725025eaf89bd6183efa7f4c1200b032fd587acf92e6cbfc72e75",
+   "size": 2214
+  },
+  "images/css/ui-haste.webp": {
+   "sha256": "34c9b8b890750b964cd301909086948f6d8e13fceab3da8364751db942af34b2",
+   "size": 2084
+  },
+  "images/css/ui-headhunter.webp": {
+   "sha256": "b143109883d29620bed9ba54c0b53787d7adbbd190b213f29fec645c783938be",
+   "size": 2862
+  },
+  "images/css/ui-heal.webp": {
+   "sha256": "607dcd317b93b77ecc4a8c6251e5dbc4ac01da8be431ca04f0cc6159ae641310",
+   "size": 2764
+  },
+  "images/css/ui-healer.webp": {
+   "sha256": "78e74bb37f42da63c5b98c2f6c172faa36dfd6d193133bd720d98f4200f467d1",
+   "size": 2606
+  },
+  "images/css/ui-healing.webp": {
+   "sha256": "3b5137d2c01da6166c1ba73bb207d193e2ec048f97bdb765094f6a8501dd8aa4",
+   "size": 2696
+  },
+  "images/css/ui-heroic.webp": {
+   "sha256": "cc72aa71b2ec92f80450ebc9e3a4f74c5b08a6d2c3ac9e646c70e85e0bf9faf5",
+   "size": 7298
+  },
+  "images/css/ui-hog-rider.webp": {
+   "sha256": "0abfcbd3fcca8d2fff01016cc4403a28b16e8365c70e7e275642903ee8e4187b",
+   "size": 2314
+  },
+  "images/css/ui-ice-block.webp": {
+   "sha256": "722f04d7198adcf9ec2000fcce0fc6eb83871a1f3b0704e4b3184ea849262087",
+   "size": 2436
+  },
+  "images/css/ui-ice-golem.webp": {
+   "sha256": "2774b6cb7cc048c7e5047828c96e8fe641b831fa949cebb955fa2cf836911047",
+   "size": 2216
+  },
+  "images/css/ui-ice-hound.webp": {
+   "sha256": "6d1cd745318b90c316b0d124b99b45eb39d6ef0cd4b5f013c606097b6ee4c41d",
+   "size": 2670
+  },
+  "images/css/ui-inferno-dragon.webp": {
+   "sha256": "86eac22159b4dbf895f71edf785e99c2a3185e7e77229eae1fbd89f49a3be5e8",
+   "size": 3468
+  },
+  "images/css/ui-invisibility.webp": {
+   "sha256": "d69cd1fa395552db821b438ce542b28198cb1b79f78e7d28a396d2646b834b19",
+   "size": 1800
+  },
+  "images/css/ui-jump.webp": {
+   "sha256": "5bbb39dd0940bf5e3e6fcfdd96eadfa736823c0b1c8203b9dc66d2be027da8ff",
+   "size": 2210
+  },
+  "images/css/ui-lava-hound.webp": {
+   "sha256": "d46ac46c58206dfb9e7beb6d811f8e9643dc6e2c5447ac351f8d19a3d0e035ef",
+   "size": 2828
+  },
+  "images/css/ui-lightning.webp": {
+   "sha256": "5152f60a056b98b0cf5e2992a36890a6b7f784001a5e6288035967dac22dfe16",
+   "size": 4854
+  },
+  "images/css/ui-log-launcher.webp": {
+   "sha256": "773526166cb67bf319b9b519b7db1f838c633afd642acb39c43ed2ca14be2ac1",
+   "size": 2924
+  },
+  "images/css/ui-logger.webp": {
+   "sha256": "a5a18b03d6da742e5fb2a8dae141562669167b3eda79ea95722904d9404d8937",
+   "size": 8208
+  },
+  "images/css/ui-longshot.webp": {
+   "sha256": "d56848ca2de2a55bd9e6f5fe4892ddb4cd165a6804fa807b7b9914bcf09ca8b6",
+   "size": 7986
+  },
+  "images/css/ui-meteor-golem.webp": {
+   "sha256": "71dfad6c240155ef88a8d7f30225b1a92e0ef768482e94a7d0a0d3d966cb12b2",
+   "size": 3064
+  },
+  "images/css/ui-miner.webp": {
+   "sha256": "c433313cba288e00edbef986429a3d10ff32edeb7783d0fe4b88fadbbb6f3b30",
+   "size": 2380
+  },
+  "images/css/ui-minion-prince.webp": {
+   "sha256": "26f1f4bf52865c51fe39fa743b2f19ae7b76844ec748de4fe72a24d5f7e416ce",
+   "size": 2976
+  },
+  "images/css/ui-minion.webp": {
+   "sha256": "512f76ed43e398cd9667029ba785b3f47a355da53738fe159febdaa207f1b7f8",
+   "size": 3074
+  },
+  "images/css/ui-overgrowth.webp": {
+   "sha256": "c7469d9f16153808c2a8a4fa7bcba1fde7415a27728496e4cf3d8d8f0b283601",
+   "size": 2368
+  },
+  "images/css/ui-p-e-k-k-a.webp": {
+   "sha256": "a2635e40a2d7f185f2b417586f63dbb591cd1287aba3ee6cb3eb5eb46d74292d",
+   "size": 2868
+  },
+  "images/css/ui-poison.webp": {
+   "sha256": "71a2eaad1d75d645fc97baed0c0566cb66c9e943d7bc5d265914f39015d5e2d3",
+   "size": 2926
+  },
+  "images/css/ui-rage.webp": {
+   "sha256": "718c22f9e32f59ee09576b8defd0736ba5ea68a231833a2227b7b8b7a3585f70",
+   "size": 2598
+  },
+  "images/css/ui-recall.webp": {
+   "sha256": "ad6607900e2434597081f2174cc33f264ba93575d3c269cba8e84798eeae8ae6",
+   "size": 2806
+  },
+  "images/css/ui-revive.webp": {
+   "sha256": "0b8c9237859bfee50965d7eeeb3ca95864091c8111fed3ef7d86026f20a86e37",
+   "size": 2496
+  },
+  "images/css/ui-rocket-balloon.webp": {
+   "sha256": "36e4f7dbccccc6faedd65c4d31825b2f5ffaeef8515cbe592623f1392fa818cd",
+   "size": 3992
+  },
+  "images/css/ui-root-rider.webp": {
+   "sha256": "6966511340df876166a5c90db2d48686187f22cc2faa8ac85a1a31138ff023a3",
+   "size": 2996
+  },
+  "images/css/ui-royal-champion.webp": {
+   "sha256": "fa1198f5767d1f049b14dce8d32dae5a839e420c6156447124437890ec8ae626",
+   "size": 2468
+  },
+  "images/css/ui-ruin-witch.webp": {
+   "sha256": "d95bc67d06dd2c0cadb65a648bfc738e9d816c02f9863a4c2815cb8e2187ca40",
+   "size": 2184
+  },
+  "images/css/ui-siege-barracks.webp": {
+   "sha256": "e9f7f407d229162a1f7dde19140747ee406c9221534dad0301fac60689a6abe5",
+   "size": 2752
+  },
+  "images/css/ui-skeleton.webp": {
+   "sha256": "6e10fca12a778a3a7db8ae0225a69c579505a4eb635eabeffd08089a050bccd8",
+   "size": 3468
+  },
+  "images/css/ui-sky-wagon.webp": {
+   "sha256": "2f0e93f766ec538f5e2a421de2e2b7d4d9d164ab1e82bce43e39cd9c6086fdc0",
+   "size": 7514
+  },
+  "images/css/ui-smasher.webp": {
+   "sha256": "45f47ec73dc590a08b310dbb871390d1b418c9acb5f3f23820b1c194981c5c43",
+   "size": 6832
+  },
+  "images/css/ui-sneaky-goblin.webp": {
+   "sha256": "ea54f1bbf28a68652e2be828e91ae52080e7ef5a098263f67e4b3213acd22229",
+   "size": 2062
+  },
+  "images/css/ui-sq-baby_dragon.webp": {
+   "sha256": "7698153b1083268aefca6f1699449a58475d9b938049bb018671c11076632111",
+   "size": 7438
+  },
+  "images/css/ui-sq-balloon.webp": {
+   "sha256": "98ca1a3eb1533bd646bc49e1a7d84e84852da57b3379a058170c86694632d9bb",
+   "size": 11998
+  },
+  "images/css/ui-sq-barcher.webp": {
+   "sha256": "6e9b764429131bec0d88b3baf5072f53185ade579223ad3ab6944539951ce802",
+   "size": 9144
+  },
+  "images/css/ui-sq-dragon.webp": {
+   "sha256": "0a836e654fcafe6c7c7c9b42b8d812fe4ab336e25f5decf7853f961cc3ccf831",
+   "size": 10530
+  },
+  "images/css/ui-sq-giant_wizard.webp": {
+   "sha256": "7e95765ef43849350280560aec556cebc8b27f41df5cac0a863af57c10bf231d",
+   "size": 9158
+  },
+  "images/css/ui-sq-golem_witch.webp": {
+   "sha256": "b7d03ba36c13864fa1eb6b475f193a318031a13e13e4a88d289cb05ccf80dded",
+   "size": 7774
+  },
+  "images/css/ui-sq-healer.webp": {
+   "sha256": "6b2d6f6ab93202645074e18d871a6c0f0d58de480af69b30f8b6800b24afeede",
+   "size": 8172
+  },
+  "images/css/ui-sq-hog_rider.webp": {
+   "sha256": "79c8301ec12449aa44f59ebe6420613a42ea1be1b46e8793550d6b16d4c479ab",
+   "size": 9280
+  },
+  "images/css/ui-sq-miner.webp": {
+   "sha256": "a7088f76884fdb329946a81d269d9d19d388d2698b819178bf2c573827f625e7",
+   "size": 11534
+  },
+  "images/css/ui-sq-minion.webp": {
+   "sha256": "41f54bebff5b98e7ef20db1edf28ba4992da19b15853cadbbe57e268ef4c2760",
+   "size": 9734
+  },
+  "images/css/ui-sq-pekka_etitan.webp": {
+   "sha256": "f7b78d1b22e2ffcf5cb5c998c9eced25bb8d3ca077bfb9a79a42554fdf9f320e",
+   "size": 9378
+  },
+  "images/css/ui-sq-wall_breaker.webp": {
+   "sha256": "fe701cf8c1cc11949f8fb77b9a29bc462a958ea27ed4c6d9c03781ef16b560b0",
+   "size": 12584
+  },
+  "images/css/ui-squad-baby-dragon.webp": {
+   "sha256": "7698153b1083268aefca6f1699449a58475d9b938049bb018671c11076632111",
+   "size": 7438
+  },
+  "images/css/ui-squad-balloon.webp": {
+   "sha256": "98ca1a3eb1533bd646bc49e1a7d84e84852da57b3379a058170c86694632d9bb",
+   "size": 11998
+  },
+  "images/css/ui-squad-barcher.webp": {
+   "sha256": "6e9b764429131bec0d88b3baf5072f53185ade579223ad3ab6944539951ce802",
+   "size": 9144
+  },
+  "images/css/ui-squad-dragon.webp": {
+   "sha256": "0a836e654fcafe6c7c7c9b42b8d812fe4ab336e25f5decf7853f961cc3ccf831",
+   "size": 10530
+  },
+  "images/css/ui-squad-giant-wizard.webp": {
+   "sha256": "7e95765ef43849350280560aec556cebc8b27f41df5cac0a863af57c10bf231d",
+   "size": 9158
+  },
+  "images/css/ui-squad-golem-witch.webp": {
+   "sha256": "b7d03ba36c13864fa1eb6b475f193a318031a13e13e4a88d289cb05ccf80dded",
+   "size": 7774
+  },
+  "images/css/ui-squad-healer.webp": {
+   "sha256": "6b2d6f6ab93202645074e18d871a6c0f0d58de480af69b30f8b6800b24afeede",
+   "size": 8172
+  },
+  "images/css/ui-squad-hog-rider.webp": {
+   "sha256": "79c8301ec12449aa44f59ebe6420613a42ea1be1b46e8793550d6b16d4c479ab",
+   "size": 9280
+  },
+  "images/css/ui-squad-miner.webp": {
+   "sha256": "a7088f76884fdb329946a81d269d9d19d388d2698b819178bf2c573827f625e7",
+   "size": 11534
+  },
+  "images/css/ui-squad-minion.webp": {
+   "sha256": "41f54bebff5b98e7ef20db1edf28ba4992da19b15853cadbbe57e268ef4c2760",
+   "size": 9734
+  },
+  "images/css/ui-squad-pekka-etitan.webp": {
+   "sha256": "f7b78d1b22e2ffcf5cb5c998c9eced25bb8d3ca077bfb9a79a42554fdf9f320e",
+   "size": 9378
+  },
+  "images/css/ui-squad-wall-breaker.webp": {
+   "sha256": "fe701cf8c1cc11949f8fb77b9a29bc462a958ea27ed4c6d9c03781ef16b560b0",
+   "size": 12584
+  },
+  "images/css/ui-stone-slammer.webp": {
+   "sha256": "91379c05623d07aef8d25d09bdd4e4a4f52fcb623066afd7f8a30006ebdf9ce5",
+   "size": 2418
+  },
+  "images/css/ui-super-archer.webp": {
+   "sha256": "4626645047d948647f5f64c38fe86a2d42fad925da3d446986277dc66d2cf5cc",
+   "size": 2834
+  },
+  "images/css/ui-super-barbarian.webp": {
+   "sha256": "e4c5ccf9bf57fecf0c512898c67e5df0e53ae25a76aaa815a4d2951bdfd59491",
+   "size": 2614
+  },
+  "images/css/ui-super-bowler.webp": {
+   "sha256": "df76f9e3adca6c9348ce02635f1b377d51518607af43c5479866a03105f76678",
+   "size": 1814
+  },
+  "images/css/ui-super-dragon.webp": {
+   "sha256": "d59d283c8072c6ae9c812584c210a31319e73571b4f71498654adcb9af1e5afc",
+   "size": 3306
+  },
+  "images/css/ui-super-giant.webp": {
+   "sha256": "2394155d12beb6a5712570fb9c439be5439b726e02eaf9a17f823f7e5b899e3a",
+   "size": 2084
+  },
+  "images/css/ui-super-hog-rider.webp": {
+   "sha256": "77f19e05f9c5c0b9db5d42f340e5090a7ba5e806f83bd3a267d3779fbcbcbe60",
+   "size": 2766
+  },
+  "images/css/ui-super-miner.webp": {
+   "sha256": "060f26227830825ce7e54442adb8f6623465004b6b52c4f371dcfae3d312c745",
+   "size": 2798
+  },
+  "images/css/ui-super-minion.webp": {
+   "sha256": "2e5e38560cca50bc4d875366914b7ca196f1612d3d6531733ad491cfd243789e",
+   "size": 2352
+  },
+  "images/css/ui-super-valkyrie.webp": {
+   "sha256": "90acb2c072c29e44ce3e90da7714cb804472fad4e975eda469ac73ddee8e8b18",
+   "size": 2626
+  },
+  "images/css/ui-super-wall-breaker.webp": {
+   "sha256": "36414e434cc5fd7229ea854c43ea76d00eadc7ff11f3947d24dfe8f00bae88a7",
+   "size": 3768
+  },
+  "images/css/ui-super-witch.webp": {
+   "sha256": "dfd3d8f5a857c0503ad802d01819439019e766abe1dac80f7d08549efdb34862",
+   "size": 3174
+  },
+  "images/css/ui-super-wizard.webp": {
+   "sha256": "a2f210685d9f23218bb45a060af01a920da38671c94e2f8b0ea2eb57cba5ed69",
+   "size": 2308
+  },
+  "images/css/ui-super-yeti.webp": {
+   "sha256": "53a2737cdc74b2f754005a87a69c54910c6405751a8838731889bcbc73310ace",
+   "size": 2312
+  },
+  "images/css/ui-thrower.webp": {
+   "sha256": "92ce4276228ec18a985a4bdaa7e7c4fc1dda4ee10f35d0c3fa592e346e106627",
+   "size": 2386
+  },
+  "images/css/ui-totem.webp": {
+   "sha256": "d4072a3d09455e6e48877fec0e78f56a38b8aa20892789be635d18fb2c27643b",
+   "size": 8510
+  },
+  "images/css/ui-troop-launcher.webp": {
+   "sha256": "4473d443f5f6c75fdb2c850e3a256752024193ce479a3f7b45513c4ce71a1b3f",
+   "size": 2872
+  },
+  "images/css/ui-valkyrie.webp": {
+   "sha256": "6bd507b63ca2a17bd083f7e0c21fbbc3bf9d66d160cac8fac713b32cbb59a7c2",
+   "size": 2890
+  },
+  "images/css/ui-wall-breaker.webp": {
+   "sha256": "bf4697194d6dfcaec4723d40a45681f14f16b2a1e95af7ad6a52f7137fff8414",
+   "size": 3702
+  },
+  "images/css/ui-wall-wrecker.webp": {
+   "sha256": "2b1323bebf188524cf57507c017c8752f902f8eebdc2a95619d0834e5f7eb05f",
+   "size": 2824
+  },
+  "images/css/ui-witch.webp": {
+   "sha256": "dc7d1250d8c6e81bd396b98c58cd856fceec1c31727e318e348652e8c5a3dc42",
+   "size": 2812
+  },
+  "images/css/ui-wizard.webp": {
+   "sha256": "093c65c01ff571ba2668556e7da303afc348eaf2ff23f984d32cec4eb21c68d6",
+   "size": 2866
+  },
+  "images/css/ui-yeti.webp": {
+   "sha256": "939718bead6b9104d1c251bfdcafb83d31914619ddf3b00a395751993ed0e8e5",
+   "size": 1820
+  },
+  "images/fonts/LilitaOne-Regular.ttf": {
+   "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+   "size": 28092
+  },
+  "images/fonts/Nunito-VariableFont.ttf": {
+   "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+   "size": 276932
+  },
+  "images/fonts/OFL-LilitaOne.txt": {
+   "sha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+   "size": 4392
+  },
+  "images/fonts/OFL-Nunito.txt": {
+   "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+   "size": 4385
+  },
+  "images/gear/action-figure.webp": {
+   "sha256": "1c98d6692adea7c43645c2852be506f11dc7ffb5b564284ee258ffae4f5fbdad",
+   "size": 2438
+  },
+  "images/gear/angry-jelly.webp": {
+   "sha256": "ce4e0e0a0cc9ae2b42622c17d0c0c8d08b2594dc4bfad922bd08c2b542fc69e2",
+   "size": 2190
+  },
+  "images/gear/archer-puppet.webp": {
+   "sha256": "51d89f30c72c847bc18ba775f09cc6d5da6d735882aae2494bbb2fbf6f523348",
+   "size": 2808
+  },
+  "images/gear/barbarian-puppet.webp": {
+   "sha256": "940c6eeba33ca7c42a1fe0fc4951d28f3cbbc5ef0a9023e69a195b2b8d6a4acb",
+   "size": 2560
+  },
+  "images/gear/blizzard-axe.webp": {
+   "sha256": "87b8cfc8b7ded092063e249033bb608a30f6bd485288910889340f0a2e85eaa3",
+   "size": 2668
+  },
+  "images/gear/cosmic-portal.webp": {
+   "sha256": "19aef28369418bd524df950cfe8dec1ba6fe1b8b501ee13aeb647305164ebd4b",
+   "size": 2146
+  },
+  "images/gear/dark-crown.webp": {
+   "sha256": "c99411a77c18520b503916782b9578920586bef65e613be648497f020b27fd76",
+   "size": 2352
+  },
+  "images/gear/dark-orb.webp": {
+   "sha256": "a7eebc6ef9df0e72a659ad5bc7db48035af8679c4e57cd4be3fd6c167d840447",
+   "size": 2874
+  },
+  "images/gear/diggy.webp": {
+   "sha256": "6e167d8f1869817f3b1cd68855dae1cb528ebdb714d3cc4b734e1e7c20d432dd",
+   "size": 1688
+  },
+  "images/gear/draconic-counter.webp": {
+   "sha256": "41cbfd3d9265f53c651a5e28776f0d678466f33fbd193388ac26bf82d3120528",
+   "size": 2218
+  },
+  "images/gear/earthquake-boots.webp": {
+   "sha256": "f0610f988da470fc755ccc775e22b3fb387691cdc412a82180727f7fd0a832b2",
+   "size": 2510
+  },
+  "images/gear/electro-boots.webp": {
+   "sha256": "c2681e74d7e320b8f97aec23d0612973ea199c1f83936b402253b6241d9dc401",
+   "size": 2704
+  },
+  "images/gear/electro-owl.webp": {
+   "sha256": "b2f38a670e45b0a49ee10a7db20c1d755143626044173ee49e612cbc7a1589f1",
+   "size": 2108
+  },
+  "images/gear/eternal-tome.webp": {
+   "sha256": "e22f35874e51c5ae8c9c1f016bc13f798fafc7f4235dfbc6c4afd5c96a12d821",
+   "size": 2766
+  },
+  "images/gear/fire-heart.webp": {
+   "sha256": "a2b7466c405f7793a69e095dfbb2cddfd84c7679e30e9b4fd21defa35e2d28bb",
+   "size": 2824
+  },
+  "images/gear/fireball.webp": {
+   "sha256": "5a52f78fe4a5cabbc10e031131a00091cd876165a0029a1ac741eb7a4f034112",
+   "size": 2184
+  },
+  "images/gear/flame-blower.webp": {
+   "sha256": "df6567947f5ab645f8f82154d44a5a984114bd5798ec88bf85af99bbd39b9b2e",
+   "size": 2966
+  },
+  "images/gear/frost-charm.webp": {
+   "sha256": "5a7610ef1df01ddf7d8e68363252058a30c799374aa98e6dee99a2a51620abee",
+   "size": 2808
+  },
+  "images/gear/frosty.webp": {
+   "sha256": "fa7a9885a8d0728645ef12add27a8dad0fc7bf5abe9d430ff22c72fcd491a1af",
+   "size": 2284
+  },
+  "images/gear/frozen-arrow.webp": {
+   "sha256": "353548b274a2b4d240d75da5c1bf52a686e72c3ba435ee67fd555da93c59b566",
+   "size": 2458
+  },
+  "images/gear/gear.json": {
+   "sha256": "d9a94829be8fc41106c74141877ecc7bbcd8f9c1966548c41f135637bd2112dc",
+   "size": 1788
+  },
+  "images/gear/giant-arrow.webp": {
+   "sha256": "955337c08421f5a4236c1859855c226717d22e0f82241bf78f90b78cd17a6efc",
+   "size": 1852
+  },
+  "images/gear/giant-gauntlet.webp": {
+   "sha256": "fc5603f1c0cbec88bddc667ce8ec7020304f83790159fcc72603ca951861e19c",
+   "size": 2488
+  },
+  "images/gear/greedy-raven.webp": {
+   "sha256": "a8c904ddf9f522bbc8a9bcc1c3cd50d643418c63fca9d532e04ff85b154772d4",
+   "size": 9012
+  },
+  "images/gear/haste-vial.webp": {
+   "sha256": "3fe89c1ee70c25e71cd26d0918efd7472a9eb57496e873ac5f1acd4704128862",
+   "size": 2206
+  },
+  "images/gear/healer-puppet.webp": {
+   "sha256": "9d9aa6ecb5ab2cab9f70020bf6d1ff09e901428038df5409ba77fffe7d356f29",
+   "size": 2518
+  },
+  "images/gear/healing-tome.webp": {
+   "sha256": "c938bc180583cb93c959973a0f5d422e0413fb4d5a41f4edb6f9b27b36d441da",
+   "size": 2662
+  },
+  "images/gear/henchmen-puppet.webp": {
+   "sha256": "a9cd154f49065cee875c481cee5ed95e039cc00b89c06e7de20ba68080b4bece",
+   "size": 2722
+  },
+  "images/gear/heroic-torch.webp": {
+   "sha256": "bae1386c881985cea71fdd070464e3e691cbb0dcada0805cb597dbf7500ffcea",
+   "size": 2278
+  },
+  "images/gear/hog-rider-puppet.webp": {
+   "sha256": "4092c7fcdaf7c3533fffd03339b7f39b9371054356de5601e20bf71ba444cebb",
+   "size": 2322
+  },
+  "images/gear/invisibility-vial.webp": {
+   "sha256": "0143a3e0aaa6864ed2bbcf33e36124e979c8bd3bf0d7bcfeb78d4549462d6db0",
+   "size": 2764
+  },
+  "images/gear/l-a-s-s-i.webp": {
+   "sha256": "253de09931cdc75e69a758efcf29af21e7d779ef678fe570803a09d7e4a9d73f",
+   "size": 2288
+  },
+  "images/gear/lavaloon-puppet.webp": {
+   "sha256": "e6b290e78906528b52cafef3356ec54c86e14997d5fa4d3e4146ad3e7e09b465",
+   "size": 2540
+  },
+  "images/gear/life-gem.webp": {
+   "sha256": "c15def6a9264cf71f463c008c054d3b3cc99b4fa6d14a70fc4d9278bc239c5c3",
+   "size": 2776
+  },
+  "images/gear/magic-mirror.webp": {
+   "sha256": "7e449faf35d0399efa1e68254c727824e0b8fd47ed4b57441a0458d15ed23905",
+   "size": 2698
+  },
+  "images/gear/metal-pants.webp": {
+   "sha256": "22b834fed4fc0a0c39f12b52de40a869e795bd38376128c8c418ff0cd1035336",
+   "size": 2624
+  },
+  "images/gear/meteor-staff.webp": {
+   "sha256": "c9db835deb5f143ecb064993657fc4f5a584c310397dfe0b88ee84e1f7b4a33a",
+   "size": 2446
+  },
+  "images/gear/mighty-yak.webp": {
+   "sha256": "b483c1fe137b6eb574493029bb2fe53bcb260a305e0045e3177602ca9f5077a2",
+   "size": 1552
+  },
+  "images/gear/monolith-arrow.webp": {
+   "sha256": "47d5242969b48663cde6d79a50e33a0ae24f297d5cbb926687d2b8b97879aabe",
+   "size": 2498
+  },
+  "images/gear/noble-iron.webp": {
+   "sha256": "047a0c1ee7a8469654f24ea8f25bb28f55b9e465ba1ff6e4ae0f2e352771bd7c",
+   "size": 2504
+  },
+  "images/gear/phoenix.webp": {
+   "sha256": "35555a7e74d40511ac1ea929b4b8e2079850d2c1f7e1f42cb6b29ef585e22645",
+   "size": 2198
+  },
+  "images/gear/poison-lizard.webp": {
+   "sha256": "fd724d8c1e0bfb64e41fc1d9fed73344928b5b59be67487f3d0115f4b20b7a6a",
+   "size": 2584
+  },
+  "images/gear/rage-gem.webp": {
+   "sha256": "a1d59597c32833c4084d5167b6a7efeb1a47c4d8880cedb713c29869fa4350b7",
+   "size": 2662
+  },
+  "images/gear/rage-vial.webp": {
+   "sha256": "20428d82b0534c2f8173be3d3be00ea98f8dfffd7dd55ae19ed1bfa1acf9a0ea",
+   "size": 2794
+  },
+  "images/gear/rocket-backpack.webp": {
+   "sha256": "0b759db431b262b8c06dd645b2f733f58c011822b8848dac12ca56c234965ae3",
+   "size": 2602
+  },
+  "images/gear/rocket-spear.webp": {
+   "sha256": "ce6c43301fca3885e4679d677e0926862bb6f4de9b18799ab07e2a5b13b1b40e",
+   "size": 2100
+  },
+  "images/gear/royal-gem.webp": {
+   "sha256": "6159415142126be8d08fe842409c65d5056c96326e72d6f0610ab19f2bfdbd81",
+   "size": 2238
+  },
+  "images/gear/seeking-shield.webp": {
+   "sha256": "bbff064d333d524065322f085dc7e858c4fec41f6f98c0466a19e98ed1cfd274",
+   "size": 2540
+  },
+  "images/gear/shield-brooch.webp": {
+   "sha256": "7f10351bd57888aa3d2d742fe6f36c3067d6cae09e4f5613f17bccba0c715219",
+   "size": 2184
+  },
+  "images/gear/snake-bracelet.webp": {
+   "sha256": "71c2d27d1d0ade517b283b4287f934d5fd17b71365c9fba9e6d56e1ba6066e9f",
+   "size": 3330
+  },
+  "images/gear/sneezy.webp": {
+   "sha256": "887c0eadd0023ee8be2841d495de7e8ed4c16cd9c3c6871800cc93e8a8d871bd",
+   "size": 2618
+  },
+  "images/gear/spiky-ball.webp": {
+   "sha256": "6eee584a1bc86ac5d5350321acd75798c6f2326882832945d721c95129043af3",
+   "size": 2350
+  },
+  "images/gear/spirit-fox.webp": {
+   "sha256": "24c002961cc6823c6fdb0bb72157c44a1dae1f260ada59b84786c30cb5c6d490",
+   "size": 2276
+  },
+  "images/gear/stick-horse.webp": {
+   "sha256": "a5984d318baf194f7c56441cd64ebebfe5cb955953a6d06207097f61b7303b8d",
+   "size": 2554
+  },
+  "images/gear/stun-blaster.webp": {
+   "sha256": "ed4f4de5095c593de0c779af5b8860349793e604d46442699908e0b665399d01",
+   "size": 3148
+  },
+  "images/gear/unicorn.webp": {
+   "sha256": "f709a76a5224c1e608b70768a45a938e5cefc848d50fffacc3eff7bd110b634b",
+   "size": 2250
+  },
+  "images/gear/vampstache.webp": {
+   "sha256": "d66158655aae89a18bc5067b53f12570149b5968b32b09f0fabaf8ac20c0c5f5",
+   "size": 2312
+  },
+  "images/icons.json": {
+   "sha256": "64a2090ce77445e74872700f7cb1e90fbf367262ec490839dce5b16a48cdb63b",
+   "size": 9184
+  },
+  "images/icons/attack.webp": {
+   "sha256": "229ee82b838348516b10b8783f9fde934eb7df9dc8ec33ff1737b1b92e741484",
+   "size": 3564
+  },
+  "images/icons/barb.webp": {
+   "sha256": "844d3034b483e6c129ef55e67dcb83432a1fab940e56dbe2db95cb54b12df2cd",
+   "size": 3058
+  },
+  "images/icons/capital.webp": {
+   "sha256": "bc73b363ecf01d639ef7a7b4a57c8faff0adf81843dd0fe441234c4d099b195d",
+   "size": 2870
+  },
+  "images/icons/castle.webp": {
+   "sha256": "6466a86af2d50cb21468c711860e708be6a00a784a7c4419667b613ae81ef222",
+   "size": 3088
+  },
+  "images/icons/de.webp": {
+   "sha256": "97432c06bf8c8743fe8de0a200a7b86edef1fd6b5504f13c4c6e6d5e44ff53e0",
+   "size": 1324
+  },
+  "images/icons/dragon.webp": {
+   "sha256": "8a903642a82ab020a846c9d86ea0d238c670791a8f8ba89f3f2478a2e7cf2284",
+   "size": 4144
+  },
+  "images/icons/elixir.webp": {
+   "sha256": "01ea4400ba56214b604c565faace7f6b494f0cb6e9fdf1ed44a15a6e6d6fbee9",
+   "size": 2126
+  },
+  "images/icons/games.webp": {
+   "sha256": "7ac652dcbdc5819aedfd71ba43bf2beb542de76f44c3ecc8fa484ce52be4840f",
+   "size": 2610
+  },
+  "images/icons/gold.webp": {
+   "sha256": "37565f8f54ddd1301d6edb5677903f40d9527855deae5fa88d0ae2714e43dfc1",
+   "size": 2776
+  },
+  "images/icons/golem.webp": {
+   "sha256": "2cbdd5f8fe1ff60c64b07fe90077ba46c4640f4574a9f2261458a7e77999dad6",
+   "size": 3650
+  },
+  "images/icons/hourglass.webp": {
+   "sha256": "b2b3717174c4c09d0b0c5b21ae72f4af5fc5304762925fed57b1f47af14b44fd",
+   "size": 2550
+  },
+  "images/icons/idsw.webp": {
+   "sha256": "1f7f403cd3d998530db92f62dfbb27a4bd8848e63b03e30060099e7ba70215c0",
+   "size": 1324
+  },
+  "images/icons/logo.png": {
+   "sha256": "49246ccb3df3c00e3c5916525894a10df1a77d717c6078bf764eba040d799c0b",
+   "size": 300449
+  },
+  "images/icons/memu.webp": {
+   "sha256": "414ee82f124e8f2e3e100c07ff6835f99bd99294b09997a7a934d13e091d717d",
+   "size": 2756
+  },
+  "images/icons/pause.webp": {
+   "sha256": "4f838113911f47eebc7d5762cf380ce4726792d1480b449748d32a46086a86f2",
+   "size": 1098
+  },
+  "images/icons/pekka.webp": {
+   "sha256": "9d2bcc1e695c726182ba27b6c90f6b50e82a85b86ed1dfbd950251d9b1f8797e",
+   "size": 4424
+  },
+  "images/icons/play.webp": {
+   "sha256": "e2d917dc66a34e6ebc5019e4a9ea678a5b023e98c0eb8a9b7c8b671c33e366a8",
+   "size": 1194
+  },
+  "images/icons/rr.webp": {
+   "sha256": "299e134097cc3031e88961246c005666e48e9133363e9e148cc330709da8939b",
+   "size": 2940
+  },
+  "images/icons/s0.webp": {
+   "sha256": "55ecac4b72a765be1bd64d8e36b20cf7b5ddfdae10241ce50bc280d03e6c91fa",
+   "size": 2320
+  },
+  "images/icons/s1.webp": {
+   "sha256": "c80beb59999e990010df09cfd0e6aac1dd57234dc8dba985169c3b62569fd32d",
+   "size": 2756
+  },
+  "images/icons/s2.webp": {
+   "sha256": "c381a9be426753e1acea11913937c1e94d7b6cd1675f9c25493d51bb2df6bdd3",
+   "size": 3034
+  },
+  "images/icons/s3.webp": {
+   "sha256": "5d5ba92149ef58f05478c9aee394a3545cfc1a6ad91214bc892923fcc085d918",
+   "size": 3462
+  },
+  "images/icons/shield.webp": {
+   "sha256": "f3798ca3db3e7fc58564ac67c0641e03fccb0daf2079640b636e0bf77939bc26",
+   "size": 2792
+  },
+  "images/icons/siege.webp": {
+   "sha256": "77a5181ebbb5b52fc2b005bf06da70b844f5e5a2e1ef336d8a556784f87497ca",
+   "size": 3624
+  },
+  "images/icons/swap.png": {
+   "sha256": "e92a53c09d71d5daae362b7e2e55ffb4e7b1271110f14d15673476880611d086",
+   "size": 5150
+  },
+  "images/icons/swap.webp": {
+   "sha256": "977806718929582b44993dcb065d17cc027ace26c1e22a21f31a4fe5e59867b4",
+   "size": 1160
+  },
+  "images/icons/target.webp": {
+   "sha256": "109b57c6c4139d7a90750f3f0b5954b3b99c6019fee0c319d35f551cf5fdd10c",
+   "size": 4078
+  },
+  "images/icons/trophy.webp": {
+   "sha256": "8e8bb25ba36804deef4fe2311ce63d72cdba33c9ba85ac92556d6e13dc752b92",
+   "size": 2606
+  },
+  "images/icons/up.webp": {
+   "sha256": "7291542279d55bf2d04b5fe34a1aeba1b8ba5646cb38026b73b1ed1aaedb6869",
+   "size": 1444
+  },
+  "images/icons/wall.webp": {
+   "sha256": "683c0e592378ebc0a712b7da8e5262ee07142fd1e41009736f7adb4a70f40143",
+   "size": 3942
+  },
+  "images/leagues/bb_00.webp": {
+   "sha256": "a6d2da86c27ad017d28ad622ef0b15d234ef17629a1d6f9face05926a26c512b",
+   "size": 2330
+  },
+  "images/leagues/bb_01.webp": {
+   "sha256": "08c43540d0036d87e751c12afe12bd2be359cf46e5107845eb28bd1a4f4190e7",
+   "size": 2338
+  },
+  "images/leagues/bb_02.webp": {
+   "sha256": "ce3f6a467de8f574d6d62ccabe7b237576f071636a6840ceef6227008bc97c52",
+   "size": 2310
+  },
+  "images/leagues/bb_03.webp": {
+   "sha256": "7190e1d7e141c2263a5b1e61dd585d936f00b326dea3da3ef236604bf1b0169e",
+   "size": 2274
+  },
+  "images/leagues/bb_04.webp": {
+   "sha256": "841eaf9841d31604a75541bd74381b0f3079ebc00a6dabef01c20b21794d20db",
+   "size": 2266
+  },
+  "images/leagues/bb_05.webp": {
+   "sha256": "61cb5acefa6ceb1ac4f61e13e8549fc6fc78c2549fc0653541bfbce3b18bdebf",
+   "size": 2276
+  },
+  "images/leagues/bb_06.webp": {
+   "sha256": "54209420aa7d47fb204798be9871c542d0e25bfb98e840ff194457356b2e9e13",
+   "size": 2238
+  },
+  "images/leagues/bb_07.webp": {
+   "sha256": "69ce984d6d0f86ad28dc231af6047a7eefb1894d69910b1e55d903eea420579a",
+   "size": 2216
+  },
+  "images/leagues/bb_08.webp": {
+   "sha256": "bf90b7e503ec560118dd54849c990e62319169e56615f206b66a80e6fc9abd5b",
+   "size": 2206
+  },
+  "images/leagues/bb_09.webp": {
+   "sha256": "a892b70492bb1e5bd8fb128ba8b7783d43c1b6216cec13c4ba31124e44680865",
+   "size": 2184
+  },
+  "images/leagues/bb_10.webp": {
+   "sha256": "81f872e224cb0fbcfcb0a32b9f0c088ae18b623ccd7d81dc71d24d4aabbdd268",
+   "size": 2124
+  },
+  "images/leagues/bb_11.webp": {
+   "sha256": "bde8672c0a4789cd9b8677bb9e27f5699d17eacfe147c7cd9c7f59c8403e797c",
+   "size": 2114
+  },
+  "images/leagues/bb_12.webp": {
+   "sha256": "2c92115622537e0555883ea4b52447cc1d5b9cf203eeb5a9e6866d18dc1f856a",
+   "size": 2066
+  },
+  "images/leagues/bb_13.webp": {
+   "sha256": "4fa6493e4cbc7590a58dd241edd929f91973cc20cd5bf044356cd68ba1da51fc",
+   "size": 2060
+  },
+  "images/leagues/bb_14.webp": {
+   "sha256": "8a87d70ea2673398cd4edb181c486549d1a30ec209d84d91ae57521a668a04ee",
+   "size": 2084
+  },
+  "images/leagues/bb_15.webp": {
+   "sha256": "eb1d5e544ef08360f18cb91b52b311244a29543a92e225ad1cc5fc4fb588705a",
+   "size": 2260
+  },
+  "images/leagues/bb_16.webp": {
+   "sha256": "7698fee3f6ad4933689763a01b964d49f1ea2571a3b7449f45c2e01b91b78429",
+   "size": 2266
+  },
+  "images/leagues/bb_17.webp": {
+   "sha256": "2378d085273e3c548b1a6e0cb63da2ab1ea31940e9a12dba22e84fe740a3e35a",
+   "size": 2218
+  },
+  "images/leagues/bb_18.webp": {
+   "sha256": "fc9097b410bb89a53f4e6f6b7877de1ed8407ba2591cbc601e7245374d586d3f",
+   "size": 2200
+  },
+  "images/leagues/bb_19.webp": {
+   "sha256": "099ffac5b34057ff0471be94f8ed9e5f21380359125a71a7f41e6b3c5fb3476c",
+   "size": 2190
+  },
+  "images/leagues/bb_20.webp": {
+   "sha256": "095da59cf4efc8a810cd2a0175c8c75fb05f20ad357b18dfb9a5a4095f0b8d26",
+   "size": 2264
+  },
+  "images/leagues/bb_21.webp": {
+   "sha256": "963b0134a442c2bbb063646794f1a5b9084f5ed79a894530147bbcf2b9e7397d",
+   "size": 2222
+  },
+  "images/leagues/bb_22.webp": {
+   "sha256": "96ba663acae6013454a1258eb0c2c670a4df1cda8bce18b24495742387587f91",
+   "size": 2224
+  },
+  "images/leagues/bb_23.webp": {
+   "sha256": "59d513ccdd9c239bd4ceafe6f6a60787339f462e411053f1b7721a5423dbcd5d",
+   "size": 2120
+  },
+  "images/leagues/bb_24.webp": {
+   "sha256": "a8a2bb10097adf11110c3373b336e6eb64bbe3c69a714bf06c2be1908c371495",
+   "size": 2126
+  },
+  "images/leagues/bb_25.webp": {
+   "sha256": "53859aef03fdb45baa6990f4b5ae160ad94c1dc3614dd6392740df1d838d9905",
+   "size": 2096
+  },
+  "images/leagues/bb_26.webp": {
+   "sha256": "3eeed7a92daa5e3f1d7a776fec44e6a8f1046e8d36db5ec549229b96533e6842",
+   "size": 2192
+  },
+  "images/leagues/bb_27.webp": {
+   "sha256": "c88f1508abb8f8eca499845f103230dc91c6b536ab97d33341afe2acfbf8c7a1",
+   "size": 2182
+  },
+  "images/leagues/bb_28.webp": {
+   "sha256": "b959f60ead09d0d4098c9004447e23adaa5906adf3553dd988d735e19293d864",
+   "size": 2154
+  },
+  "images/leagues/bb_29.webp": {
+   "sha256": "b1a0a14bf46210736f4bef6cc773b302cd20141ea1af86ea06913f5394bc3815",
+   "size": 2336
+  },
+  "images/leagues/bb_30.webp": {
+   "sha256": "6f4aa958f961436509f6a0045cdc0732e0569c6a43ccca7be8f8496c761b65bb",
+   "size": 2314
+  },
+  "images/leagues/bb_31.webp": {
+   "sha256": "cafbc014f7f518b807e53d77f19a362d4b1c685ef1719f265d2bf7d9e2523580",
+   "size": 2300
+  },
+  "images/leagues/bb_32.webp": {
+   "sha256": "bfafba5f9d9741c7678edf0b295bd17b7555ddfaca7dd7f8e7296a053d965066",
+   "size": 2330
+  },
+  "images/leagues/bb_33.webp": {
+   "sha256": "14174abca03961757374b7cf1156cbb9d196c6fea0dbdc5a62aadfd044a7cc7c",
+   "size": 2282
+  },
+  "images/leagues/bb_34.webp": {
+   "sha256": "3be3a60fc69b529439ceeec4ef3066caeb2698cb14769d36b8a885c82ec511e9",
+   "size": 2272
+  },
+  "images/leagues/bb_35.webp": {
+   "sha256": "cd8a49a7899c289cdee430ae12cf90626a877c835028c81a4cfdeae064e9bf5c",
+   "size": 2174
+  },
+  "images/leagues/bb_36.webp": {
+   "sha256": "3037335b430f559bb7d3af97fc1b9b9e9fd40b578f7a3c64c09a3bfe7b16b507",
+   "size": 2178
+  },
+  "images/leagues/bb_37.webp": {
+   "sha256": "3a59a897f99858e1232efdd21b0a70366284f38a3f54e776bb554cd83d34f814",
+   "size": 2158
+  },
+  "images/leagues/bb_38.webp": {
+   "sha256": "35a1c00040b277420dca45fd4473869e51cd579bf1402bdf8601fdc886610f4e",
+   "size": 2156
+  },
+  "images/leagues/bb_39.webp": {
+   "sha256": "20d616e7d092442d2d47791bae8266b3a9a0b35ec54e4cd5b60f8948e12a9a34",
+   "size": 2134
+  },
+  "images/leagues/bb_40.webp": {
+   "sha256": "0cbd726cc5f3267f12e72c0b0fc75d22cd11a1fcd396168123eddf0b94b8cc11",
+   "size": 2144
+  },
+  "images/leagues/bb_41.webp": {
+   "sha256": "8bc729fe6e6fafc8d55ad528db780e9e5aaaef076ecb1acb930e7001789cc909",
+   "size": 2136
+  },
+  "images/leagues/hv_00.webp": {
+   "sha256": "af07f28ad2eb05c02b83bca6843e814a3d3d6037994f249e0539403e5a14cce6",
+   "size": 1464
+  },
+  "images/leagues/hv_01.webp": {
+   "sha256": "46773ca413825e64cb4fae84eb692f63c58d62c56a88a7b9cddbc4b22db0e3e8",
+   "size": 1612
+  },
+  "images/leagues/hv_02.webp": {
+   "sha256": "e8b70a158742886fd32e5c02816e32fc3cc0e96e328e1b82623c194a75a390d3",
+   "size": 1574
+  },
+  "images/leagues/hv_03.webp": {
+   "sha256": "a65301ce0215829ef496449aa3a798fd47a0afc5cbc5611120e5b0f235715311",
+   "size": 1564
+  },
+  "images/leagues/hv_04.webp": {
+   "sha256": "0776ae7270ca3bd500e074eb320fe56e2d53db7845a7d9bcfcf0468b2fe37c48",
+   "size": 1598
+  },
+  "images/leagues/hv_05.webp": {
+   "sha256": "82d8b574b346af7f5674a21caddb1c6825f0a99c70eeba0d6af63d23b5b03c26",
+   "size": 1566
+  },
+  "images/leagues/hv_06.webp": {
+   "sha256": "efcb334a8cf0efecac1dd1ced007dec3b207e1960cd77137c832350622bcee6a",
+   "size": 1534
+  },
+  "images/leagues/hv_07.webp": {
+   "sha256": "965e45bac5756b1d09a2e925c669399af11f17979374e5838bfd8b92f8f6f2c8",
+   "size": 1598
+  },
+  "images/leagues/hv_08.webp": {
+   "sha256": "6dae37bd41c428fddfe4767bb41f4bdd145002b9a3ebfa9eb8ed1dcf8748aa1d",
+   "size": 1550
+  },
+  "images/leagues/hv_09.webp": {
+   "sha256": "6b0925778c0a570a224d587c15f95e6124b0e824e966ce5010b7f30315f6b238",
+   "size": 1522
+  },
+  "images/leagues/hv_10.webp": {
+   "sha256": "c78f7e1cba336c4030847719e3caa28cf7f556a8a96204c7d7ca70cf3256df2e",
+   "size": 1568
+  },
+  "images/leagues/hv_11.webp": {
+   "sha256": "4a6cb2c65c125a6b3dda535416690614a18156350d698558d1476415d9ca047c",
+   "size": 1542
+  },
+  "images/leagues/hv_12.webp": {
+   "sha256": "7407e60417e92d8cb77eecf6dce67659b67641a8b657f9250f4303036cdb4546",
+   "size": 1526
+  },
+  "images/leagues/hv_13.webp": {
+   "sha256": "ad3afeb056368c773214b7d44bbd72968182d43bf5f335c4847c8d9284ddf1cd",
+   "size": 1748
+  },
+  "images/leagues/hv_14.webp": {
+   "sha256": "bac0166494c0adf63d7520b145ac063a7214c857dc7a1ae1536a9f157da99710",
+   "size": 1726
+  },
+  "images/leagues/hv_15.webp": {
+   "sha256": "96f89ade484a28c47949bc39c4d9b032fb525562686d7ef2a7d854dd8f7d72f0",
+   "size": 1712
+  },
+  "images/leagues/hv_16.webp": {
+   "sha256": "91cafa3b0db1a7d1dc5ffca1b4d01d6efef6d9906b794dc147538b75e791170f",
+   "size": 1548
+  },
+  "images/leagues/hv_17.webp": {
+   "sha256": "cad68654621ad2b9876b01537224fbbd790bc9cf32d43fccb3b343debf52b24a",
+   "size": 1518
+  },
+  "images/leagues/hv_18.webp": {
+   "sha256": "8ca64ce8f0ee882576b16b29b49580e7a4585e9de268e7650c123e9cfa78ba0b",
+   "size": 1490
+  },
+  "images/leagues/hv_19.webp": {
+   "sha256": "08d128311fcd5c183989583f6681467535084d25df89de483b677b7b97880eb5",
+   "size": 1624
+  },
+  "images/leagues/hv_20.webp": {
+   "sha256": "b5df5e32e9e399e6fe54ea51f1d26f263182a10937ad85e5f707c6376df8e4f5",
+   "size": 1600
+  },
+  "images/leagues/hv_21.webp": {
+   "sha256": "15b41b14c63f59bd7c4fc996c2c05025bafe5f27b65befecc08628aa6066dfb1",
+   "size": 1578
+  },
+  "images/leagues/hv_22.webp": {
+   "sha256": "b201a9ad9ac0d1db648847486d5ce8cf1631b52aa1b13cce1ff323cb82ce3b9e",
+   "size": 1878
+  },
+  "images/leagues/hv_23.webp": {
+   "sha256": "badd0af37116aeb5a38c20b8bdfdeca306d617d5cd3d1e46335fd2c5540ac179",
+   "size": 1858
+  },
+  "images/leagues/hv_24.webp": {
+   "sha256": "903509ef32ec848b3f9f7dfea7fc26edd66a5c2f5834d7ebf0682693b5977c23",
+   "size": 1802
+  },
+  "images/leagues/hv_25.webp": {
+   "sha256": "1447e1e7aa7443c56bcd4a37c4b739c961b05d06887cb93ae72829023dad3ec1",
+   "size": 1984
+  },
+  "images/leagues/hv_26.webp": {
+   "sha256": "09aa275c2518297949363fe79702d2f62b98ffd6a1f55318b53aef45dd052f4f",
+   "size": 1976
+  },
+  "images/leagues/hv_27.webp": {
+   "sha256": "aa626431fb9727ef227a0c16d0c2545588ea57e582b7d4833d09aadd31878e1f",
+   "size": 1950
+  },
+  "images/leagues/hv_28.webp": {
+   "sha256": "60ca5e3888ce07d3c23e701ad7e8b172fef387928143a8dc961e50070d3ffb1e",
+   "size": 2264
+  },
+  "images/leagues/hv_29.webp": {
+   "sha256": "83fc5560a3bd893162bf097e0a7eebfc4e86634bd57abe4ab399131ead89a929",
+   "size": 2254
+  },
+  "images/leagues/hv_30.webp": {
+   "sha256": "e511476c73f0685dc294841e3d9e8f16d290257e2b52013826bbd4603839c9ad",
+   "size": 2236
+  },
+  "images/leagues/hv_31.webp": {
+   "sha256": "8967c3eecbb1f6f96e03e8453566686bfdc511ff6b738b2fa4acf757d9e01acb",
+   "size": 2496
+  },
+  "images/leagues/hv_32.webp": {
+   "sha256": "05e6b4469caa3dd305021ce9942fe95b72849194995d55d2b5a0ab28415c6a3e",
+   "size": 2496
+  },
+  "images/leagues/hv_33.webp": {
+   "sha256": "91f3aa435961dc24ca8a08865cdee0a0023fc5daeed2e636cfb1fdf6de44dcbd",
+   "size": 2466
+  },
+  "images/leagues/hv_34.webp": {
+   "sha256": "bd09d964f7a936d1e77d8543fe02aa9de455bf8aee7c695e8dca191da3b389fb",
+   "size": 2606
+  },
+  "images/leagues/hv_35.webp": {
+   "sha256": "bd09d964f7a936d1e77d8543fe02aa9de455bf8aee7c695e8dca191da3b389fb",
+   "size": 2606
+  },
+  "images/leagues/hv_36.webp": {
+   "sha256": "6832104df8bcc0c8d706428f5da0569090b0d8df198b073f49171a5186066929",
+   "size": 2658
+  },
+  "images/leagues/leagues.json": {
+   "sha256": "ff2ce388f61841509178f3f702c646cce5c37b0def85bdb381526e806153e5d8",
+   "size": 4182
+  },
+  "images/resources/be.webp": {
+   "sha256": "c8574c56a78947dfc237d7af2164e5d82bef85b1df809437bcb60b3023ed4ebc",
+   "size": 900
+  },
+  "images/resources/bg.webp": {
+   "sha256": "1d6fe8b8bb73eb64da11def0c8756ae333d13b7373593d2d129301b9abaf2d35",
+   "size": 830
+  },
+  "images/resources/o1.webp": {
+   "sha256": "ee7a60f82b032e5604b8aede02285c9eef213741a7e1b7853e3a7b74335eb869",
+   "size": 1596
+  },
+  "images/resources/o2.webp": {
+   "sha256": "c5b0af955adaaafc61b61a88d96c58bf784dbac5d49c093ed2b2147a4a14edde",
+   "size": 1770
+  },
+  "images/resources/o3.webp": {
+   "sha256": "51e50300415c8100a0e8425bc319a601e968c2b19e021c87e6e27353ab87ce71",
+   "size": 1508
+  },
+  "images/snacks/2x_battle_bake.webp": {
+   "sha256": "6bc45ec8148044a4d75f8626f318de703a0ea3300d427fe23a5ace95e0e9bdf6",
+   "size": 2764
+  },
+  "images/snacks/3x_battle_bake.webp": {
+   "sha256": "8ae532d65632b2ee75f99fa6d7d18edfa5c2ea29b1efc3c4ac72d80273514102",
+   "size": 2670
+  },
+  "images/snacks/4x_battle_bake.webp": {
+   "sha256": "bd497359cd6c1293cf3fab65101252e7021bee07dc0ac64df208bea27947aa23",
+   "size": 3456
+  },
+  "images/snacks/builder_bite.webp": {
+   "sha256": "8373f4070e8b31c349a89cfb8d6f79cc69b5c97cf7e1167cfd7d34993902a152",
+   "size": 2244
+  },
+  "images/snacks/clan_castle_cake.webp": {
+   "sha256": "a9b31e46a2f047d7334b40bd8c6b6a82fed48024a0c24c12d88ddef7eab9b549",
+   "size": 2870
+  },
+  "images/snacks/clan_castle_slice.webp": {
+   "sha256": "48853c0134c75eb26f99ba4bdc3c99033188da338974cce0f8266a27ff60baec",
+   "size": 3354
+  },
+  "images/snacks/loot_cart_lolly.webp": {
+   "sha256": "cd2726ee8d2e635031e9742e0f9f942cde162bdaa6b04254aee745cdabe6b368",
+   "size": 3424
+  },
+  "images/snacks/mighty_morsel.webp": {
+   "sha256": "057129f2525fe55b2123d580a63dd56970af1e8d56e30dba70f7f6c1f34b0adc",
+   "size": 2232
+  },
+  "images/snacks/power_pancakes.webp": {
+   "sha256": "4f58f3262f34f197fdf0d3f94685c529d3acfcf18fbd815ffa2cda875e4b10f8",
+   "size": 3502
+  },
+  "images/snacks/star_bonus_snack.webp": {
+   "sha256": "b9dca981e5d0633d2319fbf70e542f4488a10df0c7194d6cca66542582d39c6e",
+   "size": 3702
+  },
+  "images/snacks/study_soup.webp": {
+   "sha256": "b459a05eea523f55b2830972f813746237cf0f91a89fcfdcc47299e86c29bc3e",
+   "size": 2462
+  },
+  "images/snacks/training_treat.webp": {
+   "sha256": "2390ecae58b5f0ebe253dc47c1a7c976b2be7d99c43212bf405c83dc5dd2e592",
+   "size": 3594
+  },
+  "images/squad_barracks/level_01.webp": {
+   "sha256": "127262ae7ea773bdb42e82afbfec9ee21caeee6c2b0b7c712aa78cc873f23afb",
+   "size": 6492
+  },
+  "images/squad_barracks/level_02.webp": {
+   "sha256": "20e6e14526e0ed4d511906adde79c5b563e4639ef8f59fb61de78a245f0b85c8",
+   "size": 6998
+  },
+  "images/squad_barracks/level_03.webp": {
+   "sha256": "bce974c9ad3b7d6097e7bdf448ff9d0b5ffbc0cf30556119f22d00061473e2d9",
+   "size": 7114
+  },
+  "images/squad_barracks/level_04.webp": {
+   "sha256": "c7c52cf4c61480e55d23544a84626249c853c07d73c66b004dab4e51994e7e6a",
+   "size": 7228
+  },
+  "images/squad_barracks/level_05.webp": {
+   "sha256": "481cff80d5071227e26390ce51f3df671e38037c65f3f793d320fbc81886ef8b",
+   "size": 6850
+  },
+  "images/squad_barracks/level_06.webp": {
+   "sha256": "7f88d5ba30871d92d9f3ee58ad5a1b1cc48e3b1d86155c1ad0ba4c0836328057",
+   "size": 6440
+  },
+  "images/squad_barracks/level_07.webp": {
+   "sha256": "cec26509099ade243def859c86156340ec6c1a7467db27435342c7540b6fa810",
+   "size": 7094
+  },
+  "images/squad_barracks/level_08.webp": {
+   "sha256": "2c737d8949e0ae369b0c6b2f7d6f9e995aeb5d4530d06c348c7cc0ea37b1853f",
+   "size": 7696
+  },
+  "images/squad_barracks/level_09.webp": {
+   "sha256": "8acded6ab4b1591293dae62c972249af9fbf7e35f8a08b0e56f261e57fb9a1e1",
+   "size": 7160
+  },
+  "images/squad_barracks/level_10.webp": {
+   "sha256": "bf233ad693833ad8d0f9bb8a0ba2594812cb392c03339006962b742c337b6f11",
+   "size": 7600
+  },
+  "images/squad_barracks/level_11.webp": {
+   "sha256": "d96516fdccb5fcafa7c2022fbc788df8235b2d9ef26fd2e3d1785568c8ad3eaf",
+   "size": 8234
+  },
+  "images/squad_barracks/level_12.webp": {
+   "sha256": "dc3637cd06566abd64d97f0588ecc31f3f5cb0647038f20427dfedce55d479eb",
+   "size": 8668
+  },
+  "images/squads/baby_dragon.webp": {
+   "sha256": "7698153b1083268aefca6f1699449a58475d9b938049bb018671c11076632111",
+   "size": 7438
+  },
+  "images/squads/balloon.webp": {
+   "sha256": "98ca1a3eb1533bd646bc49e1a7d84e84852da57b3379a058170c86694632d9bb",
+   "size": 11998
+  },
+  "images/squads/barcher.webp": {
+   "sha256": "6e9b764429131bec0d88b3baf5072f53185ade579223ad3ab6944539951ce802",
+   "size": 9144
+  },
+  "images/squads/dragon.webp": {
+   "sha256": "0a836e654fcafe6c7c7c9b42b8d812fe4ab336e25f5decf7853f961cc3ccf831",
+   "size": 10530
+  },
+  "images/squads/giant_wizard.webp": {
+   "sha256": "7e95765ef43849350280560aec556cebc8b27f41df5cac0a863af57c10bf231d",
+   "size": 9158
+  },
+  "images/squads/golem_witch.webp": {
+   "sha256": "b7d03ba36c13864fa1eb6b475f193a318031a13e13e4a88d289cb05ccf80dded",
+   "size": 7774
+  },
+  "images/squads/healer.webp": {
+   "sha256": "6b2d6f6ab93202645074e18d871a6c0f0d58de480af69b30f8b6800b24afeede",
+   "size": 8172
+  },
+  "images/squads/hog_rider.webp": {
+   "sha256": "79c8301ec12449aa44f59ebe6420613a42ea1be1b46e8793550d6b16d4c479ab",
+   "size": 9280
+  },
+  "images/squads/miner.webp": {
+   "sha256": "a7088f76884fdb329946a81d269d9d19d388d2698b819178bf2c573827f625e7",
+   "size": 11534
+  },
+  "images/squads/minion.webp": {
+   "sha256": "41f54bebff5b98e7ef20db1edf28ba4992da19b15853cadbbe57e268ef4c2760",
+   "size": 9734
+  },
+  "images/squads/pekka_etitan.webp": {
+   "sha256": "f7b78d1b22e2ffcf5cb5c998c9eced25bb8d3ca077bfb9a79a42554fdf9f320e",
+   "size": 9378
+  },
+  "images/squads/wall_breaker.webp": {
+   "sha256": "fe701cf8c1cc11949f8fb77b9a29bc462a958ea27ed4c6d9c03781ef16b560b0",
+   "size": 12584
+  },
+  "images/stripes.svg": {
+   "sha256": "859b4b95001ff2c2a74aa14a1917a3b4bec8f0b5016c1b105d98814b0c9ba7b7",
+   "size": 185
+  },
+  "images/town_hall/level_01.webp": {
+   "sha256": "6a55558367c9cc581c16f9748aca6a53a50c5524e0e4f55866f25b1b0775c5a2",
+   "size": 3898
+  },
+  "images/town_hall/level_02.webp": {
+   "sha256": "24e0665ef0aa18a158a5cd30198cf6d494541c8f8527281e58277bb8dbf658c3",
+   "size": 4280
+  },
+  "images/town_hall/level_03.webp": {
+   "sha256": "6150c23fcfc73c2e9b6fb5ea1d67e7e75cd9c6de5fd11420a8e57b086b7dc6a5",
+   "size": 4542
+  },
+  "images/town_hall/level_04.webp": {
+   "sha256": "862c24aaa799f464c105e5f84b189c8e10e75f00e082d2a7ad071c1874f906f2",
+   "size": 4888
+  },
+  "images/town_hall/level_05.webp": {
+   "sha256": "038528d18f1f2847ea210a13e6895224749dc4af81efa3ef389f49634126205e",
+   "size": 4960
+  },
+  "images/town_hall/level_06.webp": {
+   "sha256": "1239954cefc58ec761b50426e569ab83e8688130563c6530017e60db0eeada3b",
+   "size": 5084
+  },
+  "images/town_hall/level_07.webp": {
+   "sha256": "be897203e096d769f42a83fca4cf53655b6a248f9790186e3678fa3a551d3670",
+   "size": 5298
+  },
+  "images/town_hall/level_08.webp": {
+   "sha256": "62cf1e4186be0792a568d03dc254eb652e8c1675d12ed60aba0a40b7bf22a870",
+   "size": 5338
+  },
+  "images/town_hall/level_09.webp": {
+   "sha256": "748777aa07e7e4a7489f997b32bc08a1362b3679e4ccf64c7f861b2a6b159433",
+   "size": 5360
+  },
+  "images/town_hall/level_10.webp": {
+   "sha256": "0daf098837afd0eda050fc5ebb04af9e043ae257a8056518b5067e3890a47618",
+   "size": 5262
+  },
+  "images/town_hall/level_11.webp": {
+   "sha256": "763f4c4ceaea5693b2b6b8c17fca7e12c02695e53304d0ecc70c8539b4bda825",
+   "size": 6274
+  },
+  "images/town_hall/level_12.webp": {
+   "sha256": "c0767ef90611a7d24bdbe3c18f3404e90a9197ea3fa01a68c776d849f5f764cf",
+   "size": 5708
+  },
+  "images/town_hall/level_13.webp": {
+   "sha256": "26bf3545f724ced8a776f8616d89d00a7959882ceb60f29cc7a9d4ae2a3a862d",
+   "size": 5560
+  },
+  "images/town_hall/level_14.webp": {
+   "sha256": "3132e6a057c4888222769c4cee80c8f5544c55ed9c923428fdcd29f643e5aed5",
+   "size": 6956
+  },
+  "images/town_hall/level_15.webp": {
+   "sha256": "91f47b20c3119294c96279ad0cce4a8a16e5cf25063295a49dce9918e0028e56",
+   "size": 6368
+  },
+  "images/town_hall/level_16.webp": {
+   "sha256": "9868b9598369d1a52f2aedc72f8590c32be37a249703c8f2c8cffe821ca4e07f",
+   "size": 6664
+  },
+  "images/town_hall/level_17.webp": {
+   "sha256": "42dae5ea1d3c6ddf861f223348fd70888a23d59aa953d385c73e6f63fbfa4d75",
+   "size": 6518
+  },
+  "images/town_hall/level_18.webp": {
+   "sha256": "efe5873daedcfb146ed350491caa284001f526beba7df0d34b6762662c60abeb",
+   "size": 7222
+  },
+  "images/town_hall/level_19.webp": {
+   "sha256": "029f47630665d78692359faeba84a026c4cb01608b4434374d552553d4344126",
+   "size": 6380
+  },
+  "images/units/apprentice-warden.webp": {
+   "sha256": "e4588469ffbf6e7ee6a91b61a68ae2e70f6975adac4a2a211e7173157de3db35",
+   "size": 2574
+  },
+  "images/units/archer-queen.webp": {
+   "sha256": "ac7246d5a56a441b30e3c64cf00ad7347d48dc558f0810f2b86a751aa6199ee8",
+   "size": 2684
+  },
+  "images/units/archer.webp": {
+   "sha256": "939f9ceacdf0bda11f2333aa5d728f154fd17e337f3bdec206080472878fc695",
+   "size": 2482
+  },
+  "images/units/baby-dragon.webp": {
+   "sha256": "bd094751d1204483455a9294d6a925c82c86715765c1d90f2acf4ec500f9077a",
+   "size": 3068
+  },
+  "images/units/balloon.webp": {
+   "sha256": "73a5abbe7a81041c40480b3ef28a619c2ce7cb3abbfd226f916bef4dde44bafb",
+   "size": 3140
+  },
+  "images/units/barbarian-king.webp": {
+   "sha256": "429db1f410efddc20101cb3039c826614200c343c7f7775af3a0606dc2b8c1e3",
+   "size": 2178
+  },
+  "images/units/barbarian.webp": {
+   "sha256": "5f672746b228e1267a4e1014cb6f3b3e3d3f0182a601030ab39da6085120f619",
+   "size": 2094
+  },
+  "images/units/bat.webp": {
+   "sha256": "6a62db798e32a7c158db19852f5bd0b8059fbe53e1ba8b2b3eb0b4abae6db6aa",
+   "size": 2256
+  },
+  "images/units/battle-blimp.webp": {
+   "sha256": "c8a41da969906f705852a768fab46922778eb9d10ee6c32ce7aa4b50a8e13e3e",
+   "size": 3024
+  },
+  "images/units/battle-drill.webp": {
+   "sha256": "a1a18106274280447221642e15fcd5842c15a8bf07c3d156781da1dfdf2b4db3",
+   "size": 2504
+  },
+  "images/units/bb-battle-copter.webp": {
+   "sha256": "1c01199cd0d106b6939f7fb0144240344a3c53b7b61fd51ed1dc1c5702b03f27",
+   "size": 3516
+  },
+  "images/units/bb-battle-machine.webp": {
+   "sha256": "593ddd28cdb45287c1f78df71734d94cbf93a5fb4ff5235f0c704d5e51798a5b",
+   "size": 3472
+  },
+  "images/units/bb-beta-minion.webp": {
+   "sha256": "b4aa5ab5d21d2d757f0190488d9767ee45add4634e6d2ddaa93759a062c8c25b",
+   "size": 3146
+  },
+  "images/units/bb-bomber.webp": {
+   "sha256": "0fef0101cb1393dc5a62208952ac1c75ac1700b30759bbf3dc2b53b0b540b3e2",
+   "size": 3698
+  },
+  "images/units/bb-boxer-giant.webp": {
+   "sha256": "dae16ed13c8bbfd163a31f5c1e2e95715a8634a32e8baddaed2dcf1108f47874",
+   "size": 2432
+  },
+  "images/units/bb-cannon-cart.webp": {
+   "sha256": "1929e2a3aaedb1c108b47fbfbb539de34a3aecd76ac2a0a1935a12f85d312564",
+   "size": 2388
+  },
+  "images/units/bb-drop-ship.webp": {
+   "sha256": "9e72a287ae358c4ce5c8cde41f88e1e3f37c177c2c2a84304e6f4a56cd103ad4",
+   "size": 4796
+  },
+  "images/units/bb-electrofire-wizard.webp": {
+   "sha256": "65bd94b24593d8038fa783ada199fa82e1e544f59fc1a597bcb4524f96be7538",
+   "size": 3244
+  },
+  "images/units/bb-hog-glider.webp": {
+   "sha256": "f2e856ca6b0d169ef302d560b68ba73a44cbf285a117fa03368ca2c8d949cb5e",
+   "size": 2658
+  },
+  "images/units/bb-night-witch.webp": {
+   "sha256": "2d222242aa380e47b2cc7aa7c055bf3d64edc2c4945acd44b0a1c9f918fe22cf",
+   "size": 2560
+  },
+  "images/units/bb-power-pekka.webp": {
+   "sha256": "7bdfd63c5f54062fbadc6f014b235ea649d6d8321e9bbabf90ecc7a321548701",
+   "size": 2982
+  },
+  "images/units/bb-raged-barbarian.webp": {
+   "sha256": "29c1cc36b8391ecb1093256a0a1b0334f1f44c04d627dd2b5cffcb1c8765343e",
+   "size": 2012
+  },
+  "images/units/bb-sneaky-archer.webp": {
+   "sha256": "0b4d7232d587b2e9d340b274ac31db61f92e52bfff097d12444178dbf94ed20d",
+   "size": 2746
+  },
+  "images/units/bowler.webp": {
+   "sha256": "d5fa37475e68328c35d7ba7eb816fbdfd0635a537fa159aa7a0dcb0e867bb5d5",
+   "size": 2362
+  },
+  "images/units/clone.webp": {
+   "sha256": "52c1fb68a83395b0da6a448b93592f4a51a608ba7bbf5c662b0dfe99cbe726d6",
+   "size": 3456
+  },
+  "images/units/dragon-duke.webp": {
+   "sha256": "2949b7d81d2f3699be07d96ea835895018a3c937fda071726242259ad0cfb25a",
+   "size": 2678
+  },
+  "images/units/dragon-rider.webp": {
+   "sha256": "af28eb416181f5745f2e86758ff91b9b4993609510b30d1365a3e163e95c49a1",
+   "size": 3526
+  },
+  "images/units/dragon.webp": {
+   "sha256": "929f83bc434795d5c9f039fa88c31efbd59ecb8af97d4d38e6b6bbc9dc540576",
+   "size": 2714
+  },
+  "images/units/druid.webp": {
+   "sha256": "9e27bc9563c556741627ea8707789c565a4cfd37e31b11399493128d7de79cc3",
+   "size": 2194
+  },
+  "images/units/earthquake.webp": {
+   "sha256": "9621c341cf283723140a48e17febc450820e689fdf4d2f4851a1d4114e58cca1",
+   "size": 2430
+  },
+  "images/units/electro-dragon.webp": {
+   "sha256": "fdc0e53d0436f10354a70510aff67f228f001932920b5f7e999166cf73912b62",
+   "size": 2938
+  },
+  "images/units/electro-titan.webp": {
+   "sha256": "1b9ade85767d1066fd1f057ee96167a52c0beaa247aac1e6749cd806e9825503",
+   "size": 2598
+  },
+  "images/units/flame-flinger.webp": {
+   "sha256": "3ff670ae4ad69ec9dd41d0d7f50ddc09e91df401589c972b6463036273815a8e",
+   "size": 2754
+  },
+  "images/units/freeze.webp": {
+   "sha256": "b2df701dc312b4b3a823385799a76ca5f16e5e067655f34d25f8b16123eeef3b",
+   "size": 3428
+  },
+  "images/units/furnace.webp": {
+   "sha256": "333300c167456dd6fe61a938492a80d59ea1564da217c5a0ea1e4b654bdefac4",
+   "size": 3432
+  },
+  "images/units/giant.webp": {
+   "sha256": "07299bbf9b6d3978558a77ec64ef05a630d42e23da1e0d703bd466200e26492b",
+   "size": 2026
+  },
+  "images/units/goblin.webp": {
+   "sha256": "f63ed544c119833a222b0be0c6861334f1e75c9adaa65b85e812ab3e99e86e6d",
+   "size": 3224
+  },
+  "images/units/golem.webp": {
+   "sha256": "af5ab74598aa25a24b70cfa9435cb4fc289c80dd67e748fc08bec777feebad84",
+   "size": 2040
+  },
+  "images/units/grand-warden.webp": {
+   "sha256": "12dcac1b724725025eaf89bd6183efa7f4c1200b032fd587acf92e6cbfc72e75",
+   "size": 2214
+  },
+  "images/units/haste.webp": {
+   "sha256": "34c9b8b890750b964cd301909086948f6d8e13fceab3da8364751db942af34b2",
+   "size": 2084
+  },
+  "images/units/headhunter.webp": {
+   "sha256": "b143109883d29620bed9ba54c0b53787d7adbbd190b213f29fec645c783938be",
+   "size": 2862
+  },
+  "images/units/heal.webp": {
+   "sha256": "607dcd317b93b77ecc4a8c6251e5dbc4ac01da8be431ca04f0cc6159ae641310",
+   "size": 2764
+  },
+  "images/units/healer.webp": {
+   "sha256": "78e74bb37f42da63c5b98c2f6c172faa36dfd6d193133bd720d98f4200f467d1",
+   "size": 2606
+  },
+  "images/units/healing.webp": {
+   "sha256": "3b5137d2c01da6166c1ba73bb207d193e2ec048f97bdb765094f6a8501dd8aa4",
+   "size": 2696
+  },
+  "images/units/heroic.webp": {
+   "sha256": "cc72aa71b2ec92f80450ebc9e3a4f74c5b08a6d2c3ac9e646c70e85e0bf9faf5",
+   "size": 7298
+  },
+  "images/units/hog-rider.webp": {
+   "sha256": "0abfcbd3fcca8d2fff01016cc4403a28b16e8365c70e7e275642903ee8e4187b",
+   "size": 2314
+  },
+  "images/units/ice-block.webp": {
+   "sha256": "722f04d7198adcf9ec2000fcce0fc6eb83871a1f3b0704e4b3184ea849262087",
+   "size": 2436
+  },
+  "images/units/ice-golem.webp": {
+   "sha256": "2774b6cb7cc048c7e5047828c96e8fe641b831fa949cebb955fa2cf836911047",
+   "size": 2216
+  },
+  "images/units/ice-hound.webp": {
+   "sha256": "6d1cd745318b90c316b0d124b99b45eb39d6ef0cd4b5f013c606097b6ee4c41d",
+   "size": 2670
+  },
+  "images/units/inferno-dragon.webp": {
+   "sha256": "86eac22159b4dbf895f71edf785e99c2a3185e7e77229eae1fbd89f49a3be5e8",
+   "size": 3468
+  },
+  "images/units/invisibility.webp": {
+   "sha256": "d69cd1fa395552db821b438ce542b28198cb1b79f78e7d28a396d2646b834b19",
+   "size": 1800
+  },
+  "images/units/jump.webp": {
+   "sha256": "5bbb39dd0940bf5e3e6fcfdd96eadfa736823c0b1c8203b9dc66d2be027da8ff",
+   "size": 2210
+  },
+  "images/units/lava-hound.webp": {
+   "sha256": "d46ac46c58206dfb9e7beb6d811f8e9643dc6e2c5447ac351f8d19a3d0e035ef",
+   "size": 2828
+  },
+  "images/units/lightning.webp": {
+   "sha256": "5152f60a056b98b0cf5e2992a36890a6b7f784001a5e6288035967dac22dfe16",
+   "size": 4854
+  },
+  "images/units/log-launcher.webp": {
+   "sha256": "773526166cb67bf319b9b519b7db1f838c633afd642acb39c43ed2ca14be2ac1",
+   "size": 2924
+  },
+  "images/units/logger.webp": {
+   "sha256": "a5a18b03d6da742e5fb2a8dae141562669167b3eda79ea95722904d9404d8937",
+   "size": 8208
+  },
+  "images/units/longshot.webp": {
+   "sha256": "d56848ca2de2a55bd9e6f5fe4892ddb4cd165a6804fa807b7b9914bcf09ca8b6",
+   "size": 7986
+  },
+  "images/units/meteor-golem.webp": {
+   "sha256": "71dfad6c240155ef88a8d7f30225b1a92e0ef768482e94a7d0a0d3d966cb12b2",
+   "size": 3064
+  },
+  "images/units/miner.webp": {
+   "sha256": "c433313cba288e00edbef986429a3d10ff32edeb7783d0fe4b88fadbbb6f3b30",
+   "size": 2380
+  },
+  "images/units/minion-prince.webp": {
+   "sha256": "26f1f4bf52865c51fe39fa743b2f19ae7b76844ec748de4fe72a24d5f7e416ce",
+   "size": 2976
+  },
+  "images/units/minion.webp": {
+   "sha256": "512f76ed43e398cd9667029ba785b3f47a355da53738fe159febdaa207f1b7f8",
+   "size": 3074
+  },
+  "images/units/overgrowth.webp": {
+   "sha256": "c7469d9f16153808c2a8a4fa7bcba1fde7415a27728496e4cf3d8d8f0b283601",
+   "size": 2368
+  },
+  "images/units/p-e-k-k-a.webp": {
+   "sha256": "a2635e40a2d7f185f2b417586f63dbb591cd1287aba3ee6cb3eb5eb46d74292d",
+   "size": 2868
+  },
+  "images/units/poison.webp": {
+   "sha256": "71a2eaad1d75d645fc97baed0c0566cb66c9e943d7bc5d265914f39015d5e2d3",
+   "size": 2926
+  },
+  "images/units/rage.webp": {
+   "sha256": "718c22f9e32f59ee09576b8defd0736ba5ea68a231833a2227b7b8b7a3585f70",
+   "size": 2598
+  },
+  "images/units/recall.webp": {
+   "sha256": "ad6607900e2434597081f2174cc33f264ba93575d3c269cba8e84798eeae8ae6",
+   "size": 2806
+  },
+  "images/units/revive.webp": {
+   "sha256": "0b8c9237859bfee50965d7eeeb3ca95864091c8111fed3ef7d86026f20a86e37",
+   "size": 2496
+  },
+  "images/units/rocket-balloon.webp": {
+   "sha256": "36e4f7dbccccc6faedd65c4d31825b2f5ffaeef8515cbe592623f1392fa818cd",
+   "size": 3992
+  },
+  "images/units/root-rider.webp": {
+   "sha256": "6966511340df876166a5c90db2d48686187f22cc2faa8ac85a1a31138ff023a3",
+   "size": 2996
+  },
+  "images/units/royal-champion.webp": {
+   "sha256": "fa1198f5767d1f049b14dce8d32dae5a839e420c6156447124437890ec8ae626",
+   "size": 2468
+  },
+  "images/units/ruin-witch.webp": {
+   "sha256": "d95bc67d06dd2c0cadb65a648bfc738e9d816c02f9863a4c2815cb8e2187ca40",
+   "size": 2184
+  },
+  "images/units/siege-barracks.webp": {
+   "sha256": "e9f7f407d229162a1f7dde19140747ee406c9221534dad0301fac60689a6abe5",
+   "size": 2752
+  },
+  "images/units/skeleton.webp": {
+   "sha256": "6e10fca12a778a3a7db8ae0225a69c579505a4eb635eabeffd08089a050bccd8",
+   "size": 3468
+  },
+  "images/units/sky-wagon.webp": {
+   "sha256": "2f0e93f766ec538f5e2a421de2e2b7d4d9d164ab1e82bce43e39cd9c6086fdc0",
+   "size": 7514
+  },
+  "images/units/smasher.webp": {
+   "sha256": "45f47ec73dc590a08b310dbb871390d1b418c9acb5f3f23820b1c194981c5c43",
+   "size": 6832
+  },
+  "images/units/sneaky-goblin.webp": {
+   "sha256": "ea54f1bbf28a68652e2be828e91ae52080e7ef5a098263f67e4b3213acd22229",
+   "size": 2062
+  },
+  "images/units/stone-slammer.webp": {
+   "sha256": "91379c05623d07aef8d25d09bdd4e4a4f52fcb623066afd7f8a30006ebdf9ce5",
+   "size": 2418
+  },
+  "images/units/super-archer.webp": {
+   "sha256": "4626645047d948647f5f64c38fe86a2d42fad925da3d446986277dc66d2cf5cc",
+   "size": 2834
+  },
+  "images/units/super-barbarian.webp": {
+   "sha256": "e4c5ccf9bf57fecf0c512898c67e5df0e53ae25a76aaa815a4d2951bdfd59491",
+   "size": 2614
+  },
+  "images/units/super-bowler.webp": {
+   "sha256": "df76f9e3adca6c9348ce02635f1b377d51518607af43c5479866a03105f76678",
+   "size": 1814
+  },
+  "images/units/super-dragon.webp": {
+   "sha256": "d59d283c8072c6ae9c812584c210a31319e73571b4f71498654adcb9af1e5afc",
+   "size": 3306
+  },
+  "images/units/super-giant.webp": {
+   "sha256": "2394155d12beb6a5712570fb9c439be5439b726e02eaf9a17f823f7e5b899e3a",
+   "size": 2084
+  },
+  "images/units/super-hog-rider.webp": {
+   "sha256": "77f19e05f9c5c0b9db5d42f340e5090a7ba5e806f83bd3a267d3779fbcbcbe60",
+   "size": 2766
+  },
+  "images/units/super-miner.webp": {
+   "sha256": "060f26227830825ce7e54442adb8f6623465004b6b52c4f371dcfae3d312c745",
+   "size": 2798
+  },
+  "images/units/super-minion.webp": {
+   "sha256": "2e5e38560cca50bc4d875366914b7ca196f1612d3d6531733ad491cfd243789e",
+   "size": 2352
+  },
+  "images/units/super-valkyrie.webp": {
+   "sha256": "90acb2c072c29e44ce3e90da7714cb804472fad4e975eda469ac73ddee8e8b18",
+   "size": 2626
+  },
+  "images/units/super-wall-breaker.webp": {
+   "sha256": "36414e434cc5fd7229ea854c43ea76d00eadc7ff11f3947d24dfe8f00bae88a7",
+   "size": 3768
+  },
+  "images/units/super-witch.webp": {
+   "sha256": "dfd3d8f5a857c0503ad802d01819439019e766abe1dac80f7d08549efdb34862",
+   "size": 3174
+  },
+  "images/units/super-wizard.webp": {
+   "sha256": "a2f210685d9f23218bb45a060af01a920da38671c94e2f8b0ea2eb57cba5ed69",
+   "size": 2308
+  },
+  "images/units/super-yeti.webp": {
+   "sha256": "53a2737cdc74b2f754005a87a69c54910c6405751a8838731889bcbc73310ace",
+   "size": 2312
+  },
+  "images/units/thrower.webp": {
+   "sha256": "92ce4276228ec18a985a4bdaa7e7c4fc1dda4ee10f35d0c3fa592e346e106627",
+   "size": 2386
+  },
+  "images/units/totem.webp": {
+   "sha256": "d4072a3d09455e6e48877fec0e78f56a38b8aa20892789be635d18fb2c27643b",
+   "size": 8510
+  },
+  "images/units/troop-launcher.webp": {
+   "sha256": "4473d443f5f6c75fdb2c850e3a256752024193ce479a3f7b45513c4ce71a1b3f",
+   "size": 2872
+  },
+  "images/units/units.json": {
+   "sha256": "edf10cca0a2757f376167350a7af8dd57f9f9308b57924550381c8b0821d97e0",
+   "size": 2872
+  },
+  "images/units/valkyrie.webp": {
+   "sha256": "6bd507b63ca2a17bd083f7e0c21fbbc3bf9d66d160cac8fac713b32cbb59a7c2",
+   "size": 2890
+  },
+  "images/units/wall-breaker.webp": {
+   "sha256": "bf4697194d6dfcaec4723d40a45681f14f16b2a1e95af7ad6a52f7137fff8414",
+   "size": 3702
+  },
+  "images/units/wall-wrecker.webp": {
+   "sha256": "2b1323bebf188524cf57507c017c8752f902f8eebdc2a95619d0834e5f7eb05f",
+   "size": 2824
+  },
+  "images/units/witch.webp": {
+   "sha256": "dc7d1250d8c6e81bd396b98c58cd856fceec1c31727e318e348652e8c5a3dc42",
+   "size": 2812
+  },
+  "images/units/wizard.webp": {
+   "sha256": "093c65c01ff571ba2668556e7da303afc348eaf2ff23f984d32cec4eb21c68d6",
+   "size": 2866
+  },
+  "images/units/yeti.webp": {
+   "sha256": "939718bead6b9104d1c251bfdcafb83d31914619ddf3b00a395751993ed0e8e5",
+   "size": 1820
+  },
+  "images/xp.svg": {
+   "sha256": "c6863dd3d4b1d93eae1350381fd74101ae49b2d643999bfc0f1970698d657d7a",
+   "size": 1544
+  },
+  "settings/bot.example.json": {
+   "sha256": "1e7d84d24b6bf615f8211a7eeaec399ff8ec64d7d33e74cf0789de94be29faa6",
+   "size": 823
+  }
+ },
+ "source": "/sdcard/Download/SQCOCBot-stable-Setup",
+ "total_files": 1017,
+ "webp": 976
+}

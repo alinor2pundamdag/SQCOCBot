@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+bot.json
+assets/settings/bot.json
