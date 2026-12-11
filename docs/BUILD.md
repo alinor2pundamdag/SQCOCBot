@@ -1,6 +1,6 @@
 # Build SQCOCBot
 
-Current version: **0.3.1** (`versionCode 4` in
+Current version: **0.3.2** (`versionCode 5` in
 `android/app/build.gradle.kts`).
 
 ## Python core (Termux, no Android SDK needed)
@@ -79,10 +79,10 @@ locally (BLUEPRINT_V03 §10):
 > debug-signed; v0.3.0+ are release-signed. Installing over a v0.2.0
 > build requires **uninstall first**.
 >
-> ✅ **Signing continuity (v0.3.0 → v0.3.1):** the SAME release
-> keystore signs every release (cert SHA-256
-> `1E:51:2E:12:EB:30:…:0A:64`). v0.3.1 therefore **updates v0.3.0
-> in place** — no uninstall, no data loss.
+> ✅ **Signing continuity (v0.3.0 → v0.3.1 → v0.3.2):** the SAME
+> release keystore signs every release (cert SHA-256
+> `1E:51:2E:12:EB:30:…:0A:64`). v0.3.1 and v0.3.2 therefore
+> **update in place** — no uninstall, no data loss.
 >
 > 🔑 **Backup:** copy the keystore + passwords to a password
 > manager / USB. Losing them = losing the app's update identity

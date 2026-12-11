@@ -1155,9 +1155,21 @@ class SettingsFragment : BasePageFragment() {
             button(R.string.h3_allow_notif) {
                 (activity as? com.sqcocbot.app.MainActivity)
                     ?.requestNotificationPermission()
-                startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,
-                        requireContext().packageName))
+                // H5 (CHECKEREA note): some OEM builds omit the
+                // notification-settings action -> guard, fall back to
+                // the app-details page (never a silent crash).
+                try {
+                    startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,
+                            requireContext().packageName))
+                } catch (t: Throwable) {
+                    try {
+                        startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.parse("package:${requireContext().packageName}")))
+                    } catch (t2: Throwable) {
+                        info(getString(R.string.h3_allow_notif_manual))
+                    }
+                }
             }
         }
         // H3: share the latest crash-report snapshot (one tap; covers

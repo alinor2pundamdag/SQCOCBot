@@ -191,9 +191,16 @@ EXTRA_ENGLISH = {
     # H1a/H3 (BLUEPRINT_V032 §3-§4): notification allow + crash-report
     # share; EN-only, documented (same policy as cal_*/g5_* extras).
     "h3_allow_notif": "Allow notifications",
+    "h3_allow_notif_manual": "Open Settings → Apps → SQCOCBot → Notifications → Allow. (This device has no direct shortcut.)",
     "h3_crash_title": "Crash report",
     "h3_share_crash": "Share crash report",
     "h3_no_crash": "No crash report yet — nothing has crashed.",
+    # H5 (BLUEPRINT_V032 §4): lock-in-recents guide + "I did it" confirm.
+    "h5_lock_recents": "Lock the app in recents",
+    "h5_lock_recents_desc": "MagicOS may kill the bot when it is not in the foreground. Lock SQCOCBot in the recents screen (open recents → app card → Lock) so the system keeps it alive.",
+    "h5_lock_recents_manual": "Now open the recents screen, find SQCOCBot and lock its card (long-press or the card menu → Lock). The bot survives better while locked.",
+    "h5_lock_recents_done": "I did it — locked in recents",
+    "h5_lock_recents_done_info": "Thanks — the recents lock is noted. The bot still gets killed by aggressive battery managers; the watchdog and re-grant prompts cover the rest.",
 }
 
 

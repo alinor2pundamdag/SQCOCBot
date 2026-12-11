@@ -160,3 +160,23 @@ way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).
   CaptureService syncs it per tick + on teardown; when the bot is
   not running the card reads "disarmed (bot not running)" with the
   last-known restart info — labelled, never claimed as live.
+
+## Phase H4 exceptions / notes
+
+- **Watchdog driver demoted (H4)**: the G4 note above is superseded —
+  the REAL S3 watchdog is now the SHELL-SIDE loop (`ShellWatchLoop`
+  inside `ShizukuScreencapService`, armed via the AIDL `armWatchdog`).
+  The app-side `WatchdogDriver` is the Shizuku-absent fallback + the
+  Settings-card status mirror (its pidAlive poll targets its own
+  process — REA #6 — so it cannot observe the app's death; honest).
+  The kill-switch is complete on both sides: user stop disarms the
+  driver AND writes the persisted shell-side disarm flag
+  (`/data/local/tmp/sqcocbot_watchdog_disarm`, checked every tick).
+- **`h3_allow_notif_manual` + `h5_*` strings are EN-only** (6 keys,
+  `gen_strings.py` EXTRA_ENGLISH): H5 notification-settings fallback
+  copy + lock-in-recents guide — same pattern as the F3–F6/G2/G4/G5
+  extras; the other 16 langs fall back to English.
+- **`prefs.oemRecentsConfirmedH5`** (H5): written by the OemSteps
+  "I did it" confirm (persisted in app-settings prefs via the raw
+  store); NOT in PREF_FIELDS / Settings UI (runtime state, not a user
+  setting — same rationale as savedAnimScales).

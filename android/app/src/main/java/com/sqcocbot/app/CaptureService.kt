@@ -811,14 +811,19 @@ class CaptureService : Service() {
     // ------------------------------------------------ G4 Shizuku S3
 
     /**
-     * Watchdog setup (BLUEPRINT §3 S3 + G4 gate fix #2). Arms the
-     * [WatchdogDriver] and starts the app-side poll ticker
-     * (HandlerThread, every [POLL_INTERVAL_MS_G4]): each tick calls
-     * `pidAlive` through the shell binder and dispatches
-     * restart/notify/disarm through the backoff ladder. Armed only
-     * when Shizuku is ready (the restart needs the shell uid); torn
-     * down in onDestroy (paired) — a user-stopped bot is never
-     * resurrected (kill-switch).
+     * Watchdog setup (BLUEPRINT §3 S3 + G4 gate fix #2 + H4
+     * BLUEPRINT_V032 §4). TWO layers:
+     *  (a) H4 REAL: the SHELL-SIDE loop (armWatchdog on the UserService
+     *      binder) — a shell process that SURVIVES an OEM kill of the
+     *      app; it polls pidof every 10 s and restarts headlessly with
+     *      the backoff ladder. The persisted disarm flag (checked every
+     *      tick) is the user-stop kill-switch.
+     *  (b) app-side WatchdogDriver ticker (HandlerThread, every
+     *      POLL_INTERVAL_MS_G4) — DEMOTED to status mirror + the
+     *      Shizuku-absent fallback (honest: its pidAlive poll targets
+     *      its OWN process — REA #6 — so it cannot observe the app's
+     *      death). Both are torn down in onDestroy (paired) — a
+     *      user-stopped bot is never resurrected (kill-switch).
      */
     private fun startWatchdogIfEnabled() {
         val prefs = BotUiState.store(this).loadApp().optJSONObject("prefs")
@@ -830,6 +835,14 @@ class CaptureService : Service() {
         watchdogArmedAtMs = SystemClock.uptimeMillis()
         watchdogDriver.start()
         BotApp.shizukuWatchdogActive = true
+        // H4: arm the REAL shell-side loop (survives the app process
+        // death — the app-side ticker cannot observe it). The binder
+        // writes/clears the persisted disarm flag (user-stop kill-switch).
+        try {
+            shellService?.armWatchdog(packageName, ".CaptureService")
+        } catch (t: Throwable) {
+            Log.w(TAG, "shell watchdog arm failed: ${t.message}")
+        }
         // Ticker thread (paired teardown in onDestroy). H2 #7: quit a
         // stale watchdog thread first (rebind race must not leak one).
         watchdogHandler?.removeCallbacksAndMessages(null)
@@ -1234,6 +1247,15 @@ class CaptureService : Service() {
         watchdogThread?.quitSafely()
         watchdogThread = null
         BotApp.shizukuWatchdogActive = false
+        // H4: the SHELL-side loop gets the persisted kill-switch too —
+        // it outlives this process, so ONLY an explicit disarm here
+        // (or Shizuku's own death) stops it. A user-stopped bot is
+        // never resurrected by the shell-side watchdog either.
+        try {
+            shellService?.disarmWatchdog()
+        } catch (t: Throwable) {
+            Log.w(TAG, "shell watchdog disarm failed: ${t.message}")
+        }
         try {
             if (screencapService != null) {
                 Shizuku.unbindUserService(screencapArgs, screencapConnection, true)

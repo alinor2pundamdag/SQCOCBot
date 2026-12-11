@@ -30,8 +30,20 @@ interface IShellScreencap {
     boolean pidAlive(String pkg);
 
     // G4 S3: restart the bot headlessly from the shell side.
-    // Tries `am start-foreground-service`, falls back to plain
-    // `am start-service`. Returns the command family that worked
-    // ("fgs" | "service" | "") — "" on total failure.
+    // Tries `am start-service` (H1b primary, no fgsRequired), falls
+    // back to `am start-foreground-service`. Returns the command
+    // family that worked ("service" | "fgs" | "") — "" on failure.
     String restartHeadless(String pkg, String service);
+
+    // H4 (BLUEPRINT_V032 §4): the shell-side watchdog loop (runs in
+    // this UserService process — it SURVIVES an OEM kill of the app,
+    // unlike the app-side WatchdogDriver). armWatchdog writes a
+    // persistent disarm-file and starts the loop thread; user stop
+    // writes the disarm file via disarmWatchdog; every loop tick
+    // checks the persisted flag (a stopped bot is NEVER resurrected).
+    void armWatchdog(String pkg, String service);
+
+    // User-stop kill-switch: persists the disarm flag (survives app
+    // restarts) and stops the loop. Idempotent.
+    void disarmWatchdog();
 }

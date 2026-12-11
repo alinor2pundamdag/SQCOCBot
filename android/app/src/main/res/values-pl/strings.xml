@@ -718,9 +718,15 @@
     <string name="gs_wait">Rankingowe czekają na to</string>
     <string name="gs_will">Zamiast tego używa: {x}</string>
     <string name="h3_allow_notif">Allow notifications</string>
+    <string name="h3_allow_notif_manual">Open Settings → Apps → SQCOCBot → Notifications → Allow. (This device has no direct shortcut.)</string>
     <string name="h3_crash_title">Crash report</string>
     <string name="h3_no_crash">No crash report yet — nothing has crashed.</string>
     <string name="h3_share_crash">Share crash report</string>
+    <string name="h5_lock_recents">Lock the app in recents</string>
+    <string name="h5_lock_recents_desc">MagicOS may kill the bot when it is not in the foreground. Lock SQCOCBot in the recents screen (open recents → app card → Lock) so the system keeps it alive.</string>
+    <string name="h5_lock_recents_done">I did it — locked in recents</string>
+    <string name="h5_lock_recents_done_info">Thanks — the recents lock is noted. The bot still gets killed by aggressive battery managers; the watchdog and re-grant prompts cover the rest.</string>
+    <string name="h5_lock_recents_manual">Now open the recents screen, find SQCOCBot and lock its card (long-press or the card menu → Lock). The bot survives better while locked.</string>
     <string name="hard_anomaly_k">Unknown screens before pause (0 = off)</string>
     <string name="hard_delay_max">Delay between steps max (ms)</string>
     <string name="hard_delay_min">Delay between steps min (ms)</string>

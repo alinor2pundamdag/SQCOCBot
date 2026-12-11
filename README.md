@@ -1,8 +1,50 @@
 # SQCOCBot
 
-**v0.3.1** — On-device Android automation bot (template matching +
+**v0.3.2** — On-device Android automation bot (template matching +
 AccessibilityService gestures) with a Python reference core for
 Termux development/testing.
+
+## v0.3.2 (BLUEPRINT_V032): open reliably + self-diagnose without logcat
+
+The v0.3.2 release targets the "crash at open" report on Honor 200 Pro
+(MagicOS): the whole startup path is hardened, the crash dialog is
+suppressed, and every crash becomes a **one-tap shareable report** —
+no logcat, no adb, no PC needed.
+
+- **Crash-report export (H3)** — on a crash the app writes
+  `files/crash-reports/crash-<ts>.txt` (exception + stack + last
+  activity.log lines + device info). The crash notification now taps
+  straight into the **Crash report screen**; from there **Share**
+  sends it to Files/Notes/any app. Also reachable any time:
+  **Settings → Crash report → Share crash report** (covers the case
+  where the notification was dismissed). Please share one report after
+  a crash — the exception NAME decides the next fix.
+- **Zero-forced-stop hardening (H1–H3)** — POST_NOTIFICATIONS is
+  requested at first run (A13+: denied = every notification hidden,
+  the whole safety net invisible); the FGS-timeout crash class is
+  killed (specialUse promotion before every stopSelf; watchdog restarts
+  use plain `am start-service`, no promotion deadline); uncaught
+  exceptions no longer chain to the system "keeps stopping" dialog
+  (log + notify + silent `killProcess`, SO-verified); corrupt settings
+  files self-heal instead of crashing the main thread.
+- **Real shell-side watchdog (H4, Shizuku users)** — the S3 poll loop
+  now runs INSIDE the Shizuku UserService process (shell uid), so it
+  survives an OEM kill of the app (the app-side ticker could only
+  observe its own process — always alive). Backoff ladder 1s→60s,
+  bounded 5 tries, **persisted disarm flag** honored every tick (a
+  user-stopped bot is never resurrected). The app-side driver stays as
+  the Shizuku-absent fallback + status mirror. Device matrix:
+  `docs/FGS_TYPE_MATRIX.md`.
+- **Hygiene (H5)** — guarded notification-settings jumps (fallback:
+  app-details page, then manual copy), stale capture/watchdog threads
+  quit on rebind, projection stopped before re-grant on double-start,
+  "Lock in recents" guide with "I did it" confirm in the OEM flow.
+
+Honest limits (unchanged): OEM kill (MagicOS App Launch / recents
+swipe) has NO enforcement API — guide + a11y monitor only; no-ban
+story identical (ToS risk same as v0.3.1); native (SIGSEGV) crash
+still leaves no crash.log line (tombstone only); the shell-side
+watchdog needs a live Shizuku session (dies at every reboot).
 
 v0.3.1 is the BLUEPRINT_V031 release: crash fixes, OEM kill
 mitigation, and the **optional Shizuku layer** (zero-consent screen
@@ -75,8 +117,9 @@ Settings → Shizuku → pairing guide):
 > (cert SHA-256 `1E:51:2E:12:…`). Updating **from a v0.2.0 debug
 > build** requires uninstalling first — once, unavoidable.
 >
-> ✅ **v0.3.0 → v0.3.1 updates IN PLACE** — same release keystore, so
-> no uninstall needed. **Keep the keystore safe:** `keystore/` is
+> ✅ **v0.3.0 → v0.3.1 → v0.3.2 updates IN PLACE** — the SAME release
+> keystore (cert SHA-256 `1E:51:2E:12:…`), so no uninstall needed at
+> any step. **Keep the keystore safe:** `keystore/` is
 > gitignored (never committed). Back up the `.jks` file AND
 > `keystore.properties` passwords (password manager / USB). Losing
 > them means no future in-place updates, ever.

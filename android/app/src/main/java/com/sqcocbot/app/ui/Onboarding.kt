@@ -80,8 +80,20 @@ class OnboardingFragment : BasePageFragment() {
             button(R.string.h3_allow_notif) {
                 (activity as? com.sqcocbot.app.MainActivity)
                     ?.requestNotificationPermission()
-                startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName))
+                // H5 (CHECKEREA note): some OEM builds omit the
+                // notification-settings action -> guard, fall back to
+                // the app-details page (never a silent crash).
+                try {
+                    startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName))
+                } catch (t: Throwable) {
+                    try {
+                        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.parse("package:${ctx.packageName}")))
+                    } catch (t2: Throwable) {
+                        info(getString(R.string.h3_allow_notif_manual))
+                    }
+                }
             }
         }
 

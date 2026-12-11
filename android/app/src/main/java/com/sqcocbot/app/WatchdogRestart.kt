@@ -1,17 +1,21 @@
 package com.sqcocbot.app
 
 /**
- * G4 Shizuku S3 (BLUEPRINT_V031 §3): headless-restart watchdog —
+ * G4 Shizuku S3 + H4 (BLUEPRINT_V032 §4): headless-restart watchdog —
  * mirror of core/watchdog_restart.py (pure decisions one-for-one).
  *
- * Driver: [WatchdogDriver] (app-side ticker, ~10 s) polls the shell
- * side (`pidof` via the UserService binder) and restarts headlessly
- * (`am start-foreground-service`, shell uid) with exponential
- * backoff. The shell-side executor survives OEM kills of the service,
- * but an app-side ticker cannot observe its OWN process death — full
- * survive-a-kill needs the shell-side loop (device-experiment item,
- * ARCHITECTURE.md G4; honest limit, not overclaim). KILL-SWITCH: a
- * user stop disarms the driver — a stopped bot is NEVER resurrected.
+ * H4 (BLUEPRINT_V032): the REAL watchdog is now the SHELL-SIDE loop
+ * (ShellWatchLoop inside ShizukuScreencapService — a shell process
+ * that survives OEM kills of the app). The app-side [WatchdogDriver]
+ * below is DEMOTED: (a) status mirror for the Settings card, and
+ * (b) the Shizuku-absent fallback — honest limit, not overclaim: an
+ * app-side ticker's pidAlive poll targets its OWN process (REA #6 —
+ * always true while it runs, so its restart branch only fires when
+ * the binder reports the app dead, which the app itself can never
+ * observe). It still keeps the state machine + backoff + bounded
+ * budget honest while the process lives. KILL-SWITCH: a user stop
+ * disarms the driver AND writes the persisted shell-side disarm flag
+ * — a stopped bot is NEVER resurrected.
  *
  * Backoff: exponential 1→2→4→…→60 s cap; the attempt counter RESETS
  * after a healthy run (the service reports itself healthy once it
@@ -23,7 +27,7 @@ package com.sqcocbot.app
  * Headless mode = no MediaProjection extras → the service runs S1
  * screencap + S2 shell input, zero consent. The FGS-type decision
  * for the headless promotion on A14+ is a device experiment
- * (ARCHITECTURE.md G4 section records the exact test commands).
+ * (docs/FGS_TYPE_MATRIX.md records the exact test commands).
  */
 
 // Backoff ladder (ms): 1s, 2s, 4s, 8s, 16s, 32s, then the 60s cap.
@@ -93,11 +97,20 @@ data class WdTickG4(
  *
  * alive=true  -> reset (healthy run; next kill backs off from 1s).
  * alive=false -> one restart attempt per dead tick, backoff delay
- *                growing 1s→2s→4s…60s cap; after MAX_RETRIES_G4
+ *                growing 1s→2s→4s…60s cap; after [maxRetries]
  *                attempts -> failed (notify once + disarm).
  * armed=false -> nothing to do (disarmed).
+ *
+ * [maxRetries] defaults to MAX_RETRIES_G4 (the app-side ladder); the
+ * H4 shell-side loop (ShellWatchLoop in ShizukuScreencapService.kt)
+ * passes its own budget so the same pure decision serves both drivers.
  */
-fun watchdogTickG4(alive: Boolean, armed: Boolean, state: WdStateG4): WdTickG4 {
+fun watchdogTickG4(
+    alive: Boolean,
+    armed: Boolean,
+    state: WdStateG4,
+    maxRetries: Int = MAX_RETRIES_G4,
+): WdTickG4 {
     if (!armed) return WdTickG4("none", 0L, state.attempt, "")
     if (alive) {
         state.state = WD_ARMED_G4
@@ -106,7 +119,7 @@ fun watchdogTickG4(alive: Boolean, armed: Boolean, state: WdStateG4): WdTickG4 {
         state.notified = false
         return WdTickG4("wait", 0L, 0, "")
     }
-    if (state.attempt >= MAX_RETRIES_G4) {
+    if (state.attempt >= maxRetries) {
         state.state = WD_FAILED_G4
         if (!state.notified) {
             state.notified = true
@@ -260,8 +273,10 @@ class ShellWatchdog(
  * Honest limit (KDoc, not overclaim): an app-side ticker cannot observe
  * its OWN process death (if the process dies, the ticker dies with it)
  * — it covers service-level restarts while the process lives and keeps
- * the state machine honest. Full survive-an-OEM-kill needs the
- * shell-side loop (device-experiment item, ARCHITECTURE.md G4).
+ * the state machine honest. Full survive-an-OEM-kill is the SHELL-SIDE
+ * loop (H4: ShellWatchLoop in ShizukuScreencapService — a shell process
+ * that outlives the app); this driver is the Shizuku-absent fallback
+ * and the status mirror (device matrix: docs/FGS_TYPE_MATRIX.md).
  *
  * All collaborators are injectable lambdas: the behavioral tests drive
  * death -> restart x5 -> notify -> disarm, stop-disarms, and the
