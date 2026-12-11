@@ -32,6 +32,7 @@
     <string name="always_on">Always on</string>
     <string name="any_bh">Any Builder Hall</string>
     <string name="any_th">Any Town Hall</string>
+    <string name="app_name">SQCOCBot</string>
     <string name="apprentice">Apprentice Builder</string>
     <string name="approved">Approved</string>
     <string name="arm_for">Army for this attack</string>

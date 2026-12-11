@@ -32,6 +32,7 @@
     <string name="always_on">常にオン</string>
     <string name="any_bh">どのビルダーホールでも可</string>
     <string name="any_th">どのタウンホールでも可</string>
+    <string name="app_name">SQCOCBot</string>
     <string name="apprentice">見習いビルダー</string>
     <string name="approved">承認済み</string>
     <string name="arm_for">この攻撃の部隊</string>

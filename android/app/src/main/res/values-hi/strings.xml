@@ -32,6 +32,7 @@
     <string name="always_on">हमेशा चालू</string>
     <string name="any_bh">कोई भी बिल्डर हॉल</string>
     <string name="any_th">कोई भी टाउन हॉल</string>
+    <string name="app_name">SQCOCBot</string>
     <string name="apprentice">अप्रेंटिस बिल्डर</string>
     <string name="approved">मंज़ूर</string>
     <string name="arm_for">इस अटैक के लिए सेना</string>

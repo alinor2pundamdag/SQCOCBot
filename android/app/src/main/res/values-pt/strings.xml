@@ -32,6 +32,7 @@
     <string name="always_on">Sempre ligado</string>
     <string name="any_bh">Qualquer Hall de Construtor</string>
     <string name="any_th">Qualquer Prefeitura</string>
+    <string name="app_name">SQCOCBot</string>
     <string name="apprentice">Aprendiz de Construtor</string>
     <string name="approved">Aprovado</string>
     <string name="arm_for">Exército para este ataque</string>

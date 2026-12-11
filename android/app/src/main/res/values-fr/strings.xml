@@ -32,6 +32,7 @@
     <string name="always_on">Toujours activé</string>
     <string name="any_bh">N\'importe quelle Salle des Bâtisseurs</string>
     <string name="any_th">N\'importe quelle Mairie</string>
+    <string name="app_name">SQCOCBot</string>
     <string name="apprentice">Apprenti Bâtisseur</string>
     <string name="approved">Approuvé</string>
     <string name="arm_for">Armée pour cette attaque</string>

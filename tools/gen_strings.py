@@ -64,6 +64,7 @@ def english_table() -> dict[str, str]:
 # English labels for the 10 design keys that ship in every lang file but
 # are not in the checklist section 2 table (see PARITY_EXCEPTIONS.md).
 EXTRA_ENGLISH = {
+    "app_name": "SQCOCBot",
     "_note": "Bot settings note",
     "bbw_nonstop": "Builder Base non-stop",
     "bbw_nonstop_d": "Plays only the Builder Base, non-stop: everything else waits and errors never stop it. Ideal for Clan Games: returns to the village only to pick the next challenge and goes straight back.",
