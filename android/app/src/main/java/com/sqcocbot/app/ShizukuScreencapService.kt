@@ -246,13 +246,16 @@ class ShizukuScreencapService : IShellScreencap.Stub() {
             "$pkg/$service", "--es", "action", "HEADLESS"
         )
         val p = ProcessBuilder(primary).start()
-        if (p.waitFor() == 0) return "service"
-        val fallback = listOf(
-            "am", "start-foreground-service", "-n",
-            "$pkg/$service", "--es", "action", "HEADLESS"
-        )
-        val f = ProcessBuilder(fallback).start()
-        if (f.waitFor() == 0) "fgs" else ""
+        if (p.waitFor() == 0) {
+            "service"
+        } else {
+            val fallback = listOf(
+                "am", "start-foreground-service", "-n",
+                "$pkg/$service", "--es", "action", "HEADLESS"
+            )
+            val f = ProcessBuilder(fallback).start()
+            if (f.waitFor() == 0) "fgs" else ""
+        }
     } catch (t: Throwable) {
         ""
     }
