@@ -49,7 +49,7 @@ class StartDecision:
 
 
 def decide_on_start(action: Optional[str], data_ok: bool, result_code_ok: bool,
-                    alive: bool) -> StartDecision:
+                    alive: bool, headless: bool = False) -> StartDecision:
     """Pure decision for CaptureService.onStartCommand.
 
     Order proof (#1 HIGH): a sticky re-creation with a null Intent (no
@@ -61,7 +61,19 @@ def decide_on_start(action: Optional[str], data_ok: bool, result_code_ok: bool,
 
     #4 action sync: a tray action on a dead service (no loop) behaves
     exactly like the sticky path (re-grant prompt, no zombie).
+
+    G4 gate fix (#1 BLOCKER): the HEADLESS restart intent carries NO
+    projection extras, so without the `headless` flag the decision
+    answered needs_consent=True and regrant_and_stop() fired BEFORE
+    the headless branch — start_headless() was unreachable.
+    headless=True skips the consent guard (no consent needed); the
+    promotion TYPE decision stays inside the service branches (the
+    headless branch promotes specialUse, never mediaProjection here).
     """
+    if headless and action is None:
+        # Headless restart: zero consent; no promotion from this
+        # decision (the headless branch promotes specialUse itself).
+        return StartDecision(False, False, "START_STICKY", False, False, False)
     if action == "stop":
         # Request-only contract: BotUiState.stop() + loop-thread stopSelf.
         return StartDecision(False, False, "START_STICKY", False, False, True)
@@ -88,6 +100,7 @@ class CrashDecision:
     log_and_notify: bool        # append crash.log + post notification
     relaunch_on_tap: bool       # notification taps MainActivity
     auto_restart: bool          # always False — documented honest policy
+    shell_side_restart: bool    # True: G4 watchdog may headless-restart
 
 
 def decide_crash(shizuku_watchdog: bool) -> CrashDecision:
@@ -95,15 +108,18 @@ def decide_crash(shizuku_watchdog: bool) -> CrashDecision:
 
     Always: log the crash + post the tap-to-relaunch notification,
     then return so the process dies naturally (the framework may still
-    show its dialog — honest limit). With a Shizuku watchdog active
-    the shell side restarts the service headlessly (G4); without one
-    the process restarts only on user tap or next boot. NEVER an
-    auto-restart loop — that is the documented policy, not a gap.
+    show its dialog — honest limit). The handler itself NEVER
+    auto-restarts (documented policy, not a gap): the flag is echoed
+    as [CrashDecision.shell_side_restart] — the G4 app-side watchdog
+    ticker (CaptureService) performs the headless restart while the
+    service lives; a full process kill without the watchdog restarts
+    only on user tap or next boot.
     """
     return CrashDecision(
         log_and_notify=True,
         relaunch_on_tap=True,
         auto_restart=False,
+        shell_side_restart=shizuku_watchdog,
     )
 
 

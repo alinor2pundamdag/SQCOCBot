@@ -122,3 +122,20 @@ way with androidx stubs. See `docs/ARCHITECTURE.md` (Phase C note).
   app absent/dead, `ShizukuBridge` reports a non-ready status and the
   capture path falls back to MediaProjection exactly as in v0.3.0 —
   no crash, no new permission prompts.
+
+## Phase G4 gate-fix exceptions / notes
+
+- **`prefs.savedAnimScales`** (G4 gate fix #5): written by
+  `restoreAnimations` when the shell binder is dead at stop (the
+  user's animation scales would otherwise be lost — the device still
+  holds the stuck 0.0 values) and consumed once by the next
+  `startShellInputIfEnabled` (persisted scales win over the live
+  `settings get` capture). Runtime-only key — NOT in PREF_FIELDS /
+  Settings UI (like the G3 Shizuku prefs, schema binding is G5);
+  read/written via the raw app store with `optJSONArray` defaults.
+- **Watchdog driver is app-side** (G4 gate fix #2): an app-side
+  ticker cannot observe its OWN process death — full survive-an-OEM-
+  kill needs the shell-side loop (device-experiment item,
+  ARCHITECTURE.md G4 #4). The driver covers service-level restarts
+  while the process lives; the kill-switch (user stop disarms) is
+  complete either way.

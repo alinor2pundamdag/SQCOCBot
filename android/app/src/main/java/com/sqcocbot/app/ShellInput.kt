@@ -29,8 +29,9 @@ const val IN_AUTO_G4 = "auto"
 const val IN_INPUT_G4 = "input"
 const val IN_ACCESSIBILITY_G4 = "accessibility"
 
-// `input` gesture durations (ms).
-const val TAP_DURATION_MS_G4 = 60L
+// (G4 gate fix #6: TAP_DURATION_MS_G4 removed — dead code. `input tap`
+// takes NO duration argument, so the a11y 60 ms tap constant had no
+// call site; the swipe duration comes from the JitterDevice range.)
 
 // Animation scale keys (settings put global <key> 0 while active).
 val ANIM_KEYS_G4 = listOf(

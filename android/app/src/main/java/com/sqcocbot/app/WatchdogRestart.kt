@@ -4,9 +4,14 @@ package com.sqcocbot.app
  * G4 Shizuku S3 (BLUEPRINT_V031 §3): headless-restart watchdog —
  * mirror of core/watchdog_restart.py (pure decisions one-for-one).
  *
- * The shell side (Shizuku UserService, shell uid) survives OEM
- * app-kills, so it can restart the bot after MagicOS kills the app
- * process — the watchdog outlives the bot (REA §B.2 #3).
+ * Driver: [WatchdogDriver] (app-side ticker, ~10 s) polls the shell
+ * side (`pidof` via the UserService binder) and restarts headlessly
+ * (`am start-foreground-service`, shell uid) with exponential
+ * backoff. The shell-side executor survives OEM kills of the service,
+ * but an app-side ticker cannot observe its OWN process death — full
+ * survive-a-kill needs the shell-side loop (device-experiment item,
+ * ARCHITECTURE.md G4; honest limit, not overclaim). KILL-SWITCH: a
+ * user stop disarms the driver — a stopped bot is NEVER resurrected.
  *
  * Backoff: exponential 1→2→4→…→60 s cap; the attempt counter RESETS
  * after a healthy run (the service reports itself healthy once it
@@ -161,21 +166,17 @@ fun headlessFallbackCommandG4(
 )
 
 /**
- * G4 S3: app-side watchdog controller.
+ * G4 S3: app-side watchdog controller (state machine + notification).
  *
- * Runs while CaptureService runs: every [POLL_INTERVAL_MS_G4] it asks
- * the shell side (the same UserService binder as screencap/input)
- * whether the app process is still alive. When the shell reports
- * death the SHUTDOWN side of the contract takes over — the shell
- * UserService itself loops `pidof` + `am start-foreground-service`
- * (see [ShellWatchdogRunner] below, which the service binds once at
- * start). This controller only tracks state + posts the bounded
- * failure notification (never an infinite restart loop).
- *
- * The controller is deliberately thin: the restart logic itself
- * lives shell-side (it must survive the app's death — that is the
- * whole point), so this class holds only the state machine mirror
- * and the notification path.
+ * The actual polling loop is [WatchdogDriver] below: CaptureService
+ * ticks it every [POLL_INTERVAL_MS_G4] on a HandlerThread; each tick
+ * asks the shell side (the same UserService binder as screencap/input)
+ * whether the app process is alive and dispatches restart/notify/
+ * disarm through the backoff ladder. This class holds ONLY the state
+ * machine (armed/triggered/restarting/failed/disarmed) and fires
+ * [onFailure] once when the restart budget is exhausted — the restart
+ * execution itself lives in the driver + the UserService
+ * `restartHeadless` (shell uid: `am start-foreground-service`).
  */
 class ShellWatchdog(
     private val onFailure: () -> Unit = {},
@@ -212,5 +213,69 @@ class ShellWatchdog(
     fun disarm() {
         active = false
         state.state = WD_DISARMED_G4
+    }
+}
+
+/**
+ * G4 gate fix (#2 HIGH): the REAL watchdog driver — the app-side
+ * ticker that was missing in the first G4 cut (only the state machine
+ * existed; nothing polled).
+ *
+ * [CaptureService] runs [tick] on a HandlerThread every
+ * [POLL_INTERVAL_MS_G4]: it asks the shell side (the UserService
+ * binder) whether the app process is alive via `pidof`, feeds the
+ * answer to [ShellWatchdog.onPoll], and dispatches the returned tick:
+ *  - "restart"      -> schedule [restart] after the backoff delay
+ *                     (exponential 1s->60s cap, via [schedule]);
+ *  - "notify_fail"  -> [ShellWatchdog] already fired onFailure (the
+ *                     bounded "watchdog gave up" notification);
+ *  - "disarm"/"none"-> nothing (budget spent / disarmed).
+ *
+ * KILL-SWITCH: [stop] disarms + halts the driver — a user-stopped bot
+ * is NEVER resurrected (the ticker is the only restart trigger, and a
+ * stopped driver never fires again). [start] re-arms (paired).
+ *
+ * Honest limit (KDoc, not overclaim): an app-side ticker cannot observe
+ * its OWN process death (if the process dies, the ticker dies with it)
+ * — it covers service-level restarts while the process lives and keeps
+ * the state machine honest. Full survive-an-OEM-kill needs the
+ * shell-side loop (device-experiment item, ARCHITECTURE.md G4).
+ *
+ * All collaborators are injectable lambdas: the behavioral tests drive
+ * death -> restart x5 -> notify -> disarm, stop-disarms, and the
+ * healthy-reset path without Android.
+ */
+class WatchdogDriver(
+    private val watchdog: ShellWatchdog,
+    private val pollAlive: () -> Boolean,
+    private val restart: () -> Boolean,
+    private val schedule: (delayMs: Long, action: () -> Unit) -> Unit,
+) {
+    /** One poll cycle (the ticker body). Returns the tick decision. */
+    fun tick(): WdTickG4 {
+        if (!watchdog.active) return WdTickG4("none", 0L, watchdog.state.attempt, "")
+        val alive = try {
+            pollAlive()
+        } catch (t: Throwable) {
+            // Binder/dead-shizuku: treat as "cannot observe" — do not
+            // burn the restart budget on an unobservable state.
+            true
+        }
+        val tick = watchdog.onPoll(alive)
+        if (tick.action == "restart") {
+            schedule(tick.delayMs) { restart() }
+        }
+        return tick
+    }
+
+    /** Arm + (re)start the ticker pairing (service start). */
+    fun start() {
+        watchdog.arm()
+    }
+
+    /** KILL-SWITCH: user stop — disarm + never fire again (paired
+     *  with [start]; CaptureService onDestroy + ACTION_STOP path). */
+    fun stop() {
+        watchdog.disarm()
     }
 }

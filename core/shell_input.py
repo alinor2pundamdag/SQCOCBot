@@ -160,6 +160,52 @@ def parse_saved_scales(stdout_lines: Sequence[str]) -> List[str]:
     return out[:len(ANIM_KEYS)]
 
 
+# ------------------------------------- G4 gate-fix decisions (#3-#5)
+
+def shell_exec_ok(exit_code: int) -> bool:
+    """G4 fix #3: `input` success = exit code 0 (empty stdout is
+    fine). The old `exec(...) != null` check was true for every live
+    binder, so a FAILED tap reported success; the binder now returns
+    the real exit code (-1 = call itself failed)."""
+    return int(exit_code) == 0
+
+
+def gesture_uses_a11y(use_shell: bool, shell_result: bool) -> bool:
+    """G4 fix #4 (mirror of the CaptureService tapper/swiper routing):
+    a11y carries the gesture when the per-gesture decision says no
+    shell OR the shell exec failed — never a silent drop. The decision
+    is re-evaluated per gesture, so a mid-run Shizuku death routes the
+    NEXT tap to a11y (and a failed exec falls back on the SAME one)."""
+    return (not use_shell) or (not shell_result)
+
+
+def anim_saved_source(persisted: Optional[Sequence[str]],
+                      captured: Sequence[str]) -> List[str]:
+    """G4 fix #5: scales persisted by a previous stop whose binder was
+    dead WIN over the live `settings get` capture — the device still
+    holds the stuck 0.0 scales from that session, so capturing them
+    would 'restore' zeros. Persisted entry (3 values) present -> use
+    it; otherwise the fresh capture."""
+    if persisted and len(persisted) == len(ANIM_KEYS):
+        return [str(v) for v in persisted]
+    return [str(v) for v in captured]
+
+
+ANIM_RESTORE = "restore"   # binder alive: put the saved scales back
+ANIM_PERSIST = "persist"   # binder dead: save them for the next start
+ANIM_NONE = "none"         # nothing saved: nothing to do
+
+
+def anim_restore_plan(binder_alive: bool, has_saved: bool) -> str:
+    """G4 fix #5 (mirror of CaptureService.restoreAnimations): the old
+    code nulled savedAnimScales BEFORE the binder check — a dead binder
+    at stop lost the user's scales forever (stuck at 0). Restore-first-
+    then-null when alive; persist for the next start when dead."""
+    if not has_saved:
+        return ANIM_NONE
+    return ANIM_RESTORE if binder_alive else ANIM_PERSIST
+
+
 # ------------------------------------------------- ShellInput (jitter)
 
 class ShellInput:
@@ -167,11 +213,12 @@ class ShellInput:
 
     Wraps an executor (the UserService binder in Kotlin; an injectable
     callable in tests) and applies the SAME F4/F5 jitter as the
-    a11y path: tap center offset ±jitter_px, swipe midpoint jittered
-    (endpoints untouched), duration randomized in [swipe_min_ms,
-    swipe_max_ms] when the caller passes None. Coordinates are clamped
-    to the display before the command is built (negative coords are
-    rejected by `input`).
+    a11y path: tap center offset ±jitter_px, swipe duration randomized
+    in [swipe_min_ms, swipe_max_ms] when the caller passes None
+    (endpoints are clamped only — `input swipe` has no midpoint
+    argument; the JitterDevice wrapper adds the swipe midpoint
+    jitter). Coordinates are clamped to the display before the
+    command is built (negative coords are rejected by `input`).
 
     screen_on gate: taps/swipes are DROPPED (logged reason) while the
     screen is off — the guard the a11y path gets from the monitor.
@@ -216,16 +263,12 @@ class ShellInput:
         if duration_ms is None:
             duration_ms = _swipe_duration_ms(self.rng, self.swipe_min_ms,
                                              self.swipe_max_ms)
-        dx, dy = _jitter_offset(self.rng, self.jitter_px)
+        # `input swipe` is a straight line between the endpoints —
+        # there is no midpoint argument, so the clamp is endpoint-only
+        # (jitter for swipes lives in the randomized duration and the
+        # JitterDevice midpoint offset, not here). Mirrors ShellInput.kt.
         ax, ay = clamp_px(int(x1), self.width, self.height)
         bx, by = clamp_px(int(x2), self.width, self.height)
-        mx = (int(x1) + int(x2)) // 2 + dx
-        my = (int(y1) + int(y2)) // 2 + dy
-        # Midpoint is informational for a straight `input swipe`; the
-        # jitter lives in the duration + endpoints clamp. Build the
-        # command from the clamped endpoints.
-        _ = clamp_px(mx, self.width, self.height)
-        _ = clamp_px(my, self.width, self.height)
         cmd = swipe_command(ax, ay, bx, by, int(duration_ms))
         return self.exec_fn(cmd)
 

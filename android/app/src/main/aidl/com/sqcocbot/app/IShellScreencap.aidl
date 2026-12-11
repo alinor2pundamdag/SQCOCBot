@@ -18,6 +18,12 @@ interface IShellScreencap {
     // Used for `input tap/swipe`, `settings put/get global`.
     String exec(String[] argv);
 
+    // G4 fix #3: same command, but returns the EXIT CODE (0 = ok)
+    // or -1 when the call itself failed — callers that must tell
+    // "success with empty stdout" from "command failed" use this
+    // (e.g. failed `input tap` -> a11y fallback, never a false ok).
+    int execChecked(String[] argv);
+
     // G4 S3: is the app process alive? (pidof com.sqcocbot.app).
     // True when the watchdog should keep waiting.
     boolean pidAlive(String pkg);

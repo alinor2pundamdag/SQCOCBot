@@ -60,6 +60,18 @@ class ShizukuScreencapService : IShellScreencap.Stub() {
         }
     }
 
+    override fun execChecked(argv: Array<String>): Int {
+        if (argv.isEmpty()) return -1
+        return try {
+            val proc = ProcessBuilder(argv.toList()).start()
+            // Drain stdout so the process cannot block on a full pipe.
+            proc.inputStream.bufferedReader().use { it.readText() }
+            proc.waitFor()
+        } catch (t: Throwable) {
+            -1
+        }
+    }
+
     override fun pidAlive(pkg: String): Boolean {
         return try {
             val proc = ProcessBuilder(listOf("pidof", pkg)).start()

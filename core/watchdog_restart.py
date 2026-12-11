@@ -157,3 +157,88 @@ def headless_fallback_components(pkg: str = "com.sqcocbot.app",
     service — device-experiment item)."""
     return ["am", "start-service", "-n",
             f"{pkg}/{service}", "--es", "action", ACTION_HEADLESS]
+
+
+# --------------------------------------------- controllers (G4 fix #2)
+
+class ShellWatchdog:
+    """App-side watchdog controller (state machine + notify hook).
+
+    Mirror of the Kotlin ShellWatchdog: holds the WdState and fires
+    on_failure ONCE when the restart budget is exhausted. The polling
+    loop itself is [WatchdogDriver] below.
+    """
+
+    def __init__(self, on_failure=None):
+        self.state = WdState()
+        self.active = False
+        self._on_failure = on_failure or (lambda: None)
+
+    def on_poll(self, alive: bool) -> WdTick:
+        tick = watchdog_tick(alive, self.active, self.state)
+        if tick.action == "notify_fail":
+            self.active = False  # disarmed after notify
+            self._on_failure()
+        elif tick.action == "disarm":
+            self.active = False
+        return tick
+
+    def arm(self) -> None:
+        self.active = True
+        self.state.state = WD_ARMED
+        self.state.attempt = 0
+        self.state.next_delay_ms = 0
+        self.state.notified = False
+
+    def disarm(self) -> None:
+        self.active = False
+        self.state.state = WD_DISARMED
+
+
+class WatchdogDriver:
+    """G4 gate fix (#2 HIGH): the REAL watchdog driver — the app-side
+    ticker that was missing in the first G4 cut (only the state
+    machine existed; nothing polled).
+
+    CaptureService runs [tick] every POLL_INTERVAL_MS: it asks the
+    shell side (`pidof` via the UserService binder) whether the app
+    process is alive, feeds the answer to ShellWatchdog.on_poll, and
+    dispatches: "restart" -> schedule(restart) after the backoff
+    delay; "notify_fail" -> the controller already fired on_failure;
+    "disarm"/"none" -> nothing.
+
+    KILL-SWITCH: [stop] disarms — a user-stopped bot is NEVER
+    resurrected. [start] re-arms (paired).
+
+    Honest limit: an app-side ticker cannot observe its OWN process
+    death — it covers service-level restarts while the process lives
+    (full survive-a-kill needs the shell-side loop; device-experiment
+    item). All collaborators are injectable for behavioral tests.
+    """
+
+    def __init__(self, watchdog: ShellWatchdog, poll_alive,
+                 restart, schedule):
+        self.watchdog = watchdog
+        self._poll_alive = poll_alive
+        self._restart = restart
+        self._schedule = schedule
+
+    def tick(self) -> WdTick:
+        if not self.watchdog.active:
+            return WdTick("none", 0, self.watchdog.state.attempt, "")
+        try:
+            alive = self._poll_alive()
+        except Exception:
+            # Binder/dead-shizuku: unobservable — do not burn the
+            # restart budget on it.
+            alive = True
+        tick = self.watchdog.on_poll(alive)
+        if tick.action == "restart":
+            self._schedule(tick.delay_ms, self._restart)
+        return tick
+
+    def start(self) -> None:
+        self.watchdog.arm()
+
+    def stop(self) -> None:
+        self.watchdog.disarm()

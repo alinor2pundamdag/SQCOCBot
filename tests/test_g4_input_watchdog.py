@@ -398,9 +398,11 @@ def test_fgs_type_decision():
 def test_kotlin_shell_input_mirror():
     src = kt("ShellInput.kt")
     for const in ('IN_AUTO_G4 = "auto"', 'IN_INPUT_G4 = "input"',
-                  'IN_ACCESSIBILITY_G4 = "accessibility"',
-                  "TAP_DURATION_MS_G4 = 60L"):
+                  'IN_ACCESSIBILITY_G4 = "accessibility"'):
         assert const in src
+    # G4 gate fix #6: the dead TAP_DURATION_MS_G4 const DECLARATION is
+    # gone (`input tap` takes no duration; it had no call site).
+    assert "const val TAP_DURATION_MS_G4" not in src
     for fn in ("fun inputMethodPref(", "fun inputDecision(",
                "fun screenInputAllowed(", "fun clampPx(",
                "fun tapCommand(", "fun swipeCommand(",
@@ -444,8 +446,9 @@ def test_kotlin_capture_service_g4_wiring():
     assert "animationsOffCommands()" in src
     assert "animationsRestoreCommands(" in src
     assert "parseSavedScales(" in src
-    # S3: watchdog arm/disarm paired + headless start path.
-    assert "watchdog.arm()" in src and "watchdog.disarm()" in src
+    # S3: watchdog driver arm/disarm paired (G4 gate fix #2: the
+    # real poll driver replaced the arm-only stub) + headless start.
+    assert "watchdogDriver.start()" in src and "watchdogDriver.stop()" in src
     assert "startHeadless()" in src
     assert "EXTRA_HEADLESS_G4" in src
     assert "postWatchdogFailedNotification(" in src

@@ -28,6 +28,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import org.json.JSONArray
 import org.json.JSONObject
 import rikka.shizuku.Shizuku
 import java.io.File
@@ -118,6 +119,38 @@ class CaptureService : Service() {
         postWatchdogFailedNotification(this@CaptureService)
     }
 
+    /** G4 gate fix (#2 HIGH): the real poll driver — a HandlerThread
+     *  ticker calling [WatchdogDriver.tick] every POLL_INTERVAL_MS_G4
+     *  (pidof via the shell binder -> restartHeadless with backoff).
+     *  Before this fix nothing polled: onPoll/pidAlive/restartHeadless
+     *  had zero callers and the watchdog never fired. */
+    private var watchdogThread: HandlerThread? = null
+    private var watchdogHandler: Handler? = null
+    private val watchdogDriver = WatchdogDriver(
+        watchdog = watchdog,
+        pollAlive = {
+            val svc = shellService
+                ?: throw IllegalStateException("shell binder not bound")
+            svc.pidAlive(packageName)
+        },
+        restart = {
+            val svc = shellService ?: return@WatchdogDriver false
+            try {
+                val r = svc.restartHeadless(packageName, ".CaptureService")
+                appendActivityLog(BotUiState.loadedAccount, null,
+                    "watchdog headless restart via am ($r)")
+                r.isNotEmpty()
+            } catch (t: Throwable) {
+                Log.w(TAG, "watchdog restartHeadless failed: ${t.message}")
+                false
+            }
+        },
+        schedule = { delayMs, action ->
+            watchdogHandler?.postDelayed({ action() }, delayMs)
+                ?: run(action) // no handler yet: run immediately (defensive)
+        },
+    )
+
     /** UserService connection: binder in -> start the loop; binder
      *  dead -> fallback-chain decision (never spin on a dead source). */
     private val screencapConnection = object : ServiceConnection {
@@ -185,6 +218,12 @@ class CaptureService : Service() {
         @Suppress("DEPRECATION")
         val data: Intent? = intent?.getParcelableExtra(EXTRA_DATA)
         val alive = loopThread?.isAlive == true
+        // G4 gate fix (#1 BLOCKER): detect the headless restart intent
+        // BEFORE the consent guard and hand it to decideOnStart — the
+        // headless intent carries no projection extras, so without this
+        // the guard fired regrantAndStop() and startHeadless() was dead.
+        val headless = intent?.getBooleanExtra(EXTRA_HEADLESS_G4, false) == true ||
+            intent?.getStringExtra("action") == ACTION_HEADLESS_G4
         val d = decideOnStart(
             action = when (intent?.action) {
                 ACTION_STOP -> ACTION_STOP_G1
@@ -196,6 +235,7 @@ class CaptureService : Service() {
             dataOk = data != null,
             resultCodeOk = resultCode != 0,
             alive = alive,
+            headless = headless,
         )
         when (intent?.action) {
             ACTION_STOP -> {
@@ -227,6 +267,8 @@ class CaptureService : Service() {
         }
         // G1 #1: no tray action -> (re)start with projection extras.
         // The null-Intent guard is HERE, before any startForeground call.
+        // The headless intent already passed the guard via
+        // decideOnStart(headless=true) — needsConsent is false for it.
         if (d.needsConsent) return regrantAndStop()
         return try {
             // G4 S3: headless restart (watchdog `am start-...-service
@@ -235,8 +277,6 @@ class CaptureService : Service() {
             // consent. screencap requires Shizuku ready; without it
             // there is no capture source -> re-grant prompt (never
             // promote FGS without a grant — G1 #1 rule intact).
-            val headless = intent?.getBooleanExtra(EXTRA_HEADLESS_G4, false) == true ||
-                intent?.getStringExtra("action") == ACTION_HEADLESS_G4
             if (headless) {
                 val headlessPrefs = BotUiState.store(this).loadApp().optJSONObject("prefs")
                 val shizukuReady = ShizukuBridge.isReady(
@@ -579,7 +619,12 @@ class CaptureService : Service() {
         if (!d.useShell) return
         // Capture the user's animation scales BEFORE disabling (the
         // restore returns THESE values, never a hard 1.0).
-        val saved = try {
+        // G4 gate fix (#5): a persisted "savedAnimScales" entry (written
+        // by restoreAnimations when the binder was dead at a previous
+        // stop) WINS over the live capture — the device may still hold
+        // the stuck 0.0 scales from that session.
+        val persisted = takePersistedAnimScales()
+        val saved = persisted ?: try {
             parseSavedScales(ANIM_KEYS_G4.map { svc.exec(arrayOf("settings", "get", "global", it)) })
         } catch (t: Throwable) {
             listOf("1", "1", "1")
@@ -597,41 +642,107 @@ class CaptureService : Service() {
     }
 
     /** Restore the saved animation scales (paired with
-     *  [startShellInputIfEnabled]; called from onDestroy). */
+     *  [startShellInputIfEnabled]; called from onDestroy).
+     *
+     *  G4 gate fix (#5 MEDIUM): the old code nulled savedAnimScales
+     *  BEFORE the `shellService ?: return` — a dead binder at stop
+     *  lost the user's scales forever (window/transition/animator
+     *  stuck at 0). Now: restore-first-then-null when the binder is
+     *  alive; when it is dead, PERSIST the saved scales to prefs
+     *  (app.savedAnimScales) so the next shell-input start restores
+     *  them instead of capturing the stuck 0.0 scales. */
     private fun restoreAnimations() {
         val saved = savedAnimScales ?: return
-        savedAnimScales = null
-        val svc = shellService ?: return
-        for (cmd in animationsRestoreCommands(saved)) {
-            try {
-                svc.exec(cmd.toTypedArray())
-            } catch (t: Throwable) {
-                Log.w(TAG, "anim restore failed: ${t.message}")
+        val svc = shellService
+        if (svc != null) {
+            savedAnimScales = null
+            for (cmd in animationsRestoreCommands(saved)) {
+                try {
+                    svc.exec(cmd.toTypedArray())
+                } catch (t: Throwable) {
+                    Log.w(TAG, "anim restore failed: ${t.message}")
+                }
             }
+            appendActivityLog(BotUiState.loadedAccount, null,
+                "animations restored (${saved.joinToString(",")})")
+        } else {
+            // Binder dead: persist for the next start (never lose the
+            // user's values), then clear the in-memory copy.
+            savedAnimScales = null
+            persistSavedAnimScales(saved)
+            appendActivityLog(BotUiState.loadedAccount, null,
+                "animations NOT restored (binder dead) — scales ${saved.joinToString(",")} persisted for next start")
         }
-        appendActivityLog(BotUiState.loadedAccount, null,
-            "animations restored (${saved.joinToString(",")})")
+    }
+
+    /** Consume a persisted "savedAnimScales" entry (written when the
+     *  binder was dead at a previous stop); null when absent. The key
+     *  is removed once read (single consumption). */
+    private fun takePersistedAnimScales(): List<String>? {
+        return try {
+            val store = BotUiState.store(this)
+            val app = store.loadApp()
+            val prefs = app.optJSONObject("prefs") ?: return null
+            val arr = prefs.optJSONArray("savedAnimScales") ?: return null
+            val out = (0 until arr.length()).map { arr.optString(it, "1") }
+            if (out.isEmpty()) return null
+            prefs.remove("savedAnimScales")
+            store.save("app", app)
+            out
+        } catch (t: Throwable) {
+            Log.w(TAG, "anim scales read failed: ${t.message}")
+            null
+        }
+    }
+
+    /** Persist the saved animation scales into app-settings prefs
+     *  (key "savedAnimScales": JSON array of strings). */
+    private fun persistSavedAnimScales(saved: List<String>) {
+        try {
+            val store = BotUiState.store(this)
+            val app = store.loadApp()
+            val prefs = app.optJSONObject("prefs") ?: JSONObject().also { app.put("prefs", it) }
+            prefs.put("savedAnimScales", JSONArray(saved))
+            store.save("app", app)
+        } catch (t: Throwable) {
+            Log.w(TAG, "anim scales persist failed: ${t.message}")
+        }
     }
 
     // ------------------------------------------------ G4 Shizuku S3
 
     /**
-     * Watchdog setup (BLUEPRINT §3 S3). The shell side runs the
-     * actual restart loop (it must survive the app's death); this
-     * controller arms the state machine, polls `pidof` on a ticker
-     * and posts the bounded failure notification. Armed only when
-     * Shizuku is ready (the restart needs the shell uid); disarmed
-     * in onDestroy (paired).
+     * Watchdog setup (BLUEPRINT §3 S3 + G4 gate fix #2). Arms the
+     * [WatchdogDriver] and starts the app-side poll ticker
+     * (HandlerThread, every [POLL_INTERVAL_MS_G4]): each tick calls
+     * `pidAlive` through the shell binder and dispatches
+     * restart/notify/disarm through the backoff ladder. Armed only
+     * when Shizuku is ready (the restart needs the shell uid); torn
+     * down in onDestroy (paired) — a user-stopped bot is never
+     * resurrected (kill-switch).
      */
     private fun startWatchdogIfEnabled() {
         val prefs = BotUiState.store(this).loadApp().optJSONObject("prefs")
         val shizukuReady = ShizukuBridge.isReady(
             this, prefs?.optBoolean("shizukuEnabled", false) ?: false)
         if (!shizukuReady) return
-        watchdog.arm()
+        watchdogDriver.start()
         BotApp.shizukuWatchdogActive = true
+        // Ticker thread (paired teardown in onDestroy).
+        val wdThread = HandlerThread("watchdog").apply { start() }
+        watchdogThread = wdThread
+        val wdHandler = Handler(wdThread.looper)
+        watchdogHandler = wdHandler
+        val ticker = object : Runnable {
+            override fun run() {
+                if (watchdogThread == null) return
+                watchdogDriver.tick()
+                watchdogHandler?.postDelayed(this, POLL_INTERVAL_MS_G4)
+            }
+        }
+        watchdogHandler?.post(ticker)
         appendActivityLog(BotUiState.loadedAccount, null,
-            "watchdog armed (shell-side headless restart, backoff ${BACKOFF_BASE_MS_G4}ms->${BACKOFF_CAP_MS_G4}ms, max $MAX_RETRIES_G4)")
+            "watchdog armed (poll ${POLL_INTERVAL_MS_G4}ms, backoff ${BACKOFF_BASE_MS_G4}ms->${BACKOFF_CAP_MS_G4}ms, max $MAX_RETRIES_G4)")
     }
 
     /**
@@ -650,59 +761,91 @@ class CaptureService : Service() {
         val swipeMax = startPrefs?.optInt("swipeMaxMs", 380) ?: 380
         // G4 S2: input-method decision (auto/input/accessibility).
         // Shell-first when Shizuku is ready (taps survive the OEM
-        // a11y-off kill); a11y fallback always works. Re-evaluated
-        // per gesture so a mid-run Shizuku death degrades gracefully.
-        val inputMethod = startPrefs?.optString("inputMethod", IN_AUTO_G4) ?: IN_AUTO_G4
-        val shizukuReadyNow = ShizukuBridge.isReady(
-            this, startPrefs?.optBoolean("shizukuEnabled", false) ?: false)
-        val a11yOnNow = BotAccessibilityService.isEnabled(this)
-        val inputDecisionNow = inputDecision(inputMethod, shizukuReadyNow, a11yOnNow)
+        // a11y-off kill); a11y fallback always works.
+        // G4 gate fix (#4 MEDIUM): the decision is re-evaluated PER
+        // GESTURE (shellInputForGesture) — a mid-run Shizuku death or
+        // a failed `input` exec degrades to a11y on the NEXT gesture,
+        // never a silent drop (the old once-at-loop-start decision
+        // fixed a dead shellInput for the whole run).
+        val inputMethod = inputMethodPref(
+            startPrefs?.optString("inputMethod", IN_AUTO_G4) ?: IN_AUTO_G4)
+        val shizukuEnabledFlag =
+            startPrefs?.optBoolean("shizukuEnabled", false) ?: false
         val metrics = resources.displayMetrics
-        val shellInput = if (inputDecisionNow.useShell) {
-            val exec: (List<String>) -> Boolean = { cmd ->
+        val shellInput = ShellInput(
+            exec = { cmd ->
                 val svc = shellService
                 if (svc == null) {
                     false
                 } else try {
-                    // exec returns "" on failure / non-zero exit; for
-                    // `input` commands empty stdout IS success.
-                    svc.exec(cmd.toTypedArray()) != null
+                    // G4 gate fix (#3 MEDIUM): execChecked returns the
+                    // real exit code (-1 = binder/call failed) — the
+                    // old `exec(...) != null` was true for every live
+                    // binder, so failed taps reported success.
+                    // `input` success = exit 0 (stdout is empty).
+                    svc.execChecked(cmd.toTypedArray()) == 0
                 } catch (t: Throwable) {
                     false
                 }
+            },
+            width = metrics.widthPixels,
+            height = metrics.heightPixels,
+            jitterPx = jitterPx,
+            swipeMinMs = swipeMin.toLong(),
+            swipeMaxMs = swipeMax.toLong(),
+            screenOn = { screenOn },
+        )
+
+        /** Per-gesture shell-input resolution: null -> a11y path.
+         *  Re-runs inputDecision every gesture (Shizuku readiness +
+         *  a11y state are live), so a mid-run death falls back on the
+         *  very next tap. Failed execs surface through ShellInput's
+         *  false return -> the caller's a11y fallback. */
+        fun shellInputForGesture(): ShellInput? {
+            val ready = try {
+                ShizukuBridge.isReady(this, shizukuEnabledFlag)
+            } catch (t: Throwable) {
+                false
             }
-            ShellInput(
-                exec = exec,
-                width = metrics.widthPixels,
-                height = metrics.heightPixels,
-                jitterPx = jitterPx,
-                swipeMinMs = swipeMin.toLong(),
-                swipeMaxMs = swipeMax.toLong(),
-                screenOn = { screenOn },
-            )
-        } else null
+            val d = inputDecision(
+                inputMethod, ready, BotAccessibilityService.isEnabled(this))
+            return if (d.useShell) shellInput else null
+        }
         val rawDevice = AndroidDevice(
             frame = { latestFrame },
             tapper = { x, y ->
-                val sh = shellInput
-                if (sh != null) {
-                    sh.tap(x.toInt(), y.toInt())
+                // G4 gate fix (#3/#4): shell input first WHEN the
+                // per-gesture decision allows it; a failed exec OR a
+                // dead/absent decision falls back to a11y on the SAME
+                // gesture (never a silent drop).
+                val sh = shellInputForGesture()
+                val shellOk = sh != null && sh.tap(x.toInt(), y.toInt())
+                if (sh != null && !shellOk) {
+                    Log.w(TAG, "shell tap($x,$y) failed (${sh.lastReason}) — a11y fallback")
+                }
+                if (shellOk) {
+                    true
                 } else {
                     val svc = BotAccessibilityService.get()
                     if (svc == null) {
-                        Log.w(TAG, "tap($x,$y) dropped: accessibility service not connected")
+                        Log.w(TAG, "tap($x,$y) dropped: shell unavailable and a11y not connected")
                         false
                     } else svc.tap(x, y)
                 }
             },
             swiper = { x1, y1, x2, y2, ms ->
-                val sh = shellInput
-                if (sh != null) {
+                val sh = shellInputForGesture()
+                val shellOk = sh != null &&
                     sh.swipe(x1.toInt(), y1.toInt(), x2.toInt(), y2.toInt(), ms)
+                if (sh != null && !shellOk) {
+                    Log.w(TAG, "shell swipe failed (${sh.lastReason}) — a11y fallback")
+                }
+                if (shellOk) {
+                    true
                 } else {
                     val svc = BotAccessibilityService.get()
                     if (svc == null) {
-                        Log.w(TAG, "swipe dropped: accessibility service not connected")
+                        Log.w(TAG, "swipe dropped: shell unavailable and a11y not connected")
                         false
                     } else svc.swipe(x1, y1, x2, y2, ms)
                 }
@@ -799,7 +942,11 @@ class CaptureService : Service() {
                     // shell uid regardless (the whole point of S2).
                     // The monitor still warns (notify) but never
                     // pauses while shell input carries the taps.
-                    val shellActive = shellInput != null && screenOn
+                    // G4 gate fix (#4): re-evaluated per tick via
+                    // shellInputForGesture (the decision is live —
+                    // a dead Shizuku means a11y must carry the taps
+                    // and the pause guard applies again).
+                    val shellActive = shellInputForGesture() != null && screenOn
                     val d = a11yMonitorDecision(prevA11yOn, curOn)
                     prevA11yOn = curOn
                     if (d.notify && !shellActive) {
@@ -954,9 +1101,14 @@ class CaptureService : Service() {
         // G4 S2: restore the user's animation scales (paired with
         // startShellInputIfEnabled — never clobber non-zero values).
         restoreAnimations()
-        // G4 S3: disarm the watchdog (paired with arm) so a stopped
-        // bot is never restarted by the shell side.
-        watchdog.disarm()
+        // G4 S3 + gate fix #2: KILL-SWITCH — disarm the driver and
+        // tear the poll ticker down (paired with startWatchdogIfEnabled)
+        // so a user-stopped bot is NEVER resurrected.
+        watchdogDriver.stop()
+        watchdogHandler?.removeCallbacksAndMessages(null)
+        watchdogHandler = null
+        watchdogThread?.quitSafely()
+        watchdogThread = null
         BotApp.shizukuWatchdogActive = false
         try {
             if (screencapService != null) {

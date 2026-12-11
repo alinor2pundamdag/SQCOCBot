@@ -40,33 +40,51 @@ data class StartDecision(
  *
  * #4 action sync: a tray action on a dead service (no loop) behaves
  * exactly like the sticky path (re-grant prompt, no zombie).
+ *
+ * G4 gate fix (#1 BLOCKER): the HEADLESS restart intent carries NO
+ * projection extras, so the old signature answered needsConsent=true
+ * and regrantAndStop() fired BEFORE the headless branch — startHeadless()
+ * was unreachable. `headless=true` (the caller detected the headless
+ * intent) now skips the consent guard: no consent needed, no FGS
+ * promotion from THIS decision (the headless branch promotes
+ * specialUse itself; the mediaProjection-with-grant rule of G1 #1 is
+ * untouched — the promotion TYPE decision stays inside each branch).
  */
 fun decideOnStart(
     action: String?,
     dataOk: Boolean,
     resultCodeOk: Boolean,
     alive: Boolean,
-): StartDecision = when (action) {
-    ACTION_STOP_G1 ->
-        // Request-only contract: BotUiState.stop() + loop-thread stopSelf.
-        StartDecision(false, false, true, false, false, true)
-    ACTION_PAUSE_G1, ACTION_RESUME_G1, ACTION_END_BATTLE_G1 ->
-        if (alive) {
+    headless: Boolean = false,
+): StartDecision {
+    if (headless && action == null) {
+        // Headless restart (watchdog `am start-...-service --es action
+        // HEADLESS`): zero consent needed; the headless branch decides
+        // Shizuku-readiness and promotes specialUse (never here).
+        return StartDecision(false, false, true, false, false, false)
+    }
+    return when (action) {
+        ACTION_STOP_G1 ->
+            // Request-only contract: BotUiState.stop() + loop-thread stopSelf.
             StartDecision(false, false, true, false, false, true)
-        } else {
-            // Tray action on a dead service: never promote an FGS that
-            // can never capture; prompt to re-grant instead (#4).
-            StartDecision(false, true, false, true, true, true)
-        }
-    else ->
-        // No tray action -> this is a (re)start with projection extras.
-        if (!dataOk || !resultCodeOk) {
-            // Sticky restart / null Intent: NO FGS promotion (never
-            // TYPE_MEDIA_PROJECTION without a grant), prompt to re-grant.
-            StartDecision(false, true, false, true, true, false)
-        } else {
-            StartDecision(true, false, true, false, false, false)
-        }
+        ACTION_PAUSE_G1, ACTION_RESUME_G1, ACTION_END_BATTLE_G1 ->
+            if (alive) {
+                StartDecision(false, false, true, false, false, true)
+            } else {
+                // Tray action on a dead service: never promote an FGS that
+                // can never capture; prompt to re-grant instead (#4).
+                StartDecision(false, true, false, true, true, true)
+            }
+        else ->
+            // No tray action -> this is a (re)start with projection extras.
+            if (!dataOk || !resultCodeOk) {
+                // Sticky restart / null Intent: NO FGS promotion (never
+                // TYPE_MEDIA_PROJECTION without a grant), prompt to re-grant.
+                StartDecision(false, true, false, true, true, false)
+            } else {
+                StartDecision(true, false, true, false, false, false)
+            }
+    }
 }
 
 const val ACTION_STOP_G1 = "stop"
@@ -79,6 +97,7 @@ data class CrashDecision(
     val logAndNotify: Boolean, // append crash.log + post notification
     val relaunchOnTap: Boolean, // notification taps MainActivity
     val autoRestart: Boolean,  // always false — documented honest policy
+    val shellSideRestart: Boolean, // true: G4 watchdog may headless-restart
 )
 
 /**
@@ -86,15 +105,18 @@ data class CrashDecision(
  *
  * Always: log the crash + post the tap-to-relaunch notification, then
  * return so the process dies naturally (the framework may still show
- * its dialog — honest limit). With a Shizuku watchdog active the shell
- * side restarts the service headlessly (G4); without one the process
- * restarts only on user tap or next boot. NEVER an auto-restart loop
- * — that is the documented policy, not a gap.
+ * its dialog — honest limit). The handler itself NEVER auto-restarts
+ * (documented policy, not a gap): with a Shizuku watchdog active the
+ * flag is echoed as [CrashDecision.shellSideRestart] — the G4 app-side
+ * watchdog ticker (CaptureService) is what performs the headless
+ * restart while the service lives; a full process kill without the
+ * watchdog restarts only on user tap or next boot.
  */
 fun decideCrash(shizukuWatchdog: Boolean): CrashDecision = CrashDecision(
     logAndNotify = true,
     relaunchOnTap = true,
     autoRestart = false,
+    shellSideRestart = shizukuWatchdog,
 )
 
 /** Result of the wake-lock keep-alive tick (#5). */

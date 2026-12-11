@@ -382,24 +382,39 @@ Shizuku is ready and falls back to accessibility otherwise; explicit
 
 ### S3 — Headless watchdog (core/watchdog_restart.py + WatchdogRestart.kt)
 
-The shell side (UserService, shell uid) survives OEM app-kills, so
-it can restart the bot after MagicOS kills the app process — the
-watchdog outlives the bot (REA §B.2 #3).
+The restart executor runs shell-side (UserService `restartHeadless`,
+shell uid) — `am start-foreground-service` is exempt from the
+per-app background-FGS-start restriction (REA §B.2 #3). The DRIVER
+is app-side: `WatchdogDriver` ticks every 10 s on a HandlerThread,
+polls `pidof` through the same binder, and dispatches
+restart/notify/disarm through the backoff ladder (G4 gate fix #2 —
+the first G4 cut armed the state machine but nothing polled).
+
+Honest limit: an app-side ticker cannot observe its OWN process
+death (if the process dies, the ticker dies with it) — it covers
+service-level restarts while the process lives. Full survive-an-
+OEM-kill needs the shell-side loop (device-experiment item #4 below).
 
 - **Backoff:** exponential 1→2→4→8→16→32→60 s cap; the attempt
   counter resets after a healthy run (service up ≥ 90 s), so
-  transient kills do not exhaust the budget.
+  transient kills do not exhaust the budget. A raising poll (dead
+  binder) burns no budget (unobservable ≠ dead).
 - **Bounded:** after MAX_RETRIES (5) failed starts the watchdog
   notifies once ("watchdog gave up") and disarms — never an infinite
   restart loop. State machine: armed → triggered → restarting →
   failed (notify + disarm).
+- **Kill-switch:** user stop → `watchdogDriver.stop()` + ticker
+  teardown in onDestroy — a stopped bot is NEVER resurrected.
 - **Headless start:** `am start-foreground-service -n
   com.sqcocbot.app/.CaptureService --es action HEADLESS` (fallback
   `am start-service`). Headless = no MediaProjection extras → the
   service runs S1 screencap + S2 shell input with zero consent. The
   headless path requires Shizuku ready (screencap needs it); without
   it the service posts the re-grant prompt (G1 #1 rule intact —
-  never promote FGS without a grant).
+  never promote FGS without a grant). The headless intent is
+  detected BEFORE the consent guard and passed into `decideOnStart`
+  (gate fix #1: the guard used to fire regrantAndStop first, making
+  startHeadless unreachable).
 
 ### FGS-type decision for headless promotion (A14+ device experiment)
 
@@ -452,6 +467,36 @@ run before S3 ships enabled:**
    ```
    adb logcat -d | grep -iE "ForegroundServiceStartNotAllowedException|SecurityException" | grep sqcocbot
    ```
+
+### G4 gate fixes (CHECKEREA FAIL items 1-6)
+
+1. **BLOCKER headless reachability:** `decideOnStart(..., headless)`
+   — the headless intent (detected before the guard) skips the
+   consent requirement; the mediaProjection-without-grant rule is
+   untouched (promotion type stays inside each branch: consent path →
+   mediaProjection, headless path → specialUse).
+2. **HIGH poll driver:** `WatchdogDriver` + CaptureService ticker
+   (10 s HandlerThread): `pidAlive` → `onPoll` → `restartHeadless`
+   with backoff; kill-switch disarms on stop; teardown paired in
+   onDestroy. Behavioral tests drive death → restart ×5 → notify →
+   disarm, stop-disarms, healthy-reset, dead-binder-burns-no-budget.
+3. **MEDIUM exec exit code:** AIDL `execChecked` returns the exit
+   code (-1 = call failed); the gesture exec checks `== 0` (the old
+   `exec(...) != null` was true for every live binder). Failed tap →
+   a11y fallback on the same gesture.
+4. **MEDIUM per-gesture input decision:** `shellInputForGesture()`
+   re-runs `inputDecision` per gesture (live Shizuku readiness +
+   a11y state); mid-run Shizuku death routes the NEXT tap to a11y;
+   the a11y monitor's `shellActive` uses the same live decision.
+5. **MEDIUM restore-anim order:** restore-first-then-null; binder
+   dead at stop → scales persisted to prefs (`savedAnimScales`), and
+   the next start consumes them BEFORE the live `settings get`
+   capture (the device still holds the stuck 0.0 scales).
+6. **LOW:** `decideCrash` echoes the flag as `shellSideRestart`
+   (auto-restart policy unchanged); dead `TAP_DURATION_MS_G4` const
+   removed (`input tap` takes no duration); `shell_input.py`
+   midpoint-clamp dead code removed (endpoint-only clamp, Kotlin
+   parity).
 
 ### Compile proof (G4)
 
